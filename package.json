@@ -1,0 +1,13 @@
+{
+  "name": "english-guru-marathi",
+  "version": "1.0.0",
+  "description": "Personal AI English Teacher (Marathi to English) \u2014 Offline Core + Online LLM API",
+  "private": true,
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

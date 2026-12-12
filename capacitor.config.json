@@ -1,0 +1,10 @@
+{
+  "appId": "com.englishguru.marathi",
+  "appName": "इंग्रजी गुरु",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#090c12"
+  }
+}

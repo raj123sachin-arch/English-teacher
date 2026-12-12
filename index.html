@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090c12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>इंग्रजी गुरु — Marathi to English AI Teacher</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== 1. TODAY TAB ==================== -->
+    <section id="view-today" class="view-pane">
+      <header class="app-header">
+        <div class="brand-wrap">
+          <img src="./icon-192.png" class="brand-ic" alt="इंग्रजी गुरु" />
+          <div>
+            <h1 class="brand-title">इंग्रजी गुरु</h1>
+            <div id="today-status-sub" class="brand-sub">ऑफलाईन + AI शिक्षक</div>
+          </div>
+        </div>
+        <div class="header-badges">
+          <span id="hdr-level-badge" class="pill-badge level">A1</span>
+          <span id="hdr-streak-badge" class="pill-badge streak">🔥 0</span>
+        </div>
+      </header>
+      <div id="today-body" class="page-scroll"></div>
+    </section>
+
+    <!-- ==================== 2. LEARN TAB ==================== -->
+    <section id="view-learn" class="view-pane hidden">
+      <header class="app-header">
+        <div>
+          <h1 class="brand-title">अभ्यास (Learn)</h1>
+          <div class="brand-sub">ग्रामर अकादमी, ऑक्सफर्ड शब्द व संभाषण</div>
+        </div>
+      </header>
+      <div class="sub-tabs-bar">
+        <button type="button" class="sub-tab active" data-ltab="grammar" onclick="EnglishGuruApp.setLearnTab('grammar')">📘 ग्रामर</button>
+        <button type="button" class="sub-tab" data-ltab="vocab" onclick="EnglishGuruApp.setLearnTab('vocab')">🧠 शब्दबँक</button>
+        <button type="button" class="sub-tab" data-ltab="scenarios" onclick="EnglishGuruApp.setLearnTab('scenarios')">💬 संभाषण</button>
+      </div>
+      <div id="learn-body" class="page-scroll"></div>
+    </section>
+
+    <!-- ==================== 3. AI LAB TAB ==================== -->
+    <section id="view-lab" class="view-pane hidden">
+      <header class="app-header">
+        <div>
+          <h1 class="brand-title">सराव लॅब (AI Lab)</h1>
+          <div class="brand-sub">एआय शिक्षक, लेखन तपासणी व आवाज सराव</div>
+        </div>
+      </header>
+      <div class="sub-tabs-bar">
+        <button type="button" class="sub-tab active" data-atab="chat" onclick="EnglishGuruApp.setLabTab('chat')">🤖 एआय शिक्षक</button>
+        <button type="button" class="sub-tab" data-atab="writing" onclick="EnglishGuruApp.setLabTab('writing')">✍️ लेखन</button>
+        <button type="button" class="sub-tab" data-atab="voice" onclick="EnglishGuruApp.setLabTab('voice')">🎤 बोलणे-ऐकणे</button>
+      </div>
+      <div id="lab-body" class="lab-container"></div>
+    </section>
+
+    <!-- ==================== 4. PROGRESS & SETTINGS TAB ==================== -->
+    <section id="view-progress" class="view-pane hidden">
+      <header class="app-header">
+        <div>
+          <h1 class="brand-title">प्रगती व सेटिंग्ज</h1>
+          <div class="brand-sub">आकडेवारी, चुकांची नोंदवही व AI API</div>
+        </div>
+      </header>
+      <div id="progress-body" class="page-scroll"></div>
+    </section>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav id="bottom-nav" class="bottom-nav">
+      <button type="button" class="bnav-btn active" data-view="today" onclick="EnglishGuruApp.showView('today')">
+        <span class="bnav-ic">☀️</span><span>आज</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="learn" onclick="EnglishGuruApp.showView('learn')">
+        <span class="bnav-ic">📚</span><span>अभ्यास</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="lab" onclick="EnglishGuruApp.showView('lab')">
+        <span class="bnav-ic">🤖</span><span>सराव</span>
+      </button>
+      <button type="button" class="bnav-btn" data-view="progress" onclick="EnglishGuruApp.showView('progress')">
+        <span class="bnav-ic">📊</span><span>प्रगती</span>
+      </button>
+    </nav>
+
+    <!-- Fullscreen Modal / Sheet Overlay (Lessons, Assessment, SRS Flashcards, Scenarios) -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" onclick="EnglishGuruApp.closeModal()"></div>
+    <div id="app-modal" class="app-modal hidden"></div>
+
+    <!-- Busy Loader & Toast -->
+    <div id="busy-loader" class="busy-loader hidden">
+      <div class="loader-card">
+        <div class="spinner"></div>
+        <div id="busy-loader-text">प्रक्रिया सुरू आहे...</div>
+      </div>
+    </div>
+    <div id="app-toast" class="app-toast hidden"></div>
+
+    <input type="file" id="input-import-backup" accept=".json,application/json" class="hidden" />
+  </div>
+
+  <script src="./curriculum_data.js"></script>
+  <script src="./storage.js"></script>
+  <script src="./voice_engine.js"></script>
+  <script src="./ai_engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
