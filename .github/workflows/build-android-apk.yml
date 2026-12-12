@@ -1,0 +1,247 @@
+name: Build English Guru Marathi APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-englishguru-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-englishguru-
+
+      - name: Install Permanent Debug Keystore (Zero Update Conflicts)
+        run: |
+          if [ -f "englishguru.keystore" ]; then
+            mkdir -p ~/.android
+            cp englishguru.keystore ~/.android/debug.keystore
+            echo "Permanent keystore installed cleanly!"
+          fi
+
+      - name: Prepare www web bundle
+        run: |
+          mkdir -p www
+          for f in index.html style.css storage.js curriculum_data.js voice_engine.js ai_engine.js app.js manifest.json sw.js icon.svg icon-192.png icon-512.png; do
+            if [ -f "$f" ]; then cp "$f" www/; fi
+          done
+
+      - name: Install Capacitor & Add Android platform
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Configure Icon, Audio Permissions, Native TTS, Native STT & Back Bridge
+        run: |
+          python3 - << 'PYEOF'
+          import os, re, shutil, textwrap
+
+          if os.path.exists("icon-512.png"):
+              res_dir = "android/app/src/main/res"
+              for d in ["mipmap-mdpi", "mipmap-hdpi", "mipmap-xhdpi", "mipmap-xxhdpi", "mipmap-xxxhdpi"]:
+                  p = os.path.join(res_dir, d)
+                  os.makedirs(p, exist_ok=True)
+                  shutil.copy("icon-512.png", os.path.join(p, "ic_launcher.png"))
+                  shutil.copy("icon-512.png", os.path.join(p, "ic_launcher_round.png"))
+                  shutil.copy("icon-512.png", os.path.join(p, "ic_launcher_foreground.png"))
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              mf = f.read()
+          if "android.permission.RECORD_AUDIO" not in mf:
+              mf = mf.replace(
+                  "<application",
+                  '    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <application',
+                  1
+              )
+              with open(manifest_path, "w", encoding="utf-8") as f:
+                  f.write(mf)
+
+          run_num = int(os.environ.get("GITHUB_RUN_NUMBER", "1"))
+          gradle_path = "android/app/build.gradle"
+          with open(gradle_path, "r", encoding="utf-8") as f:
+              g = f.read()
+          g = re.sub(r'versionCode\s+\d+', f'versionCode {run_num}', g)
+          g = re.sub(r'versionName\s+"[^"]+"', f'versionName "1.0.{run_num}"', g)
+          with open(gradle_path, "w", encoding="utf-8") as f:
+              f.write(g)
+
+          main_java = "android/app/src/main/java/com/englishguru/marathi/MainActivity.java"
+          os.makedirs(os.path.dirname(main_java), exist_ok=True)
+          java_code = textwrap.dedent(r'''
+              package com.englishguru.marathi;
+
+              import android.app.Activity;
+              import android.content.Intent;
+              import android.os.Bundle;
+              import android.speech.RecognizerIntent;
+              import android.speech.tts.TextToSpeech;
+              import android.webkit.JavascriptInterface;
+              import android.webkit.WebView;
+              import androidx.activity.OnBackPressedCallback;
+              import androidx.activity.result.ActivityResultLauncher;
+              import androidx.activity.result.contract.ActivityResultContracts;
+              import com.getcapacitor.BridgeActivity;
+              import org.json.JSONObject;
+              import java.util.ArrayList;
+              import java.util.Locale;
+
+              public class MainActivity extends BridgeActivity {
+                  private TextToSpeech tts;
+                  private boolean ttsReady = false;
+                  private ActivityResultLauncher<Intent> sttLauncher;
+
+                  @Override
+                  public void onCreate(Bundle savedInstanceState) {
+                      super.onCreate(savedInstanceState);
+
+                      tts = new TextToSpeech(this, status -> {
+                          if (status == TextToSpeech.SUCCESS) {
+                              ttsReady = true;
+                          }
+                      });
+
+                      sttLauncher = registerForActivityResult(
+                          new ActivityResultContracts.StartActivityForResult(),
+                          result -> {
+                              if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                                  ArrayList<String> matches = result.getData().getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+                                  if (matches != null && !matches.isEmpty()) {
+                                      dispatchJs("window.__egSttResult && window.__egSttResult(" + JSONObject.quote(matches.get(0)) + ");");
+                                      return;
+                                  }
+                              }
+                              dispatchJs("window.__egSttError && window.__egSttError(" + JSONObject.quote("आवाज ऐकू आला नाही. कृपया पुन्हा बोला.") + ");");
+                          }
+                      );
+
+                      WebView wv = getBridge().getWebView();
+                      if (wv != null) {
+                          wv.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
+                          wv.addJavascriptInterface(new SttBridge(), "AndroidSTT");
+                      }
+
+                      getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                          @Override
+                          public void handleOnBackPressed() {
+                              WebView webView = getBridge() != null ? getBridge().getWebView() : null;
+                              if (webView == null) {
+                                  finish();
+                                  return;
+                              }
+                              webView.evaluateJavascript(
+                                  "(function(){ return window.__egBackPressed ? window.__egBackPressed() : 'exit'; })();",
+                                  value -> {
+                                      if (value != null && value.contains("handled")) {
+                                          return;
+                                      }
+                                      finish();
+                                  }
+                              );
+                          }
+                      });
+                  }
+
+                  private void dispatchJs(final String js) {
+                      runOnUiThread(() -> {
+                          WebView wv = getBridge() != null ? getBridge().getWebView() : null;
+                          if (wv != null) wv.evaluateJavascript(js, null);
+                      });
+                  }
+
+                  @Override
+                  public void onDestroy() {
+                      if (tts != null) {
+                          tts.stop();
+                          tts.shutdown();
+                      }
+                      super.onDestroy();
+                  }
+
+                  private class TtsBridge {
+                      @JavascriptInterface
+                      public void speak(String text, String lang, float rate, float pitch, String id) {
+                          if (!ttsReady || tts == null || text == null) return;
+                          runOnUiThread(() -> {
+                              try {
+                                  Locale loc = Locale.forLanguageTag(lang != null && !lang.isEmpty() ? lang : "en-IN");
+                                  tts.setLanguage(loc);
+                                  tts.setSpeechRate(Math.max(0.5f, Math.min(2.0f, rate)));
+                                  tts.setPitch(Math.max(0.7f, Math.min(1.4f, pitch)));
+                                  Bundle params = new Bundle();
+                                  tts.speak(text, TextToSpeech.QUEUE_FLUSH, params, id != null ? id : "eg");
+                              } catch (Exception ignored) {}
+                          });
+                      }
+
+                      @JavascriptInterface
+                      public void stop() {
+                          if (tts != null) {
+                              runOnUiThread(() -> { try { tts.stop(); } catch (Exception ignored) {} });
+                          }
+                      }
+                  }
+
+                  private class SttBridge {
+                      @JavascriptInterface
+                      public void listen(String lang, String prompt) {
+                          runOnUiThread(() -> {
+                              try {
+                                  Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                                  intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, (lang != null && !lang.isEmpty()) ? lang : "en-IN");
+                                  intent.putExtra(RecognizerIntent.EXTRA_PROMPT, (prompt != null && !prompt.isEmpty()) ? prompt : "Speak in English...");
+                                  sttLauncher.launch(intent);
+                              } catch (Exception ex) {
+                                  dispatchJs("window.__egSttError && window.__egSttError(" + JSONObject.quote("या फोनवर Google Speech Recognition उपलब्ध नाही.") + ");");
+                              }
+                          });
+                      }
+                  }
+              }
+          ''').lstrip()
+          with open(main_java, "w", encoding="utf-8") as f:
+              f.write(java_code)
+          print("Patched English Guru MainActivity.java, AndroidManifest.xml & build.gradle successfully!")
+          PYEOF
+
+      - name: Build Android APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK Artifact
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk EnglishGuru-Marathi-v1.0.${{ github.run_number }}.apk
+
+      - name: Upload English Guru APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnglishGuru-Marathi-APK
+          path: EnglishGuru-Marathi-v1.0.*.apk
+          retention-days: 30
