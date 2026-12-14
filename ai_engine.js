@@ -1,11 +1,10 @@
 /* ============================================================================
-   इंग्रजी गुरु (English Guru) — Interchangeable Multi-Provider AI Teacher Engine
-   (ai_engine.js)
-   - Supports Google Gemini, OpenRouter & OpenAI with identical interface.
-   - Minimizes token cost by injecting ONLY compact Student Memory (CEFR level,
-     weak topics & top 5 recurring mistakes).
-   - Grounds all teaching in Marathi (Devanagari), separates Grammar Correctness
-     from Natural Conversational English, and auto-saves detected mistakes.
+   इंग्रजी गुरु (English Guru v1.1) — Multi-Provider AI Teacher & Voice Coach
+   - Supports Google Gemini, OpenRouter & OpenAI interchangeably.
+   - Bilingual Supernova-style Voice Call Tutor (replyEn + Marathi meaning +
+     Indian-English trap correction + auto-save to Shared Mistake Memory).
+   - Step 5 Free Speaking Coach (fluency + grammar report).
+   - Strict Primary Meaning vs Idiomatic Meaning separation in AI Vocab Generator.
    ============================================================================ */
 (function () {
   const PROVIDER_MODELS = {
@@ -38,7 +37,7 @@
     ).join('\n');
 
     return [
-      `Learner Profile: Native Marathi speaker, current CEFR level: ${p.level || 'A1'}.`,
+      `Learner Profile: Native Marathi speaker in India, current CEFR level: ${p.level || 'A1'}.`,
       p.weakTopics && p.weakTopics.length ? `Weak areas: ${p.weakTopics.join(', ')}.` : '',
       topMistakes ? `Recent recurring mistakes to watch for:\n${topMistakes}` : ''
     ].filter(Boolean).join('\n');
@@ -46,7 +45,7 @@
 
   async function callLLM({ systemPrompt, messages, temperature = 0.4, maxTokens = 900, jsonMode = false }) {
     if (!navigator.onLine) {
-      throw new Error('ऑनलाईन AI साठी इंटरनेट सुरू करा. (ऑफलाईन धडे व शब्दबँक इंटरनेटशिवाय सुरूच आहेत!)');
+      throw new Error('ऑनलाईन AI साठी इंटरनेट सुरू करा. (ऑफलाईन धडे, फ्लुअन्सी लूप व शब्दबँक इंटरनेटशिवाय सुरूच आहेत!)');
     }
     const p = await window.EnglishGuruDB.getProfile();
     const key = (p.apiKey || '').trim();
@@ -87,7 +86,6 @@
       return text;
     }
 
-    // OpenRouter or OpenAI (OpenAI-compatible Chat Completions endpoint)
     const endpoint = provider === 'openrouter'
       ? 'https://openrouter.ai/api/v1/chat/completions'
       : 'https://api.openai.com/v1/chat/completions';
@@ -144,7 +142,94 @@
     throw new Error('AI चे JSON उत्तर वाचता आले नाही. पुन्हा प्रयत्न करा.');
   }
 
-  // ===== 1. AI PERSONAL ENGLISH TEACHER CHAT & ROLEPLAY =====
+  // ===== 1. BILINGUAL VOICE CALL TUTOR (Supernova / Miss Nova Style!) =====
+  async function sendVoiceCallTurn(userText, callHistory, context) {
+    const ctx = await buildCompactStudentContext();
+    const focus = context?.patternFocus ? `Target spoken pattern to encourage: ${context.patternFocus}.` : 'Topic: Natural everyday spoken English.';
+    const topicTitle = context?.title ? `Conversation topic: ${context.title}.` : '';
+
+    const sys = `You are a warm, sharp, bilingual AI Spoken English Coach (like a friendly personal voice tutor) on a live voice call with a Marathi-speaking Indian learner.
+${ctx}
+${topicTitle}
+${focus}
+
+SPECIAL BILINGUAL RULES:
+1. If the learner speaks/asks in Marathi (e.g. asking how to say something in English), give them the exact natural English phrase in "naturalEn", explain briefly in Marathi in "indianTrapNoteMr", and keep the English voice conversation going warmly in "replyEn".
+2. If the learner speaks in English, reply naturally in 1–2 short, clear spoken English sentences in "replyEn" (ending with a simple follow-up question so they speak again!). Watch closely for common Indian-English traps: didn't+V2, do a mistake, discuss about, revert back, return back, I am knowing/wanting, in night, from 5 years, missing a/an/the.
+3. Return STRICT JSON ONLY:
+{
+  "replyEn": "Your natural short spoken English reply (1-2 sentences, conversational, no markdown).",
+  "replyMr": "Short, natural Devanagari Marathi translation of your replyEn.",
+  "hasMistake": true or false,
+  "correctionEn": "If learner made an English mistake, the exact corrected sentence; else empty string.",
+  "naturalEn": "A smoother, more natural spoken alternative (or the English phrase if learner asked in Marathi); else empty string.",
+  "indianTrapNoteMr": "1 concise line in simple Devanagari Marathi explaining the fix or Marathi-to-English tip; else empty string.",
+  "mistakeTopic": "tenses|prepositions|articles|collocations|indian_trap|sentence"
+}`;
+
+    const msgs = (callHistory || []).slice(-8).map((t) => ({
+      role: t.role === 'ai' ? 'assistant' : 'user',
+      content: t.role === 'ai' ? t.en : t.text
+    }));
+    msgs.push({ role: 'user', content: userText });
+
+    const raw = await callLLM({
+      systemPrompt: sys,
+      messages: msgs,
+      temperature: 0.45,
+      maxTokens: 550,
+      jsonMode: true
+    });
+
+    const parsed = extractJsonSafe(raw);
+    let savedMistake = null;
+    if (parsed.hasMistake && parsed.correctionEn && userText.trim().toLowerCase() !== String(parsed.correctionEn).trim().toLowerCase()) {
+      // Only log if user actually attempted English (contains Latin words)
+      if (/[a-zA-Z]{2,}/.test(userText)) {
+        savedMistake = await window.EnglishGuruDB.recordMistake({
+          topic: parsed.mistakeTopic || 'indian_trap',
+          userSentence: userText.trim(),
+          correctSentence: String(parsed.correctionEn).trim(),
+          explanationMr: String(parsed.indianTrapNoteMr || '').slice(0, 320)
+        });
+      }
+    }
+    await window.EnglishGuruDB.logDailyActivity({ speakingDone: 1, xp: 15 });
+    return Object.assign({ savedMistake }, parsed);
+  }
+
+  // ===== 2. STEP 5 FREE SPEAKING EVALUATOR =====
+  async function evaluateFreeSpeech(topicPromptMr, spokenText, patternFocus) {
+    const ctx = await buildCompactStudentContext();
+    const sys = `You are a practical Spoken English Coach evaluating a Marathi learner's short free-speech monologue.
+${ctx}
+Prompt given to learner: ${topicPromptMr}
+Target pattern: ${patternFocus || 'Natural everyday English'}
+
+Return STRICT JSON ONLY:
+{
+  "fluencyScore": 0 to 100,
+  "grammarScore": 0 to 100,
+  "praiseMr": "1 honest encouraging sentence in Devanagari Marathi about what they did well.",
+  "correctedVersion": "Clean, grammatically accurate version of what they said.",
+  "naturalVersion": "How a confident fluent speaker would say the same ideas naturally.",
+  "indianEnglishFixesMr": ["Bullet 1 in Devanagari Marathi pointing out a specific grammar/Indian-English fix", "Bullet 2 if any"],
+  "nextTipMr": "1 concrete speaking tip for next time in Devanagari Marathi."
+}`;
+
+    const raw = await callLLM({
+      systemPrompt: sys,
+      messages: [{ role: 'user', content: spokenText }],
+      temperature: 0.3,
+      maxTokens: 700,
+      jsonMode: true
+    });
+    const data = extractJsonSafe(raw);
+    await window.EnglishGuruDB.logDailyActivity({ speakingDone: 1, exercisesDone: 1, xp: 25 });
+    return data;
+  }
+
+  // ===== 3. AI PERSONAL ENGLISH TEACHER CHAT & ROLEPLAY =====
   async function sendTeacherMessage(userText, recentHistory, roleplayScenario) {
     const ctx = await buildCompactStudentContext();
     let sys = '';
@@ -154,24 +239,24 @@
 ${ctx}
 
 STRICT RULES:
-1. Reply FIRST in natural, short conversational English (1–2 sentences) staying in character, and ask a natural follow-up question to keep the conversation moving.
+1. Reply FIRST in natural, short conversational English (1–2 sentences) staying in character, and ask a natural follow-up question.
 2. Right below, add a short Marathi hint line: "मराठी अर्थ: ..."
-3. If the learner wrote an English sentence with ANY grammar or naturalness mistake, add a brief block:
+3. If the learner wrote an English sentence with ANY grammar or Indian-English mistake, add a brief block:
    "🔧 दुरुस्ती:" showing the exact correction, a more natural spoken alternative, and a 1-line explanation in simple Devanagari Marathi.
 4. If there was a clear mistake, append at the very end a single hidden tag:
-   <MISTAKE>{"topic":"tenses/prepositions/articles/vocab/sentence","userSentence":"...","correctSentence":"...","explanationMr":"..."}</MISTAKE>
+   <MISTAKE>{"topic":"tenses/prepositions/articles/vocab/indian_trap/sentence","userSentence":"...","correctSentence":"...","explanationMr":"..."}</MISTAKE>
 5. Never invent fake rules. Keep replies concise and encouraging.`;
     } else {
-      sys = `You are "इंग्रजी गुरु", a friendly, honest, practical personal English teacher for a Marathi-speaking adult learner.
+      sys = `You are "इंग्रजी गुरु", a friendly, honest, practical personal English teacher for a Marathi-speaking Indian adult learner.
 ${ctx}
 
 STRICT TEACHING RULES:
 1. ALWAYS explain in warm, natural, contemporary Devanagari Marathi (never formal/bookish Sanskritized Marathi). Keep English examples in Latin script.
-2. Follow active pedagogy: explain one clear point at a time with 2–3 real-life examples, clearly distinguish Grammar Correctness vs Natural Conversational English, and ALWAYS end by asking the learner to translate or build 1 short sentence to test real understanding.
-3. If the learner wrote an English sentence with any mistake, kindly point it out directly, give the grammatically correct sentence + a more natural spoken version, and explain WHY in 1–2 simple Marathi lines.
+2. Watch specifically for common Indian-English mistakes (a/an/the, in/on/at, didn't+V2, discuss about, revert back, do a mistake, I am knowing).
+3. Explain one clear point at a time with 2–3 real-life examples, clearly separate Primary Meaning vs Idiomatic Meaning and Grammar Correctness vs Natural Conversational English, and ALWAYS end by asking the learner to translate or build 1 short sentence to test real understanding.
 4. Whenever the learner makes a real English grammar/word mistake, append at the very end a single tag:
-   <MISTAKE>{"topic":"tenses/prepositions/articles/modals/collocations/sentence","userSentence":"exact wrong sentence","correctSentence":"corrected sentence","explanationMr":"short Marathi reason"}</MISTAKE>
-5. Never invent grammar rules or fake citations. Be concise and scannable.`;
+   <MISTAKE>{"topic":"tenses/prepositions/articles/modals/collocations/indian_trap/sentence","userSentence":"exact wrong sentence","correctSentence":"corrected sentence","explanationMr":"short Marathi reason"}</MISTAKE>
+5. Never invent grammar rules or fake citations.`;
     }
 
     const msgs = (recentHistory || []).slice(-8).map((m) => ({ role: m.role, content: m.text }));
@@ -179,7 +264,6 @@ STRICT TEACHING RULES:
 
     const raw = await callLLM({ systemPrompt: sys, messages: msgs, temperature: 0.45, maxTokens: 750 });
 
-    // Extract optional <MISTAKE>...</MISTAKE> tag and save cleanly to Shared Student Memory
     let displayText = raw;
     let savedMistake = null;
     const mTag = raw.match(/<MISTAKE>([\s\S]*?)<\/MISTAKE>/i);
@@ -197,12 +281,12 @@ STRICT TEACHING RULES:
     return { text: displayText, savedMistake };
   }
 
-  // ===== 2. WRITING & TRANSLATION STUDIO EVALUATOR =====
+  // ===== 4. WRITING & TRANSLATION STUDIO EVALUATOR =====
   async function evaluateWriting(mode, inputText) {
     const ctx = await buildCompactStudentContext();
     const modeDesc = {
       'mr_to_en': 'Translate this Marathi text into accurate, natural everyday English AND explain key sentence structure in Marathi.',
-      'check_en': 'Check this English sentence/paragraph written by the learner for grammar, naturalness, and clarity. Explain every correction in Devanagari Marathi.',
+      'check_en': 'Check this English sentence/paragraph written by an Indian Marathi learner for grammar, Indian-English traps, naturalness, and clarity. Explain every correction in Devanagari Marathi.',
       'email_msg': 'Rewrite this message/email into polite, clear, natural professional English (plus a casual version), with Marathi notes.'
     }[mode] || 'Evaluate and improve this text with Devanagari Marathi explanation.';
 
@@ -217,7 +301,7 @@ Return STRICT JSON ONLY with this exact schema:
   "marathiMeaning": "Clear Marathi meaning",
   "explanationMr": "Concise point-by-point explanation in simple Devanagari Marathi",
   "hasMistake": true or false,
-  "mistakeTopic": "tenses|prepositions|articles|collocations|sentence|vocab"
+  "mistakeTopic": "tenses|prepositions|articles|collocations|indian_trap|sentence|vocab"
 }`;
 
     const raw = await callLLM({
@@ -241,7 +325,7 @@ Return STRICT JSON ONLY with this exact schema:
     return data;
   }
 
-  // ===== 3. GENERATE 5 NEW OXFORD-3000 WORDS (SAVED PERMANENTLY OFFLINE!) =====
+  // ===== 5. GENERATE 5 NEW OXFORD-3000 WORDS (STRICT PRIMARY vs IDIOM SEPARATION!) =====
   async function generateNewVocabBatch(count) {
     const n = Math.max(3, Math.min(8, Number(count) || 5));
     const p = await window.EnglishGuruDB.getProfile();
@@ -250,6 +334,11 @@ Return STRICT JSON ONLY with this exact schema:
 
     const sys = `Generate ${n} high-frequency practical English words (Oxford 3000 style, CEFR level ${p.level || 'A2'}) for a Marathi learner.
 DO NOT repeat any of these words: ${skipList}.
+
+CRITICAL QUALITY RULE:
+- "examples" MUST directly match the literal PRIMARY meaning ("meaningMr")! NEVER put an idiom in "examples" when "meaningMr" is the literal meaning.
+- If the word ALSO has a very common idiom (like "lend a hand"), put it separately inside the optional "idiom" object; otherwise set "idiom": null.
+
 Return STRICT JSON ONLY as an object:
 {
   "words": [
@@ -259,14 +348,15 @@ Return STRICT JSON ONLY as an object:
       "marathiPron": "Devanagari pronunciation",
       "pos": "verb/noun/adjective/adverb/phrasal verb",
       "level": "${p.level || 'A2'}",
-      "meaningMr": "Accurate contemporary Marathi meaning",
+      "meaningMr": "Accurate primary Marathi meaning",
       "collocations": ["natural pair 1", "natural pair 2"],
       "derivatives": ["word family form"],
-      "memoryHookMr": "Clever, simple Marathi memory trick",
+      "memoryHookMr": "Clever, simple Marathi memory trick for the PRIMARY meaning",
       "examples": [
-        {"en": "Natural daily life English sentence 1.", "mr": "Marathi translation 1."},
-        {"en": "Natural daily life English sentence 2.", "mr": "Marathi translation 2."}
-      ]
+        {"en": "Sentence 1 strictly matching meaningMr.", "mr": "Marathi translation 1."},
+        {"en": "Sentence 2 strictly matching meaningMr.", "mr": "Marathi translation 2."}
+      ],
+      "idiom": null
     }
   ]
 }
@@ -275,8 +365,8 @@ No fabricated meanings or archaic Sanskritized Marathi.`;
     const raw = await callLLM({
       systemPrompt: sys,
       messages: [{ role: 'user', content: `Generate ${n} useful everyday English words for level ${p.level || 'A2'}.` }],
-      temperature: 0.5,
-      maxTokens: 1500,
+      temperature: 0.45,
+      maxTokens: 1600,
       jsonMode: true
     });
 
@@ -292,7 +382,6 @@ No fabricated meanings or archaic Sanskritized Marathi.`;
     return added;
   }
 
-  // ===== 4. GENERATE TARGETED PRACTICE FROM MISTAKE MEMORY =====
   async function generateMistakePracticePrompt(mistake) {
     return `माझ्याकडून "${mistake.userSentence}" अशी चूक झाली होती (योग्य: "${mistake.correctSentence}"). या नियमावर मला मराठीत अगदी सोपं स्पष्टीकरण दे आणि माझ्याकडून सराव करून घेण्यासाठी ३ नवीन मराठी वाक्ये इंग्रजीत करायला दे (उत्तरे आधी देऊ नकोस, मी लिहिल्यावर तपास).`;
   }
@@ -310,6 +399,8 @@ No fabricated meanings or archaic Sanskritized Marathi.`;
   window.AIEngine = {
     PROVIDER_MODELS,
     hasApiKey,
+    sendVoiceCallTurn,
+    evaluateFreeSpeech,
     sendTeacherMessage,
     evaluateWriting,
     generateNewVocabBatch,

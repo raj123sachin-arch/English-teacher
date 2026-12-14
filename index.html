@@ -39,13 +39,14 @@
       <header class="app-header">
         <div>
           <h1 class="brand-title">अभ्यास (Learn)</h1>
-          <div class="brand-sub">ग्रामर अकादमी, ऑक्सफर्ड शब्द व संभाषण</div>
+          <div class="brand-sub">फ्लुअन्सी लूप, ग्रामर, ऑक्सफर्ड शब्द व संभाषण</div>
         </div>
       </header>
-      <div class="sub-tabs-bar">
-        <button type="button" class="sub-tab active" data-ltab="grammar" onclick="EnglishGuruApp.setLearnTab('grammar')">📘 ग्रामर</button>
+      <div class="sub-tabs-bar four">
+        <button type="button" class="sub-tab active" data-ltab="fluency" onclick="EnglishGuruApp.setLearnTab('fluency')">⚡ फ्लुअन्सी</button>
+        <button type="button" class="sub-tab" data-ltab="grammar" onclick="EnglishGuruApp.setLearnTab('grammar')">📘 ग्रामर</button>
         <button type="button" class="sub-tab" data-ltab="vocab" onclick="EnglishGuruApp.setLearnTab('vocab')">🧠 शब्दबँक</button>
-        <button type="button" class="sub-tab" data-ltab="scenarios" onclick="EnglishGuruApp.setLearnTab('scenarios')">💬 संभाषण</button>
+        <button type="button" class="sub-tab" data-ltab="scenarios" onclick="EnglishGuruApp.setLearnTab('scenarios')">💬 प्रसंग</button>
       </div>
       <div id="learn-body" class="page-scroll"></div>
     </section>
@@ -55,13 +56,14 @@
       <header class="app-header">
         <div>
           <h1 class="brand-title">सराव लॅब (AI Lab)</h1>
-          <div class="brand-sub">एआय शिक्षक, लेखन तपासणी व आवाज सराव</div>
+          <div class="brand-sub">व्हॉईस कॉल ट्यूटर, एआय चॅट, लेखन व आवाज सराव</div>
         </div>
       </header>
-      <div class="sub-tabs-bar">
-        <button type="button" class="sub-tab active" data-atab="chat" onclick="EnglishGuruApp.setLabTab('chat')">🤖 एआय शिक्षक</button>
+      <div class="sub-tabs-bar four">
+        <button type="button" class="sub-tab active" data-atab="call" onclick="EnglishGuruApp.setLabTab('call')">📞 कॉल</button>
+        <button type="button" class="sub-tab" data-atab="chat" onclick="EnglishGuruApp.setLabTab('chat')">🤖 चॅट</button>
         <button type="button" class="sub-tab" data-atab="writing" onclick="EnglishGuruApp.setLabTab('writing')">✍️ लेखन</button>
-        <button type="button" class="sub-tab" data-atab="voice" onclick="EnglishGuruApp.setLabTab('voice')">🎤 बोलणे-ऐकणे</button>
+        <button type="button" class="sub-tab" data-atab="voice" onclick="EnglishGuruApp.setLabTab('voice')">🎤 सराव</button>
       </div>
       <div id="lab-body" class="lab-container"></div>
     </section>
@@ -86,14 +88,14 @@
         <span class="bnav-ic">📚</span><span>अभ्यास</span>
       </button>
       <button type="button" class="bnav-btn" data-view="lab" onclick="EnglishGuruApp.showView('lab')">
-        <span class="bnav-ic">🤖</span><span>सराव</span>
+        <span class="bnav-ic">📞</span><span>सराव</span>
       </button>
       <button type="button" class="bnav-btn" data-view="progress" onclick="EnglishGuruApp.showView('progress')">
         <span class="bnav-ic">📊</span><span>प्रगती</span>
       </button>
     </nav>
 
-    <!-- Fullscreen Modal / Sheet Overlay (Lessons, Assessment, SRS Flashcards, Scenarios) -->
+    <!-- Fullscreen Modal / Sheet Overlay (Fluency Loop, Lessons, Assessment, SRS, Scenarios) -->
     <div id="modal-backdrop" class="modal-backdrop hidden" onclick="EnglishGuruApp.closeModal()"></div>
     <div id="app-modal" class="app-modal hidden"></div>
 

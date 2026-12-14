@@ -1,7 +1,8 @@
 /* ============================================================================
-   इंग्रजी गुरु (English Guru) — Verified Offline Curriculum Data (curriculum_data.js)
+   इंग्रजी गुरु (English Guru v1.1) — Verified Offline Curriculum Data
    12-Q CEFR Assessment | 12 Core 80/20 Grammar Lessons | 40 Curated Oxford-3000
-   Words + Collocations & Hooks | 8 Real-Life Scenarios | 16 Speak/Listen Drills
+   Words (Primary + Idiomatic Separated) | 8 Supernova-Style 5-Step Fluency
+   Modules | 8 Real-Life Scenarios | 16 Speak/Listen Drills
    ============================================================================ */
 window.CurriculumData = {
   "ASSESSMENT_QUESTIONS": [
@@ -972,7 +973,7 @@ window.CurriculumData = {
       "ipa": "/əˈfɔːrd/",
       "marathiPron": "अफोर्ड",
       "pos": "verb",
-      "meaningMr": "परवडणे (आर्थिक किंवा वेळेनुसार)",
+      "meaningMr": "परवडणे (आर्थिक किंवा वेळेच्या दृष्टीने)",
       "collocations": [
         "can't afford to",
         "afford a house"
@@ -983,12 +984,12 @@ window.CurriculumData = {
       "memoryHookMr": "'अ-फोर्ड' — फोर्ड गाडी घ्यायला खिशात पैसे परवडायला हवेत!",
       "examples": [
         {
-          "en": "I can't afford to waste time right now.",
-          "mr": "मला आत्ता वेळ वाया घालवणं परवडणार नाही."
+          "en": "We can't afford a new car right now.",
+          "mr": "आपल्याला आत्ता नवीन गाडी घेणं परवडणार नाही."
         },
         {
-          "en": "This hotel is clean and affordable.",
-          "mr": "हे हॉटेल स्वच्छ आणि परवडणारं आहे."
+          "en": "I can't afford to waste time today.",
+          "mr": "मला आज वेळ वाया घालवणं परवडणार नाही."
         }
       ]
     },
@@ -1028,7 +1029,7 @@ window.CurriculumData = {
       "ipa": "/ˈbɒr.oʊ/",
       "marathiPron": "बॉरो",
       "pos": "verb",
-      "meaningMr": "उसने घेणे (परत देण्यासाठी)",
+      "meaningMr": "उसने घेणे (परत देण्याच्या अटीवर)",
       "collocations": [
         "borrow money",
         "borrow a pen"
@@ -1039,12 +1040,12 @@ window.CurriculumData = {
       "memoryHookMr": "Borrow = घेणे, Lend = देणे. 'B' म्हणजे Buy सारखं आपल्याकडे घेणं!",
       "examples": [
         {
-          "en": "May I borrow your pen for a minute?",
-          "mr": "मी एक मिनिटासाठी तुमचा पेन घेऊ का?"
+          "en": "He borrowed ₹500 from his friend yesterday.",
+          "mr": "त्याने काल मित्राकडून ५०० रुपये उसने घेतले."
         },
         {
-          "en": "He borrowed some money from his friend.",
-          "mr": "त्याने मित्राकडून थोडे पैसे उसने घेतले."
+          "en": "May I borrow your pen for a minute?",
+          "mr": "मी एक मिनिटासाठी तुमचा पेन उसना घेऊ का?"
         }
       ]
     },
@@ -1056,7 +1057,7 @@ window.CurriculumData = {
       "ipa": "/lend/",
       "marathiPron": "लेंड",
       "pos": "verb",
-      "meaningMr": "उसने देणे",
+      "meaningMr": "उसने देणे (परत मिळण्याच्या अटीवर)",
       "collocations": [
         "lend a hand",
         "lend money"
@@ -1064,17 +1065,23 @@ window.CurriculumData = {
       "derivatives": [
         "lender (देणारा)"
       ],
-      "memoryHookMr": "'Lend a hand' म्हणजे मदतीचा हात देणं.",
+      "memoryHookMr": "Borrow = उसने घेणे, Lend = उसने देणे. 'L' म्हणजे 'लोन' (उधार) देणं!",
       "examples": [
         {
-          "en": "Could you lend me a hand with this box?",
-          "mr": "हा बॉक्स उचलायला थोडी मदत करशील का?"
+          "en": "I lent him ₹500 yesterday.",
+          "mr": "मी त्याला काल ५०० रुपये उसने दिले."
         },
         {
-          "en": "I lent him my umbrella yesterday.",
-          "mr": "मी त्याला काल माझी छत्री दिली होती."
+          "en": "Can you lend me your umbrella for today?",
+          "mr": "तुझी छत्री आजच्यापुरती उसने देशील का?"
         }
-      ]
+      ],
+      "idiom": {
+        "phrase": "lend a hand",
+        "meaningMr": "मदत करणे (स्वतंत्र वाक्प्रचार)",
+        "en": "Could you lend me a hand with this box?",
+        "mr": "हा बॉक्स उचलायला थोडी मदत करशील का?"
+      }
     },
     {
       "id": "v05",
@@ -1124,14 +1131,20 @@ window.CurriculumData = {
       "memoryHookMr": "ट्रेन किंवा फ्लाईट 'डिले' झाली म्हणजे उशीर झाला.",
       "examples": [
         {
-          "en": "Sorry for the delay in replying.",
-          "mr": "उत्तर द्यायला उशीर झाल्याबद्दल क्षमस्व."
+          "en": "Heavy rain delayed the delivery by two hours.",
+          "mr": "जोराच्या पावसामुळे डिलिव्हरीला दोन तास उशीर झाला."
         },
         {
-          "en": "Heavy rain delayed the delivery.",
-          "mr": "जोराच्या पावसामुळे डिलिव्हरीला उशीर झाला."
+          "en": "Sorry for the delay in replying.",
+          "mr": "उत्तर द्यायला उशीर झाल्याबद्दल क्षमस्व."
         }
-      ]
+      ],
+      "idiom": {
+        "phrase": "without delay",
+        "meaningMr": "अजिबात उशीर न करता / तात्काळ",
+        "en": "Please send the bill without delay.",
+        "mr": "कृपया बिल अजिबात उशीर न करता पाठवा."
+      }
     },
     {
       "id": "v07",
@@ -1184,10 +1197,16 @@ window.CurriculumData = {
           "mr": "रोजच्या सरावाने तुझं बोलण्याचं इंग्रजी सुधारेल."
         },
         {
-          "en": "There is always room for improvement.",
-          "mr": "सुधारणेला नेहमीच वाव असतो."
+          "en": "His health has improved a lot this week.",
+          "mr": "या आठवड्यात त्याची तब्येत खूप सुधारली आहे."
         }
-      ]
+      ],
+      "idiom": {
+        "phrase": "room for improvement",
+        "meaningMr": "सुधारणेला वाव असणे",
+        "en": "Your speech was good, but there is still room for improvement.",
+        "mr": "तुझं भाषण छान होतं, पण अजून सुधारणेला वाव आहे."
+      }
     },
     {
       "id": "v09",
@@ -1212,10 +1231,16 @@ window.CurriculumData = {
           "mr": "त्याच्या आवाजातला बदल तुझ्या लक्षात आला का?"
         },
         {
-          "en": "Thank you for coming on such short notice.",
-          "mr": "इतक्या कमी वेळात बोलावूनही आल्याबद्दल धन्यवाद."
+          "en": "I noticed a small mistake in the bill.",
+          "mr": "बिलातली एक छोटी चूक माझ्या लक्षात आली."
         }
-      ]
+      ],
+      "idiom": {
+        "phrase": "on short notice",
+        "meaningMr": "खूप कमी वेळ देऊन / अचानक सांगून",
+        "en": "Thank you for coming on such short notice.",
+        "mr": "इतक्या कमी वेळात बोलावूनही आल्याबद्दल धन्यवाद."
+      }
     },
     {
       "id": "v10",
@@ -1301,7 +1326,13 @@ window.CurriculumData = {
           "en": "UPI makes daily payments very convenient.",
           "mr": "यूपीआयमुळे रोजचे व्यवहार खूप सोयीचे होतात."
         }
-      ]
+      ],
+      "idiom": {
+        "phrase": "at your convenience",
+        "meaningMr": "तुमच्या सोयीनुसार",
+        "en": "Please reply at your convenience.",
+        "mr": "कृपया तुमच्या सोयीनुसार उत्तर द्या."
+      }
     },
     {
       "id": "v13",
@@ -1322,14 +1353,20 @@ window.CurriculumData = {
       "memoryHookMr": "बोलताना अडखळणं किंवा मागेपुढे पाहणं म्हणजे हेझिटेट.",
       "examples": [
         {
-          "en": "Don't hesitate to ask if you have any doubt.",
-          "mr": "काही शंका असेल तर विचारायला अजिबात संकोच करू नकोस."
+          "en": "He hesitated for a second before answering.",
+          "mr": "उत्तर देण्याआधी तो क्षणभर कचरला."
         },
         {
-          "en": "He spoke English without any hesitation.",
-          "mr": "तो कोणत्याही संकोचाशिवाय इंग्रजी बोलला."
+          "en": "She spoke English without any hesitation.",
+          "mr": "ती कोणत्याही संकोचाशिवाय इंग्रजी बोलली."
         }
-      ]
+      ],
+      "idiom": {
+        "phrase": "don't hesitate to...",
+        "meaningMr": "अजिबात संकोच करू नका",
+        "en": "Don't hesitate to ask if you have any doubt.",
+        "mr": "काही शंका असेल तर विचारायला अजिबात संकोच करू नकोस."
+      }
     },
     {
       "id": "v14",
@@ -1766,7 +1803,7 @@ window.CurriculumData = {
       "ipa": "/ˈfɪɡ.jər aʊt/",
       "marathiPron": "फिगर आऊट",
       "pos": "phrasal verb",
-      "meaningMr": "समजून घेणे, उपाय शोधून काढणे",
+      "meaningMr": "समजून घेणे, उपाय शोधून काढणे (वाक्प्रचार)",
       "collocations": [
         "figure out how to",
         "figure it out"
@@ -1792,7 +1829,7 @@ window.CurriculumData = {
       "ipa": "/kʌm əˈkrɒs/",
       "marathiPron": "कम अक्रॉस",
       "pos": "phrasal verb",
-      "meaningMr": "अचानक भेटणे किंवा सापडणे",
+      "meaningMr": "अचानक भेटणे किंवा सापडणे (वाक्प्रचार)",
       "collocations": [
         "come across an article",
         "come across a word"
@@ -2085,7 +2122,13 @@ window.CurriculumData = {
           "en": "Travel gives you a fresh perspective on life.",
           "mr": "प्रवासामुळे आयुष्याकडे पाहण्याचा नवा दृष्टिकोन मिळतो."
         }
-      ]
+      ],
+      "idiom": {
+        "phrase": "put things into perspective",
+        "meaningMr": "गोष्टी शांतपणे व योग्य संदर्भात समजून घेणे",
+        "en": "Taking a short break helps put things into perspective.",
+        "mr": "थोडा ब्रेक घेतल्यावर गोष्टी शांतपणे व योग्य संदर्भात समजतात."
+      }
     }
   ],
   "SCENARIOS": [
@@ -2426,6 +2469,1207 @@ window.CurriculumData = {
       "level": "B2",
       "en": "Let's take a pragmatic approach and keep it simple.",
       "mr": "आपण वास्तववादी दृष्टिकोन ठेवूया आणि हे सोपं ठेवूया."
+    }
+  ],
+  "FLUENCY_MODULES": [
+    {
+      "id": "fm1",
+      "order": 1,
+      "level": "A1",
+      "titleMr": "१. रोजच्या सवयी सहज सांगणे",
+      "patternEn": "I usually [V1]...  /  He always [V1+s]...",
+      "patternExplainMr": "व्याकरणाची मोठी नावं न रटता फक्त हा साचा लक्षात ठेव: स्वतःच्या सवयीसाठी 'I usually + क्रियापद', आणि दुसऱ्या एका व्यक्तीसाठी क्रियापदापुढे 's' लावायचा ('He wakes up', 'She drinks').",
+      "indianTrap": {
+        "wrongEn": "Daily he wake up at 6 AM.",
+        "rightEn": "He usually wakes up at 6 AM every day.",
+        "whyMr": "इंग्रजीत 'Daily' वाक्याच्या सुरुवातीला न ठेवता शेवटी 'every day' ठेवतात, आणि He सोबत 'wakes' वापरतात."
+      },
+      "step1Examples": [
+        {
+          "en": "I usually wake up at 6 AM.",
+          "mr": "मी सहसा सकाळी ६ वाजता उठतो."
+        },
+        {
+          "en": "I drink warm water after waking up.",
+          "mr": "मी उठल्यावर कोमट पाणी पितो."
+        },
+        {
+          "en": "He checks the market rates every morning.",
+          "mr": "तो रोज सकाळी बाजारभाव तपासतो."
+        }
+      ],
+      "jumbles": [
+        {
+          "mr": "मी सहसा सकाळी लवकर उठतो.",
+          "words": [
+            "wake",
+            "I",
+            "early",
+            "usually",
+            "up",
+            "in",
+            "the",
+            "morning."
+          ],
+          "answerEn": "I usually wake up early in the morning."
+        },
+        {
+          "mr": "ती रोज संध्याकाळी चालायला जाते.",
+          "words": [
+            "goes",
+            "She",
+            "walk",
+            "for",
+            "a",
+            "every",
+            "evening."
+          ],
+          "answerEn": "She goes for a walk every evening."
+        },
+        {
+          "mr": "मी बाहेरचं अन्न सहसा खात नाही.",
+          "words": [
+            "don't",
+            "I",
+            "food.",
+            "eat",
+            "usually",
+            "outside"
+          ],
+          "answerEn": "I don't usually eat outside food."
+        }
+      ],
+      "rapidDrills": [
+        {
+          "mr": "मी रोज सकाळी ६ वाजता उठतो.",
+          "accepted": [
+            "i wake up at 6 am every day",
+            "i wake up at 6 every morning",
+            "i usually wake up at 6 am",
+            "i get up at 6 am every day"
+          ],
+          "sampleEn": "I wake up at 6 AM every day.",
+          "tipMr": "I + wake up + at 6 AM + every day."
+        },
+        {
+          "mr": "तो रोज वर्तमानपत्र वाचतो.",
+          "accepted": [
+            "he reads the newspaper every day",
+            "he reads newspaper every day",
+            "he reads the newspaper daily"
+          ],
+          "sampleEn": "He reads the newspaper every day.",
+          "tipMr": "He सोबत 'reads' (s लागतो)."
+        },
+        {
+          "mr": "मी रात्री चहा पीत नाही.",
+          "accepted": [
+            "i don't drink tea at night",
+            "i do not drink tea at night",
+            "i don't take tea at night"
+          ],
+          "sampleEn": "I don't drink tea at night.",
+          "tipMr": "रात्रीसाठी 'at night' वापरतात, 'in night' नाही."
+        },
+        {
+          "mr": "तू रविवारी काय करतोस?",
+          "accepted": [
+            "what do you do on sundays",
+            "what do you do on sunday",
+            "what do you usually do on sundays",
+            "what do you do on sunday?"
+          ],
+          "sampleEn": "What do you do on Sundays?",
+          "tipMr": "वारापुढे 'on' येतं."
+        },
+        {
+          "mr": "आम्ही रोज १५ मिनिटे इंग्रजीचा सराव करतो.",
+          "accepted": [
+            "we practice english for 15 minutes every day",
+            "we practice english for fifteen minutes every day",
+            "we practice english 15 minutes daily"
+          ],
+          "sampleEn": "We practice English for 15 minutes every day.",
+          "tipMr": "कालावधीसाठी 'for 15 minutes'."
+        }
+      ],
+      "voiceCallPrompt": {
+        "aiOpenerEn": "Hi! Let's practice talking about daily routines. What time do you usually wake up, and what is the first thing you do?",
+        "aiOpenerMr": "हाय! आपण रोजच्या दिनचर्येबद्दल बोलण्याचा सराव करूया. तू सहसा किती वाजता उठतोस आणि उठल्यावर पहिलं काम काय करतोस?",
+        "goalMr": "तुझ्या सकाळच्या आणि संध्याकाळच्या २-३ सवयी 'I usually...' वापरून सांग.",
+        "patternFocus": "Simple Present daily habits (usually / always / every day / at night)"
+      },
+      "offlineCallTurns": [
+        {
+          "aiEn": "What time do you usually wake up in the morning?",
+          "aiMr": "तू सकाळी सहसा किती वाजता उठतोस?",
+          "hintEn": "I usually wake up at 6 AM."
+        },
+        {
+          "aiEn": "Nice! What do you do after waking up?",
+          "aiMr": "छान! उठल्यावर तू काय करतोस?",
+          "hintEn": "I exercise and drink water."
+        },
+        {
+          "aiEn": "And how do you spend your evenings?",
+          "aiMr": "आणि तुझी संध्याकाळ कशी जाते?",
+          "hintEn": "I usually read or spend time with family."
+        }
+      ],
+      "freeSpeakTopic": {
+        "promptMr": "तुझी सकाळची दिनचर्या ३० सेकंद इंग्रजीत सांग (उठण्याची वेळ, व्यायाम, नाश्ता, कामाला सुरुवात).",
+        "starterEn": "I usually start my day at...",
+        "checklistMr": [
+          "'usually' किंवा 'every day' किमान २ वेळा वापरलं का?",
+          "वेळेपुढे 'at' (at 6 AM) वापरलं का?",
+          "दुसऱ्या व्यक्तीबद्दल बोलताना क्रियापदाला 's' लावला का?"
+        ]
+      }
+    },
+    {
+      "id": "fm2",
+      "order": 2,
+      "level": "A1",
+      "titleMr": "२. काल काय घडलं ते आत्मविश्वासाने सांगणे",
+      "patternEn": "I [V2] yesterday.  /  I didn't [V1].  /  Did you [V1]?",
+      "patternExplainMr": "भूतकाळ सांगताना फक्त एकच गोष्ट लक्षात ठेव: होकारार्थी वाक्यात दुसरं रूप (went, called, bought), पण 'did' किंवा 'didn't' आलं की लगेच पहिलं रूप (go, call, buy)!",
+      "indianTrap": {
+        "wrongEn": "I didn't went to the market yesterday.",
+        "rightEn": "I didn't go to the market yesterday.",
+        "whyMr": "'didn't' मध्येच भूतकाळ आला आहे, त्यामुळे पुन्हा 'went' न वापरता मूळ रूप 'go' वापरतात."
+      },
+      "step1Examples": [
+        {
+          "en": "I visited my friend yesterday evening.",
+          "mr": "मी काल संध्याकाळी माझ्या मित्राला भेटलो."
+        },
+        {
+          "en": "I didn't get time to call you.",
+          "mr": "मला तुला फोन करायला वेळ मिळाला नाही."
+        },
+        {
+          "en": "Did you check the message I sent?",
+          "mr": "मी पाठवलेला मेसेज तू पाहिलास का?"
+        }
+      ],
+      "jumbles": [
+        {
+          "mr": "मी काल तुला दोनदा फोन केला.",
+          "words": [
+            "called",
+            "I",
+            "yesterday.",
+            "twice",
+            "you"
+          ],
+          "answerEn": "I called you twice yesterday."
+        },
+        {
+          "mr": "मला तुझा फोन आला नाही.",
+          "words": [
+            "get",
+            "I",
+            "call.",
+            "didn't",
+            "your"
+          ],
+          "answerEn": "I didn't get your call."
+        },
+        {
+          "mr": "तू काल रात्री काय जेवलास?",
+          "words": [
+            "did",
+            "What",
+            "eat",
+            "you",
+            "night?",
+            "last"
+          ],
+          "answerEn": "What did you eat last night?"
+        }
+      ],
+      "rapidDrills": [
+        {
+          "mr": "मी काल बाजारात गेलो होतो.",
+          "accepted": [
+            "i went to the market yesterday",
+            "yesterday i went to the market"
+          ],
+          "sampleEn": "I went to the market yesterday.",
+          "tipMr": "फक्त 'I went' पुरेसं — 'I had gone' नको."
+        },
+        {
+          "mr": "त्याने मला उत्तर दिलं नाही.",
+          "accepted": [
+            "he didn't reply to me",
+            "he did not reply to me",
+            "he didn't answer me",
+            "he did not answer me"
+          ],
+          "sampleEn": "He didn't reply to me.",
+          "tipMr": "didn't + reply (replied नाही!)."
+        },
+        {
+          "mr": "तू काल वीज बिल भरलंस का?",
+          "accepted": [
+            "did you pay the electricity bill yesterday",
+            "did you pay the light bill yesterday",
+            "did you pay the electricity bill yesterday?"
+          ],
+          "sampleEn": "Did you pay the electricity bill yesterday?",
+          "tipMr": "Did + you + pay (paid नाही!)."
+        },
+        {
+          "mr": "आम्ही काल संध्याकाळी खूप गप्पा मारल्या.",
+          "accepted": [
+            "we talked a lot yesterday evening",
+            "we chatted a lot yesterday evening",
+            "we had a long chat yesterday evening"
+          ],
+          "sampleEn": "We talked a lot yesterday evening.",
+          "tipMr": "talked a lot / chatted a lot."
+        },
+        {
+          "mr": "मला काल वेळ मिळाला नाही.",
+          "accepted": [
+            "i didn't get time yesterday",
+            "i did not get time yesterday",
+            "i didn't have time yesterday"
+          ],
+          "sampleEn": "I didn't get time yesterday.",
+          "tipMr": "didn't get time / didn't have time."
+        }
+      ],
+      "voiceCallPrompt": {
+        "aiOpenerEn": "Hey! How was your day yesterday? Tell me one good thing you did and one thing you didn't get time to finish.",
+        "aiOpenerMr": "हाय! तुझा कालचा दिवस कसा गेला? काल केलेली एक छान गोष्ट आणि वेळ न मिळाल्याने राहिलेलं एक काम सांग.",
+        "goalMr": "कालच्या २-३ गोष्टी होकारार्थी (V2) आणि नकारार्थी (didn't + V1) वाक्यांत सांग.",
+        "patternFocus": "Simple Past (V2 in positive, did/didn't + V1 in questions & negatives)"
+      },
+      "offlineCallTurns": [
+        {
+          "aiEn": "What did you do yesterday afternoon?",
+          "aiMr": "तू काल दुपारी काय केलंस?",
+          "hintEn": "I finished my work and rested for a while."
+        },
+        {
+          "aiEn": "Did you meet anyone interesting yesterday?",
+          "aiMr": "काल कोणाशी भेट झाली का?",
+          "hintEn": "Yes, I met an old friend / No, I didn't meet anyone."
+        },
+        {
+          "aiEn": "What time did you go to bed last night?",
+          "aiMr": "तू काल रात्री किती वाजता झोपलास?",
+          "hintEn": "I went to bed around 10:30 PM."
+        }
+      ],
+      "freeSpeakTopic": {
+        "promptMr": "तुझा कालचा दिवस कसा गेला हे ४–५ वाक्यांत बोलून सांग (कुठे गेलास, काय केलंस, काय राहून गेलं).",
+        "starterEn": "Yesterday was a good day. In the morning, I...",
+        "checklistMr": [
+          "'didn't' नंतर नेहमी मूळ क्रियापद (V1) वापरलं का?",
+          "उगाच 'I had gone' ऐवजी सरळ 'I went' वापरलं का?"
+        ]
+      }
+    },
+    {
+      "id": "fm3",
+      "order": 3,
+      "level": "A2",
+      "titleMr": "३. नम्रपणे मदत, भाव आणि माहिती मागणे",
+      "patternEn": "Could you please [V1]...?  /  Would you mind [V-ing]...?",
+      "patternExplainMr": "थेट 'Send me the bill' म्हणण्यापेक्षा 'Could you please send me the bill?' म्हटल्यास समोरच्यावर खूप छान आणि सभ्य छाप पडते. 'Would you mind' नंतर नेहमी क्रियापदाला '-ing' लागतं.",
+      "indianTrap": {
+        "wrongEn": "Please tell me what is the price?",
+        "rightEn": "Could you please tell me what the price is?",
+        "whyMr": "'Could you tell me' च्या आत प्रश्न जोडताना 'what is the price' ऐवजी 'what the price is' असा सरळ क्रम ठेवतात."
+      },
+      "step1Examples": [
+        {
+          "en": "Could you please speak a little slower?",
+          "mr": "कृपया थोडं हळू बोलाल का?"
+        },
+        {
+          "en": "Would you mind sharing the location on WhatsApp?",
+          "mr": "तुम्हाला लोकेशन व्हॉट्सॲपवर पाठवायला काही हरकत आहे का?"
+        },
+        {
+          "en": "Could you tell me when the shop opens?",
+          "mr": "दुकान कधी उघडतं हे सांगाल का?"
+        }
+      ],
+      "jumbles": [
+        {
+          "mr": "कृपया ते पुन्हा सांगाल का?",
+          "words": [
+            "please",
+            "Could",
+            "that?",
+            "you",
+            "repeat"
+          ],
+          "answerEn": "Could you please repeat that?"
+        },
+        {
+          "mr": "तुम्हाला पाच मिनिटे थांबायला हरकत आहे का?",
+          "words": [
+            "mind",
+            "Would",
+            "waiting",
+            "you",
+            "five",
+            "for",
+            "minutes?"
+          ],
+          "answerEn": "Would you mind waiting for five minutes?"
+        },
+        {
+          "mr": "हा पत्ता कुठे आहे सांगाल का?",
+          "words": [
+            "tell",
+            "Could",
+            "where",
+            "you",
+            "me",
+            "is?",
+            "this",
+            "address"
+          ],
+          "answerEn": "Could you tell me where this address is?"
+        }
+      ],
+      "rapidDrills": [
+        {
+          "mr": "कृपया थोडं हळू बोलाल का?",
+          "accepted": [
+            "could you please speak a little slower",
+            "could you speak a little slower please",
+            "can you please speak slowly",
+            "could you please speak slowly"
+          ],
+          "sampleEn": "Could you please speak a little slower?",
+          "tipMr": "Could you please + speak a little slower?"
+        },
+        {
+          "mr": "कृपया बिल व्हॉट्सॲपवर पाठवाल का?",
+          "accepted": [
+            "could you please send the bill on whatsapp",
+            "could you send the bill on whatsapp please",
+            "can you please send the bill on whatsapp"
+          ],
+          "sampleEn": "Could you please send the bill on WhatsApp?",
+          "tipMr": "Could you please send..."
+        },
+        {
+          "mr": "तुम्हाला दरवाजा उघडायला काही हरकत आहे का?",
+          "accepted": [
+            "would you mind opening the door",
+            "would you mind opening the door?"
+          ],
+          "sampleEn": "Would you mind opening the door?",
+          "tipMr": "Would you mind + opening (-ing रूप)."
+        },
+        {
+          "mr": "याची अंतिम किंमत काय आहे सांगाल का?",
+          "accepted": [
+            "could you tell me what the final price is",
+            "could you please tell me the final price",
+            "can you tell me the final price"
+          ],
+          "sampleEn": "Could you please tell me the final price?",
+          "tipMr": "Could you please tell me the final price?"
+        },
+        {
+          "mr": "कृपया एक मिनिट थांबाल का?",
+          "accepted": [
+            "could you please wait a minute",
+            "could you please wait for a minute",
+            "could you wait a minute please"
+          ],
+          "sampleEn": "Could you please wait a minute?",
+          "tipMr": "नम्र विनंतीसाठी 'Could you please wait...'"
+        }
+      ],
+      "voiceCallPrompt": {
+        "aiOpenerEn": "Hello, welcome to customer support! How can I assist you today? Try asking me politely for an order update or price quote.",
+        "aiOpenerMr": "हॅलो, कस्टमर सपोर्टमध्ये स्वागत! आज मी कशी मदत करू? मला नम्रपणे ऑर्डरची माहिती किंवा दर विचारून पाहा.",
+        "goalMr": "'Could you please...' आणि 'Would you mind...' वापरून २–३ प्रश्न विचारा.",
+        "patternFocus": "Polite requests (Could you please + V1, Would you mind + V-ing)"
+      },
+      "offlineCallTurns": [
+        {
+          "aiEn": "Hello! How can I help you today?",
+          "aiMr": "नमस्कार! मी तुम्हाला कशी मदत करू शकतो?",
+          "hintEn": "Could you please check my order status?"
+        },
+        {
+          "aiEn": "Sure! Could you share your registered mobile number?",
+          "aiMr": "नक्की! तुमचा रजिस्टर्ड मोबाईल नंबर सांगाल का?",
+          "hintEn": "Yes, sure. Would you mind sending the update on WhatsApp?"
+        },
+        {
+          "aiEn": "Not at all! Anything else I can help with?",
+          "aiMr": "अजिबात हरकत नाही! अजून काही मदत?",
+          "hintEn": "No, that's all. Thank you so much!"
+        }
+      ],
+      "freeSpeakTopic": {
+        "promptMr": "एका दुकानात किंवा बँकेत जाऊन तुम्ही नम्रपणे ३ गोष्टी विचारत आहात असं कल्पून इंग्रजीत बोला.",
+        "starterEn": "Excuse me, could you please help me with...",
+        "checklistMr": [
+          "'Could you please...' वापरलं का?",
+          "'Would you mind + V-ing' ची किमान एक रचना वापरली का?"
+        ]
+      }
+    },
+    {
+      "id": "fm4",
+      "order": 4,
+      "level": "A2",
+      "titleMr": "४. वेळ, अंतर आणि कालावधी अचूक सांगणे",
+      "patternEn": "It takes [time] to [V1].  /  I have [V3] since / for...",
+      "patternExplainMr": "मराठीत 'स्टेशनला जायला २० मिनिटं लागतात' याला इंग्रजीत नेहमी 'It takes 20 minutes to reach the station' म्हणतात. आणि '५ वर्षांपासून' साठी 'for 5 years' तर '२०१८ पासून' साठी 'since 2018' वापरतात.",
+      "indianTrap": {
+        "wrongEn": "I am living in Nagpur from 10 years.",
+        "rightEn": "I have lived in Nagpur for 10 years.",
+        "whyMr": "कालावधी सांगताना 'am living from' ऐवजी 'have lived / have been living ... for' वापरतात."
+      },
+      "step1Examples": [
+        {
+          "en": "It takes fifteen minutes to reach the station.",
+          "mr": "स्टेशनवर पोहोचायला पंधरा मिनिटे लागतात."
+        },
+        {
+          "en": "I have lived here for ten years.",
+          "mr": "मी इथे दहा वर्षांपासून राहतोय."
+        },
+        {
+          "en": "It has been raining since morning.",
+          "mr": "सकाळपासून पाऊस पडतोय."
+        }
+      ],
+      "jumbles": [
+        {
+          "mr": "तिथे पोहोचायला अर्धा तास लागतो.",
+          "words": [
+            "takes",
+            "It",
+            "an",
+            "half",
+            "hour",
+            "reach",
+            "to",
+            "there."
+          ],
+          "answerEn": "It takes half an hour to reach there."
+        },
+        {
+          "mr": "मी २०१५ पासून हे काम करतोय.",
+          "words": [
+            "have",
+            "I",
+            "done",
+            "since",
+            "work",
+            "this",
+            "2015."
+          ],
+          "answerEn": "I have done this work since 2015."
+        },
+        {
+          "mr": "माझा फोन दुरुस्त व्हायला दोन दिवस लागले.",
+          "words": [
+            "took",
+            "It",
+            "days",
+            "two",
+            "repair",
+            "to",
+            "phone.",
+            "my"
+          ],
+          "answerEn": "It took two days to repair my phone."
+        }
+      ],
+      "rapidDrills": [
+        {
+          "mr": "तिथे पोहोचायला २० मिनिटे लागतात.",
+          "accepted": [
+            "it takes 20 minutes to reach there",
+            "it takes twenty minutes to reach there",
+            "it takes 20 minutes to get there"
+          ],
+          "sampleEn": "It takes 20 minutes to reach there.",
+          "tipMr": "It takes + 20 minutes + to reach there."
+        },
+        {
+          "mr": "मी पाच वर्षांपासून इथे काम करतोय.",
+          "accepted": [
+            "i have worked here for five years",
+            "i have worked here for 5 years",
+            "i have been working here for five years",
+            "i have been working here for 5 years"
+          ],
+          "sampleEn": "I have worked here for five years.",
+          "tipMr": "कालावधी (5 years) साठी 'for'."
+        },
+        {
+          "mr": "सकाळपासून पाऊस पडतोय.",
+          "accepted": [
+            "it has been raining since morning",
+            "it's been raining since morning"
+          ],
+          "sampleEn": "It has been raining since morning.",
+          "tipMr": "नेमका बिंदू (morning) साठी 'since'."
+        },
+        {
+          "mr": "स्वयंपाक करायला एक तास लागला.",
+          "accepted": [
+            "it took an hour to cook",
+            "it took one hour to cook",
+            "it took an hour to make dinner"
+          ],
+          "sampleEn": "It took an hour to cook.",
+          "tipMr": "भूतकाळात 'It takes' चं 'It took' होतं."
+        },
+        {
+          "mr": "मी दोन दिवसांपासून त्याची वाट पाहतोय.",
+          "accepted": [
+            "i have been waiting for him for two days",
+            "i have waited for him for two days",
+            "i've been waiting for him for two days"
+          ],
+          "sampleEn": "I've been waiting for him for two days.",
+          "tipMr": "wait साठी 'waiting for him'."
+        }
+      ],
+      "voiceCallPrompt": {
+        "aiOpenerEn": "Hi! Let's talk about time and distance. How long have you lived in your city, and how long does it take to reach your workplace?",
+        "aiOpenerMr": "हाय! आपण वेळ आणि अंतराबद्दल बोलूया. तू तुझ्या शहरात किती वर्षांपासून राहतोस, आणि तुझ्या कामाच्या ठिकाणी पोहोचायला किती वेळ लागतो?",
+        "goalMr": "'It takes...' आणि 'since / for' चा अचूक वापर करून उत्तर दे.",
+        "patternFocus": "It takes [time] to [verb], and have/has + V3 with since/for"
+      },
+      "offlineCallTurns": [
+        {
+          "aiEn": "How long does it take you to get ready in the morning?",
+          "aiMr": "तुला सकाळी तयार व्हायला किती वेळ लागतो?",
+          "hintEn": "It takes me about thirty minutes to get ready."
+        },
+        {
+          "aiEn": "How long have you been learning English?",
+          "aiMr": "तू किती दिवसांपासून इंग्रजी शिकतोयस?",
+          "hintEn": "I have been practicing English for a few months."
+        },
+        {
+          "aiEn": "How long does it take to reach the nearest market?",
+          "aiMr": "जवळच्या बाजारात जायला किती वेळ लागतो?",
+          "hintEn": "It takes ten minutes by bike."
+        }
+      ],
+      "freeSpeakTopic": {
+        "promptMr": "तुझ्या घरापासून बाजार, स्टेशन किंवा मित्राचं घर किती दूर आहे आणि तुला एखादा छंद किती वर्षांपासून आहे ते सांग.",
+        "starterEn": "It takes about ten minutes to reach...",
+        "checklistMr": [
+          "'It takes...' अचूक वापरलं का?",
+          "'from 5 years' न म्हणता 'for 5 years' किंवा 'since [year]' वापरलं का?"
+        ]
+      }
+    },
+    {
+      "id": "fm5",
+      "order": 5,
+      "level": "A2",
+      "titleMr": "५. इच्छा, पसंती आणि पुढचा प्लॅन सांगणे",
+      "patternEn": "I'd like to [V1]...  /  I'm planning to [V1]...  /  I prefer A to B",
+      "patternExplainMr": "भविष्यातलं नियोजन सांगायला 'I'm planning to...' आणि सभ्यपणे इच्छा सांगायला 'I'd like to...' (I would like to) खूप नैसर्गिक वाटतं. दोन गोष्टींत पसंती सांगताना 'prefer A to B' वापरतात ('than' नाही!).",
+      "indianTrap": {
+        "wrongEn": "I am wanting to buy a book. I prefer tea than coffee.",
+        "rightEn": "I want to buy a book. I prefer tea to coffee.",
+        "whyMr": "'want' ला कधीही -ing लागत नाही, आणि 'prefer' सोबत नेहमी 'to' येतं ('than' नाही)."
+      },
+      "step1Examples": [
+        {
+          "en": "I'm planning to renovate the hall this winter.",
+          "mr": "मी या हिवाळ्यात हॉलचं नूतनीकरण करायचा प्लॅन करतोय."
+        },
+        {
+          "en": "I'd like to learn practical spoken English.",
+          "mr": "मला व्यावहारिक बोलण्याचं इंग्रजी शिकायला आवडेल."
+        },
+        {
+          "en": "I prefer quiet mornings to noisy nights.",
+          "mr": "मला गोंगाटाच्या रात्रीपेक्षा शांत सकाळ जास्त आवडते."
+        }
+      ],
+      "jumbles": [
+        {
+          "mr": "मी पुढच्या महिन्यात नवीन प्रकल्प सुरू करायचा प्लॅन करतोय.",
+          "words": [
+            "planning",
+            "I'm",
+            "start",
+            "to",
+            "a",
+            "project",
+            "new",
+            "next",
+            "month."
+          ],
+          "answerEn": "I'm planning to start a new project next month."
+        },
+        {
+          "mr": "मला चहापेक्षा लिंबूपाणी जास्त आवडतं.",
+          "words": [
+            "prefer",
+            "I",
+            "lemonade",
+            "tea.",
+            "to"
+          ],
+          "answerEn": "I prefer lemonade to tea."
+        },
+        {
+          "mr": "मला याबद्दल अधिक जाणून घ्यायला आवडेल.",
+          "words": [
+            "like",
+            "I'd",
+            "know",
+            "to",
+            "about",
+            "more",
+            "this."
+          ],
+          "answerEn": "I'd like to know more about this."
+        }
+      ],
+      "rapidDrills": [
+        {
+          "mr": "मला घरचं जेवण बाहेरच्या जेवणापेक्षा जास्त आवडतं.",
+          "accepted": [
+            "i prefer homemade food to outside food",
+            "i prefer home food to outside food"
+          ],
+          "sampleEn": "I prefer homemade food to outside food.",
+          "tipMr": "prefer + homemade food + to + outside food."
+        },
+        {
+          "mr": "मी उद्या लवकर निघायचा प्लॅन करतोय.",
+          "accepted": [
+            "i'm planning to leave early tomorrow",
+            "i am planning to leave early tomorrow"
+          ],
+          "sampleEn": "I'm planning to leave early tomorrow.",
+          "tipMr": "I'm planning to + leave early."
+        },
+        {
+          "mr": "मला तुमच्याशी पाच मिनिटे बोलायला आवडेल.",
+          "accepted": [
+            "i'd like to talk to you for five minutes",
+            "i would like to talk to you for five minutes",
+            "i'd like to speak with you for five minutes"
+          ],
+          "sampleEn": "I'd like to talk to you for five minutes.",
+          "tipMr": "I'd like to + V1."
+        },
+        {
+          "mr": "मी या आठवड्यात नवीन रोप आणणार आहे.",
+          "accepted": [
+            "i am going to bring a new plant this week",
+            "i'm going to buy a new plant this week",
+            "i'm planning to buy a new plant this week"
+          ],
+          "sampleEn": "I'm going to buy a new plant this week.",
+          "tipMr": "ठरलेला प्लॅन = going to / planning to."
+        },
+        {
+          "mr": "मला शांत जागा जास्त आवडते.",
+          "accepted": [
+            "i prefer quiet places",
+            "i prefer a quiet place",
+            "i like quiet places more"
+          ],
+          "sampleEn": "I prefer quiet places.",
+          "tipMr": "'want/like/prefer' ला -ing नाही."
+        }
+      ],
+      "voiceCallPrompt": {
+        "aiOpenerEn": "Hey! What are you planning to do this weekend, and what kind of activities do you prefer in your free time?",
+        "aiOpenerMr": "हाय! या वीकेंडला तुझा काय प्लॅन आहे, आणि मोकळ्या वेळेत तुला काय करायला जास्त आवडतं?",
+        "goalMr": "'I'm planning to...', 'I'd like to...' आणि 'I prefer A to B' वापरून उत्तर दे.",
+        "patternFocus": "Future plans & preferences (planning to / would like to / prefer A to B)"
+      },
+      "offlineCallTurns": [
+        {
+          "aiEn": "What are you planning to do this weekend?",
+          "aiMr": "या वीकेंडला तुझा काय प्लॅन आहे?",
+          "hintEn": "I'm planning to spend time on my hobbies."
+        },
+        {
+          "aiEn": "Do you prefer staying home or going out?",
+          "aiMr": "तुला घरी राहायला आवडतं की बाहेर जायला?",
+          "hintEn": "I prefer staying home to going to crowded places."
+        },
+        {
+          "aiEn": "Is there any new skill you'd like to learn this year?",
+          "aiMr": "या वर्षी तुला एखादं नवीन कौशल्य शिकायला आवडेल का?",
+          "hintEn": "Yes, I'd like to speak English fluently."
+        }
+      ],
+      "freeSpeakTopic": {
+        "promptMr": "पुढच्या एका महिन्यात तुला कोणत्या ३ गोष्टी करायच्या आहेत आणि तुझ्या आवडी काय आहेत ते बोलून सांग.",
+        "starterEn": "This month, I'm planning to...",
+        "checklistMr": [
+          "'prefer ... to ...' बरोबर वापरलं का?",
+          "'I am wanting' अशी चूक टाळली का?"
+        ]
+      }
+    },
+    {
+      "id": "fm6",
+      "order": 6,
+      "level": "B1",
+      "titleMr": "६. अटी व हुशार सल्ला देणे (If... / If I were you...)",
+      "patternEn": "If [V1], you will / should [V1].  /  If I were you, I'd [V1].",
+      "patternExplainMr": "जेव्हा एखाद्याला मित्रत्वाचा सल्ला द्यायचा असतो तेव्हा 'If I were you, I would...' ('मी तुझ्या जागी असतो तर...') ही रचना सर्वात प्रभावी ठरते. 'If' च्या भागात कधीही 'will' टाकू नकोस!",
+      "indianTrap": {
+        "wrongEn": "If you will practice daily, you will speak well.",
+        "rightEn": "If you practice daily, you will speak well.",
+        "whyMr": "'If' च्या लगेच नंतर कधीही 'will' वापरत नाहीत — तिथे Simple Present ('If you practice') येतं."
+      },
+      "step1Examples": [
+        {
+          "en": "If the quality is good, customers always come back.",
+          "mr": "जर दर्जा चांगला असेल, तर ग्राहक नेहमी परत येतात."
+        },
+        {
+          "en": "If you feel tired, you should take a short break.",
+          "mr": "जर तुला थकवा वाटत असेल, तर तू थोडी विश्रांती घ्यायला हवी."
+        },
+        {
+          "en": "If I were you, I would compare two prices first.",
+          "mr": "मी तुझ्या जागी असतो, तर आधी दोन ठिकाणचे भाव तपासून पाहिले असते."
+        }
+      ],
+      "jumbles": [
+        {
+          "mr": "जर तू रोज सराव केलास, तर तुझी भीती जाईल.",
+          "words": [
+            "practice",
+            "If",
+            "daily,",
+            "you",
+            "lose",
+            "will",
+            "your",
+            "you",
+            "fear."
+          ],
+          "answerEn": "If you practice daily, you will lose your fear."
+        },
+        {
+          "mr": "मी तुझ्या जागी असतो, तर मी थोडा वेळ थांबलो असतो.",
+          "words": [
+            "were",
+            "If",
+            "I",
+            "you,",
+            "would",
+            "I",
+            "wait",
+            "a",
+            "bit."
+          ],
+          "answerEn": "If I were you, I would wait a bit."
+        },
+        {
+          "mr": "जर तुला गरज असेल, तर मला फोन कर.",
+          "words": [
+            "need",
+            "If",
+            "help,",
+            "you",
+            "call",
+            "just",
+            "me."
+          ],
+          "answerEn": "If you need help, just call me."
+        }
+      ],
+      "rapidDrills": [
+        {
+          "mr": "जर पाऊस पडला, तर मी बाहेर जाणार नाही.",
+          "accepted": [
+            "if it rains i won't go out",
+            "if it rains, i won't go out",
+            "if it rains i will not go out",
+            "if it rains, i will not go out"
+          ],
+          "sampleEn": "If it rains, I won't go out.",
+          "tipMr": "If it rains (will rain नाही!)."
+        },
+        {
+          "mr": "मी तुझ्या जागी असतो, तर मी आधी तपासणी केली असती.",
+          "accepted": [
+            "if i were you i would check first",
+            "if i were you, i would check first",
+            "if i were you, i'd check first"
+          ],
+          "sampleEn": "If I were you, I'd check first.",
+          "tipMr": "If I were you, I'd (I would)..."
+        },
+        {
+          "mr": "जर भाव कमी झाले, तर आपण जास्त खरेदी करू.",
+          "accepted": [
+            "if the rates drop we will buy more",
+            "if the rates drop, we will buy more",
+            "if prices drop, we will buy more",
+            "if prices go down, we will buy more"
+          ],
+          "sampleEn": "If the rates drop, we will buy more.",
+          "tipMr": "If + rates drop, we will buy more."
+        },
+        {
+          "mr": "जर वेळ मिळाला, तर मी संध्याकाळी येईन.",
+          "accepted": [
+            "if i get time i will come in the evening",
+            "if i get time, i will come in the evening",
+            "if i get time, i'll come this evening"
+          ],
+          "sampleEn": "If I get time, I'll come in the evening.",
+          "tipMr": "If I get time (will get नाही!)."
+        },
+        {
+          "mr": "जर झोप पूर्ण झाली नाही, तर दिवसभर थकवा वाटतो.",
+          "accepted": [
+            "if you don't sleep well, you feel tired all day",
+            "if i don't get enough sleep, i feel tired all day"
+          ],
+          "sampleEn": "If you don't get enough sleep, you feel tired all day.",
+          "tipMr": "कायमचा नियम = दोन्हीकडे Simple Present."
+        }
+      ],
+      "voiceCallPrompt": {
+        "aiOpenerEn": "Hey, I need your advice! I want to buy a new smartphone, but my budget is tight. What would you do if you were me?",
+        "aiOpenerMr": "हाय, मला तुझा सल्ला हवाय! मला नवीन फोन घ्यायचाय, पण बजेट मर्यादित आहे. तू माझ्या जागी असतास तर काय केलं असतंस?",
+        "goalMr": "'If I were you, I'd...' आणि 'If you...' वापरून व्यावहारिक सल्ला दे.",
+        "patternFocus": "First & Second Conditionals (If + V1... will / If I were you, I would...)"
+      },
+      "offlineCallTurns": [
+        {
+          "aiEn": "I'm thinking of buying a very expensive gadget on EMI. What do you suggest?",
+          "aiMr": "मी हप्त्यावर महागडं गॅझेट घ्यायचा विचार करतोय. तुझं मत काय?",
+          "hintEn": "If I were you, I would wait and save money first."
+        },
+        {
+          "aiEn": "What if I really need it for daily work?",
+          "aiMr": "पण मला कामासाठी खरंच गरज असेल तर?",
+          "hintEn": "If you really need it, you should choose a reliable mid-range option."
+        },
+        {
+          "aiEn": "That makes sense! Thanks for the pragmatic advice.",
+          "aiMr": "हे अगदी पटलं! व्यावहारिक सल्ल्याबद्दल धन्यवाद.",
+          "hintEn": "You're welcome! Let me know if you need more help."
+        }
+      ],
+      "freeSpeakTopic": {
+        "promptMr": "एखाद्या नवीन मित्राला इंग्रजी शिकण्यासाठी किंवा आरोग्य जपण्यासाठी ३ व्यावहारिक सल्ले 'If...' वापरून दे.",
+        "starterEn": "If you want to improve quickly, you should...",
+        "checklistMr": [
+          "'If' नंतर 'will' टाळलं का?",
+          "'If I were you, I would...' किमान एकदा वापरलं का?"
+        ]
+      }
+    },
+    {
+      "id": "fm7",
+      "order": 7,
+      "level": "B1",
+      "titleMr": "७. भारतीय इंग्रजीतील टॉप ५ चुका सुधारा",
+      "patternEn": "make a mistake  |  get back to you  |  discuss [topic]  |  return",
+      "patternExplainMr": "बरेच भारतीय शिकणारे मराठी/हिंदीवरून थेट शब्दशः भाषांतर करतात: 'revert back', 'discuss about', 'return back', 'do a mistake', 'pass out of college'. हे ५ शब्द अचूक वापरले की तुझं इंग्रजी लगेच प्रोफेशनल वाटतं!",
+      "indianTrap": {
+        "wrongEn": "Please revert back after we discuss about the mistake I did.",
+        "rightEn": "Please get back to me after we discuss the mistake I made.",
+        "whyMr": "'discuss' नंतर 'about' लागत नाही, 'revert' सोबत 'back' नको, आणि चूक नेहमी 'make' करतात ('do' नाही)."
+      },
+      "step1Examples": [
+        {
+          "en": "Everyone makes mistakes while learning.",
+          "mr": "शिकताना प्रत्येकाकडून चुका होतातच."
+        },
+        {
+          "en": "Let's discuss this matter calmly.",
+          "mr": "आपण या विषयावर शांतपणे चर्चा करूया."
+        },
+        {
+          "en": "I'll check the details and get back to you.",
+          "mr": "मी तपशील तपासतो आणि तुला परत कळवतो."
+        }
+      ],
+      "jumbles": [
+        {
+          "mr": "आपण उद्या या प्लॅनवर चर्चा करूया.",
+          "words": [
+            "discuss",
+            "Let's",
+            "plan",
+            "this",
+            "tomorrow."
+          ],
+          "answerEn": "Let's discuss this plan tomorrow."
+        },
+        {
+          "mr": "मी एक छोटी चूक केली.",
+          "words": [
+            "made",
+            "I",
+            "small",
+            "a",
+            "mistake."
+          ],
+          "answerEn": "I made a small mistake."
+        },
+        {
+          "mr": "मी तपशील तपासून तुला परत कळवतो.",
+          "words": [
+            "get",
+            "I'll",
+            "to",
+            "back",
+            "you",
+            "soon."
+          ],
+          "answerEn": "I'll get back to you soon."
+        }
+      ],
+      "rapidDrills": [
+        {
+          "mr": "मी एक चूक केली.",
+          "accepted": [
+            "i made a mistake"
+          ],
+          "sampleEn": "I made a mistake.",
+          "tipMr": "कधीही 'did a mistake' नाही — नेहमी 'made a mistake'."
+        },
+        {
+          "mr": "आपण या विषयावर चर्चा करूया.",
+          "accepted": [
+            "let's discuss this topic",
+            "let us discuss this topic",
+            "let's discuss this matter"
+          ],
+          "sampleEn": "Let's discuss this topic.",
+          "tipMr": "discuss नंतर 'about' लावायचं नाही!"
+        },
+        {
+          "mr": "मी दहा मिनिटांत तुला परत कळवतो.",
+          "accepted": [
+            "i'll get back to you in ten minutes",
+            "i will get back to you in ten minutes",
+            "i'll get back to you in 10 minutes"
+          ],
+          "sampleEn": "I'll get back to you in ten minutes.",
+          "tipMr": "'revert back' ऐवजी 'get back to you'."
+        },
+        {
+          "mr": "कृपया ते पुस्तक परत कर.",
+          "accepted": [
+            "please return that book",
+            "please return the book",
+            "please give the book back"
+          ],
+          "sampleEn": "Please return the book.",
+          "tipMr": "'return back' चूक — फक्त 'return' किंवा 'give back'."
+        },
+        {
+          "mr": "मी त्याला काल भेटलो.",
+          "accepted": [
+            "i met him yesterday"
+          ],
+          "sampleEn": "I met him yesterday.",
+          "tipMr": "'met with him' नाही, थेट 'met him'."
+        }
+      ],
+      "voiceCallPrompt": {
+        "aiOpenerEn": "Hi! Let's test your natural English. Suppose you sent the wrong bill by mistake — how would you apologize and promise to send the corrected one?",
+        "aiOpenerMr": "हाय! समजा तुझ्याकडून चुकीचं बिल पाठवलं गेलं — तू माफी मागून दुरुस्त बिल पाठवायचं आश्वासन नैसर्गिक इंग्रजीत कसं देशील?",
+        "goalMr": "'made a mistake', 'discuss', आणि 'get back to you' अचूक वापर.",
+        "patternFocus": "Avoiding Indian-English traps (make a mistake, discuss X, get back to you, return X)"
+      },
+      "offlineCallTurns": [
+        {
+          "aiEn": "Hey, I think there is a small error in today's bill.",
+          "aiMr": "अरे, आजच्या बिलात छोटी चूक वाटतेय.",
+          "hintEn": "Sorry, I made a small mistake. Let me check it."
+        },
+        {
+          "aiEn": "No problem! When can you send the updated one?",
+          "aiMr": "काही हरकत नाही! नवीन बिल कधी पाठवशील?",
+          "hintEn": "I'll fix it and get back to you in ten minutes."
+        },
+        {
+          "aiEn": "Also, can we talk about next week's schedule?",
+          "aiMr": "आणि पुढच्या आठवड्याच्या वेळापत्रकावर बोलूया का?",
+          "hintEn": "Sure, let's discuss the schedule tomorrow morning."
+        }
+      ],
+      "freeSpeakTopic": {
+        "promptMr": "या ५ नैसर्गिक जोड्या (made a mistake, discuss, get back to you, return, met him) वापरून स्वतःची ४ वाक्यांची छोटी गोष्ट सांग.",
+        "starterEn": "Yesterday I met a friend to discuss...",
+        "checklistMr": [
+          "'discuss about', 'revert back', 'return back' टाळलं का?",
+          "'make a mistake' बरोबर वापरलं का?"
+        ]
+      }
+    },
+    {
+      "id": "fm8",
+      "order": 8,
+      "level": "B2",
+      "titleMr": "८. स्वतःचं मत स्पष्ट व प्रभावीपणे मांडणे",
+      "patternEn": "From my perspective...  /  The main reason is...  /  On the other hand...",
+      "patternExplainMr": "जेव्हा एखाद्या विषयावर (तंत्रज्ञान, व्यवसाय, सवयी) परिपक्व मत मांडायचं असतं, तेव्हा थेट 'I think' ची पुनरावृत्ती करण्याऐवजी 'From my perspective...', 'In my experience...' आणि 'On the other hand...' वापरल्याने बोलण्यात जबरदस्त वजन येतं.",
+      "indianTrap": {
+        "wrongEn": "Actually I am thinking that online shopping is having pros and cons.",
+        "rightEn": "From my perspective, online shopping has both pros and cons.",
+        "whyMr": "'I am thinking' आणि 'is having' टाळून सरळ 'From my perspective... has' वापरल्याने वाक्य नेटिव्ह वाटतं."
+      },
+      "step1Examples": [
+        {
+          "en": "From my perspective, consistency matters more than speed.",
+          "mr": "माझ्या दृष्टिकोनातून वेगापेक्षा सातत्य जास्त महत्त्वाचं आहे."
+        },
+        {
+          "en": "The main reason is that daily practice removes hesitation.",
+          "mr": "याचं मुख्य कारण म्हणजे रोजच्या सरावाने संकोच निघून जातो."
+        },
+        {
+          "en": "On the other hand, relying only on theory doesn't work.",
+          "mr": "दुसरीकडे, फक्त पुस्तकी नियमांवर अवलंबून राहणं चालत नाही."
+        }
+      ],
+      "jumbles": [
+        {
+          "mr": "माझ्या दृष्टिकोनातून दर्जा सर्वात महत्त्वाचा आहे.",
+          "words": [
+            "perspective,",
+            "From",
+            "matters",
+            "my",
+            "quality",
+            "most."
+          ],
+          "answerEn": "From my perspective, quality matters most."
+        },
+        {
+          "mr": "माझ्या अनुभवानुसार साधे उपाय सर्वोत्तम चालतात.",
+          "words": [
+            "experience,",
+            "In",
+            "simple",
+            "my",
+            "work",
+            "solutions",
+            "best."
+          ],
+          "answerEn": "In my experience, simple solutions work best."
+        },
+        {
+          "mr": "दुसरीकडे, घाईने निर्णय घेणं धोकादायक असतं.",
+          "words": [
+            "hand,",
+            "On",
+            "other",
+            "the",
+            "rushing",
+            "is",
+            "risky."
+          ],
+          "answerEn": "On the other hand, rushing is risky."
+        }
+      ],
+      "rapidDrills": [
+        {
+          "mr": "माझ्या दृष्टिकोनातून ही योजना व्यावहारिक आहे.",
+          "accepted": [
+            "from my perspective, this plan is practical",
+            "from my perspective this plan is practical",
+            "in my view, this plan is practical"
+          ],
+          "sampleEn": "From my perspective, this plan is practical.",
+          "tipMr": "From my perspective, ..."
+        },
+        {
+          "mr": "याचं मुख्य कारण म्हणजे वेळ वाचतो.",
+          "accepted": [
+            "the main reason is that it saves time",
+            "the main reason is it saves time"
+          ],
+          "sampleEn": "The main reason is that it saves time.",
+          "tipMr": "The main reason is that..."
+        },
+        {
+          "mr": "माझ्या अनुभवानुसार रोजचा सराव फायदेशीर ठरतो.",
+          "accepted": [
+            "in my experience, daily practice helps",
+            "in my experience daily practice is helpful",
+            "in my experience, daily practice works well"
+          ],
+          "sampleEn": "In my experience, daily practice helps.",
+          "tipMr": "In my experience, ..."
+        },
+        {
+          "mr": "दुसरीकडे, याची किंमत थोडी जास्त आहे.",
+          "accepted": [
+            "on the other hand, the price is a bit high",
+            "on the other hand its price is a bit high",
+            "on the other hand, it is a bit expensive"
+          ],
+          "sampleEn": "On the other hand, the price is a bit high.",
+          "tipMr": "On the other hand, ..."
+        },
+        {
+          "mr": "थोडक्यात सांगायचं तर, हे फायदेशीर आहे.",
+          "accepted": [
+            "in short, it is worth it",
+            "to put it simply, it is useful",
+            "in short, it is useful"
+          ],
+          "sampleEn": "To put it simply, it is useful.",
+          "tipMr": "To put it simply / In short..."
+        }
+      ],
+      "voiceCallPrompt": {
+        "aiOpenerEn": "Let's have a thoughtful discussion! Do you think AI apps make learning easier, or do they make people lazy? Share your perspective!",
+        "aiOpenerMr": "चला थोडी गंभीर चर्चा करूया! तुझ्या मते एआय ॲप्समुळे शिकणं सोपं होतंय, की लोक आळशी होत आहेत? तुझा दृष्टिकोन सांग!",
+        "goalMr": "'From my perspective...', 'The main reason is...' आणि 'On the other hand...' वापरून दोन्ही बाजू मांड.",
+        "patternFocus": "Structured opinion connectors (From my perspective, In my experience, On the other hand)"
+      },
+      "offlineCallTurns": [
+        {
+          "aiEn": "What do you think — is AI helpful for learning new skills?",
+          "aiMr": "तुला काय वाटतं — नवीन कौशल्यं शिकायला एआय उपयोगी आहे का?",
+          "hintEn": "From my perspective, AI is very useful if you practice actively."
+        },
+        {
+          "aiEn": "Are there any downsides we should watch out for?",
+          "aiMr": "यात काही तोटे आहेत का ज्यांची काळजी घ्यायला हवी?",
+          "hintEn": "On the other hand, blind trust without checking facts can mislead us."
+        },
+        {
+          "aiEn": "Well articulated! What's your golden rule for using technology?",
+          "aiMr": "खूप छान मांडलंस! तंत्रज्ञान वापरण्याचा तुझा नियम काय?",
+          "hintEn": "In my experience, tools should support thinking, not replace it."
+        }
+      ],
+      "freeSpeakTopic": {
+        "promptMr": "कोणत्याही एका विषयावर (उदा. 'सकाळी लवकर उठण्याचे फायदे' किंवा 'ऑनलाईन विरुद्ध ऑफलाईन खरेदी') ४–५ वाक्यांत स्वतःचं मत मांड.",
+        "starterEn": "From my perspective, ... The main reason is that...",
+        "checklistMr": [
+          "'From my perspective' किंवा 'In my experience' वापरलं का?",
+          "'On the other hand' ने दुसरी बाजू मांडली का?"
+        ]
+      }
     }
   ]
 };

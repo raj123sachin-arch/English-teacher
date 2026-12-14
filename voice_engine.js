@@ -1,18 +1,16 @@
 /* ============================================================================
-   इंग्रजी गुरु (English Guru) — Voice Lab: Native Android TTS & STT (voice_engine.js)
+   इंग्रजी गुरु (English Guru v1.1) — Voice Lab: Native Android TTS & STT
    - TTS: Native Android TextToSpeech bridge (slow 0.72x & normal speed, en-IN/US/GB, mr-IN)
      with clean Web SpeechSynthesis fallback.
-   - STT: Native Android Speech Recognizer bridge (window.AndroidSTT.listen)
+   - STT: Native Android Speech Recognizer bridge (en-IN / mr-IN bilingual support!)
      with clean Web SpeechRecognition fallback.
-   - Honest Word-Match Scorer: compares spoken words vs target sentence cleanly
-     (expands common contractions, highlights matched vs missed words).
+   - Honest Word-Match Scorer: compares spoken words vs target sentence cleanly.
    ============================================================================ */
 (function () {
   let _sttCallback = null;
   let _webRec = null;
   let _listening = false;
 
-  // Native Android STT result hooks
   window.__egSttResult = function (text) {
     _listening = false;
     const cb = _sttCallback;
@@ -52,6 +50,7 @@
         const voices = window.speechSynthesis.getVoices() || [];
         const match = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
         if (match) u.voice = match;
+        if (typeof o.onEnd === 'function') u.onend = o.onEnd;
         window.speechSynthesis.speak(u);
       } catch (_) {}
     }
@@ -62,23 +61,22 @@
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
   }
 
-  function startListening(lang, callback) {
+  function startListening(lang, callback, promptText) {
     stopSpeaking();
     const targetLang = lang || (window.EnglishGuruDB ? window.EnglishGuruDB.getProfileSync().ttsAccent : 'en-IN') || 'en-IN';
+    const prompt = promptText || (targetLang.startsWith('mr') ? 'मराठीत प्रश्न विचारा...' : 'इंग्रजीत स्पष्ट बोला...');
     _sttCallback = callback;
     _listening = true;
 
-    // 1. Prefer Native Android SpeechRecognizer Intent inside APK (most reliable on Redmi / Android 11+)
     if (window.AndroidSTT && typeof window.AndroidSTT.listen === 'function') {
       try {
-        window.AndroidSTT.listen(targetLang, 'इंग्रजीत स्पष्ट बोला...');
+        window.AndroidSTT.listen(targetLang, prompt);
         return true;
       } catch (err) {
         _listening = false;
       }
     }
 
-    // 2. Web SpeechRecognition fallback for browsers
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SR) {
       try {
@@ -130,6 +128,7 @@
       .replace(/\bi'm\b/g, 'i am')
       .replace(/\bi'll\b/g, 'i will')
       .replace(/\bi've\b/g, 'i have')
+      .replace(/\bi'd\b/g, 'i would')
       .replace(/\bdon't\b/g, 'do not')
       .replace(/\bdoesn't\b/g, 'does not')
       .replace(/\bdidn't\b/g, 'did not')
@@ -138,13 +137,13 @@
       .replace(/\bwouldn't\b/g, 'would not')
       .replace(/\bit's\b/g, 'it is')
       .replace(/\bwe've\b/g, 'we have')
+      .replace(/\blet's\b/g, 'let us')
       .replace(/\byou're\b/g, 'you are')
       .replace(/[^a-z0-9\s]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
 
-  // Honest word-level match comparison (zero fabricated phoneme scores)
   function compareSpokenToTarget(spoken, target) {
     const tWords = normalizeText(target).split(' ').filter(Boolean);
     const sWords = normalizeText(spoken).split(' ').filter(Boolean);
