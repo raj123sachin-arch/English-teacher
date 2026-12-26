@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-guru-v1.3.0';
+const CACHE_NAME = 'english-guru-v1.3.1';
 const FONT_CACHE = 'english-guru-fonts-v1';
 const ASSETS = [
   './',

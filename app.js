@@ -529,7 +529,7 @@
                       <span class="vc-word">${esc(w.word)}</span>
                       <span class="lvl-tag lvl-${w.level || 'A2'}">${esc(w.level || 'A2')}</span>
                       ${w.idiom ? '<span class="idiom-pill">+ वाक्प्रचार</span>' : ''}
-                      ${w.srs && w.srs.mastered ? '<span class="master-dot" title="पक्का झालेला शब्द">${ic('star', 'eg-ic-xs')}</span>' : ''}
+                      ${w.srs && w.srs.mastered ? `<span class="master-dot" title="पक्का झालेला शब्द">${ic('star', 'eg-ic-xs')}</span>` : ''}
                     </div>
                     <div class="vc-pron">${esc(w.marathiPron || '')} ${w.ipa ? `<span class="ipa">${esc(w.ipa)}</span>` : ''}</div>
                   </div>
@@ -1405,7 +1405,7 @@
                 `}
               </div>
             `).join('')}
-            ${_vcBusy ? '<div class="call-turn ai"><div class="ct-mr eg-inline">${ic('bot', 'eg-ic-xs')} व्हॉईस कोच ऐकून उत्तर तयार करत आहे...</div></div>' : ''}
+            ${_vcBusy ? `<div class="call-turn ai"><div class="ct-mr eg-inline">${ic('bot', 'eg-ic-xs')} व्हॉईस कोच ऐकून उत्तर तयार करत आहे...</div></div>` : ''}
           </div>
 
           <div class="vc-dock">
