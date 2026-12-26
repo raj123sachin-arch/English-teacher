@@ -15,6 +15,74 @@
       .replace(/"/g, '&quot;');
   }
 
+  // Crisp official Lucide SVG icon library (100% offline, zero system emojis)
+  const LUCIDE_PATHS = {
+    'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    'flame': '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    'zap': '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+    'book-open': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    'brain': '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>',
+    'repeat': '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+    'phone': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    'mic': '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+    'pen-line': '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
+    'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    'bot': '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+    'volume-2': '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
+    'volume-x': '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>',
+    'gauge': '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
+    'lightbulb': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+    'target': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    'check': '<path d="M20 6 9 17l-5-5"/>',
+    'check-circle': '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+    'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'x-circle': '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+    'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+    'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+    'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+    'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+    'wrench': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    'headphones': '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+    'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+    'plug': '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    'hard-drive': '<line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/>',
+    'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+    'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+    'languages': '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    'bookmark': '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
+    'wifi-off': '<path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/>',
+    'award': '<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/>',
+    'coffee': '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+    'shopping-bag': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    'landmark': '<line x1="3" x2="22" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+    'store': '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+    'train': '<rect width="16" height="16" x="4" y="3" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/><path d="M8 15h.01"/><path d="M16 15h.01"/>',
+    'stethoscope': '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+    'laptop': '<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>',
+    'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    'drama': '<path d="M10 11h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><path d="M6.5 13.1h.01"/><path d="M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3"/><path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/><path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/><path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/>',
+    'check-square': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/>'
+  };
+
+  function ic(name, cls = 'eg-ic-sm') {
+    const p = LUCIDE_PATHS[name] || LUCIDE_PATHS['sparkles'];
+    return `<svg class="eg-ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  }
+
+  function mapScenarioIcon(rawIcon) {
+    const map = {
+      '☕': 'coffee', '🛒': 'shopping-bag', '📞': 'phone', '🏦': 'landmark',
+      '🌾': 'store', '🚆': 'train', '🩺': 'stethoscope', '💻': 'laptop', '🎙️': 'mic'
+    };
+    return ic(map[rawIcon] || 'message-circle', 'eg-ic-md');
+  }
+
+
   let _curView = 'today';
   let _learnTab = 'fluency';    // 'fluency' | 'grammar' | 'vocab' | 'scenarios'
   let _labTab = 'call';         // 'call' | 'chat' | 'writing' | 'voice'
@@ -58,12 +126,12 @@
 
   // Standalone Voice Call Tutor state
   const VOICE_CALL_TOPICS = [
-    { id: 'free',   icon: '🎙️', title: 'मोकळ्या गप्पा (Free Talk)', focus: 'Natural everyday spoken English & Indian-English traps', openerEn: "Hi! I'm your personal English voice coach. Tell me how your day is going — or tap the Marathi mic anytime if you get stuck!", openerMr: "हाय! मी तुझा वैयक्तिक इंग्रजी व्हॉईस कोच. तुझा आजचा दिवस कसा चाललाय ते इंग्रजीत सांग — आणि अडला तर कधीही 'मराठीत विचारा' दाब!" },
-    { id: 'daily',  icon: '☕', title: 'रोजचे जीवन व सवयी', focus: 'Daily routines, hobbies, family & health', openerEn: "Good to hear from you! What is one habit that makes your day better?", openerMr: "बोलून छान वाटलं! तुझा दिवस चांगला करणारी एक सवय कोणती आहे?" },
-    { id: 'trade',  icon: '🌾', title: 'व्यापार व व्यवहार', focus: 'Wholesale rates, quality, negotiation & delivery', openerEn: "Hello! I'm calling to inquire about today's market rates and stock quality. How is the market looking this week?", openerMr: "हॅलो! मी आजचे बाजारभाव आणि मालाच्या दर्जाची चौकशी करायला फोन केलाय. या आठवड्यात बाजार कसा आहे?" },
-    { id: 'shop',   icon: '🛒', title: 'दुकान व कस्टमर केअर', focus: 'Polite requests, prices, warranty & returns', openerEn: "Welcome! How can I help you today? Are you looking for anything specific?", openerMr: "स्वागत आहे! आज मी तुम्हाला कशी मदत करू? तुम्हाला काही खास वस्तू हवी आहे का?" },
-    { id: 'travel', icon: '🚆', title: 'प्रवास व हॉटेल', focus: 'Directions, check-in, timing & polite questions', openerEn: "Welcome to the front desk! Do you have a booking with us, or would you like to check room availability?", openerMr: "स्वागत आहे! तुमचं आमच्याकडे बुकिंग आहे का, की खोलीची उपलब्धता पाहायची आहे?" },
-    { id: 'tech',   icon: '💻', title: 'तंत्रज्ञान व एआय', focus: 'Opinions, pros & cons, practical tech ideas', openerEn: "Hey! What technology or app has been most useful to you lately, and why?", openerMr: "हाय! अलीकडे तुला कोणतं तंत्रज्ञान किंवा ॲप सर्वात जास्त उपयोगी वाटलं, आणि का?" }
+    { id: 'free',   icon: 'mic', title: 'मोकळ्या गप्पा (Free Talk)', focus: 'Natural everyday spoken English & Indian-English traps', openerEn: "Hi! I'm your personal English voice coach. Tell me how your day is going — or tap the Marathi mic anytime if you get stuck!", openerMr: "हाय! मी तुझा वैयक्तिक इंग्रजी व्हॉईस कोच. तुझा आजचा दिवस कसा चाललाय ते इंग्रजीत सांग — आणि अडला तर कधीही 'मराठीत विचारा' दाब!" },
+    { id: 'daily',  icon: 'coffee', title: 'रोजचे जीवन व सवयी', focus: 'Daily routines, hobbies, family & health', openerEn: "Good to hear from you! What is one habit that makes your day better?", openerMr: "बोलून छान वाटलं! तुझा दिवस चांगला करणारी एक सवय कोणती आहे?" },
+    { id: 'trade',  icon: 'store', title: 'व्यापार व व्यवहार', focus: 'Wholesale rates, quality, negotiation & delivery', openerEn: "Hello! I'm calling to inquire about today's market rates and stock quality. How is the market looking this week?", openerMr: "हॅलो! मी आजचे बाजारभाव आणि मालाच्या दर्जाची चौकशी करायला फोन केलाय. या आठवड्यात बाजार कसा आहे?" },
+    { id: 'shop',   icon: 'shopping-bag', title: 'दुकान व कस्टमर केअर', focus: 'Polite requests, prices, warranty & returns', openerEn: "Welcome! How can I help you today? Are you looking for anything specific?", openerMr: "स्वागत आहे! आज मी तुम्हाला कशी मदत करू? तुम्हाला काही खास वस्तू हवी आहे का?" },
+    { id: 'travel', icon: 'train', title: 'प्रवास व हॉटेल', focus: 'Directions, check-in, timing & polite questions', openerEn: "Welcome to the front desk! Do you have a booking with us, or would you like to check room availability?", openerMr: "स्वागत आहे! तुमचं आमच्याकडे बुकिंग आहे का, की खोलीची उपलब्धता पाहायची आहे?" },
+    { id: 'tech',   icon: 'laptop', title: 'तंत्रज्ञान व एआय', focus: 'Opinions, pros & cons, practical tech ideas', openerEn: "Hey! What technology or app has been most useful to you lately, and why?", openerMr: "हाय! अलीकडे तुला कोणतं तंत्रज्ञान किंवा ॲप सर्वात जास्त उपयोगी वाटलं, आणि का?" }
   ];
   let _vcTopicId = 'free';
   let _vcTurns = [];
@@ -93,7 +161,7 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f4f7fb' : '#090c12');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#f4f7fb' : '#090D16');
   }
 
   function formatChatMarkdown(text) {
@@ -105,9 +173,9 @@
   function formatDueLabel(rec) {
     if (!rec || !rec.completed) return 'नवीन • ५ पायऱ्या';
     const now = Date.now();
-    if (rec.nextDue && rec.nextDue <= now) return '🔥 आज उजळणी बाकी!';
+    if (rec.nextDue && rec.nextDue <= now) return `${ic('flame', 'eg-ic-xs')} आज उजळणी बाकी!`;
     const daysLeft = rec.nextDue ? Math.max(1, Math.ceil((rec.nextDue - now) / (24 * 60 * 60 * 1000))) : 1;
-    return `✓ पूर्ण • पुढची उजळणी ${daysLeft}d (Day ${rec.intervalDays || 1})`;
+    return `${ic('check', 'eg-ic-xs')} पूर्ण • पुढची उजळणी ${daysLeft}d (Day ${rec.intervalDays || 1})`;
   }
 
   function ensureVoiceCallInit() {
@@ -140,7 +208,7 @@
           const data = JSON.parse(await f.text());
           await window.EnglishGuruDB.importBackup(data);
           applyTheme(window.EnglishGuruDB.getProfileSync().theme || 'dark');
-          this.toast('✓ बॅकअप यशस्वीरीत्या रिस्टोअर झाला!');
+          this.toast('बॅकअप यशस्वीरीत्या रिस्टोअर झाला!');
           this.renderCurrentView();
         } catch (err) {
           this.toast('बॅकअप त्रुटी: ' + err.message);
@@ -186,7 +254,7 @@
       const lvlEl = $('hdr-level-badge');
       if (lvlEl) lvlEl.textContent = p.level || 'A1';
       const stkEl = $('hdr-streak-badge');
-      if (stkEl) stkEl.textContent = `🔥 ${stats.streak}`;
+      if (stkEl) stkEl.innerHTML = `${ic('flame', 'eg-ic-xs')}<span>${stats.streak}</span>`;
 
       const fluencyMods = window.CurriculumData.FLUENCY_MODULES || [];
       const now = Date.now();
@@ -210,7 +278,7 @@
             <div class="hc-title">तुमची इंग्रजी पातळी (A1–B2) ओळखा</div>
             <div class="hc-sub">१२ सोप्या प्रश्नांतून तुमचे कमकुवत विषय ओळखून वैयक्तिक अभ्यासक्रम तयार करूया.</div>
             <div style="display:flex;gap:8px;margin-top:12px">
-              <button type="button" class="btn btn-primary btn-sm" onclick="EnglishGuruApp.startAssessment()">🎯 चाचणी सुरू करा</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="EnglishGuruApp.startAssessment()">${ic('target', 'eg-ic-xs')} चाचणी सुरू करा</button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.skipAssessment()">नंतर घेईन</button>
             </div>
           </div>
@@ -220,7 +288,7 @@
           <div class="goal-ring" style="--pct:${goalPct}"><span>${goalPct}%</span></div>
           <div class="goal-meta">
             <div class="goal-title">आजचा सराव: ${stats.today.wordsStudied} शब्द • ${stats.today.exercisesDone} सराव</div>
-            <div class="goal-sub">⚡ ${stats.fluencyCompleted}/${stats.fluencyTotal} फ्लुअन्सी • 📘 ${stats.completedLessons}/${stats.totalLessons} ग्रामर • ⭐ ${stats.totalXp} XP</div>
+            <div class="goal-sub"><span class="eg-inline">${ic('zap', 'eg-ic-xs')} ${stats.fluencyCompleted}/${stats.fluencyTotal} फ्लुअन्सी</span> • <span class="eg-inline">${ic('book-open', 'eg-ic-xs')} ${stats.completedLessons}/${stats.totalLessons} ग्रामर</span> • <span class="eg-inline">${ic('star', 'eg-ic-xs')} ${stats.totalXp} XP</span></div>
           </div>
         </div>
 
@@ -228,70 +296,70 @@
 
         ${nextFluency ? `
           <div class="task-card fluency-highlight" onclick="EnglishGuruApp.openFluencyModule('${nextFluency.id}')">
-            <div class="tc-ic purple">⚡</div>
+            <div class="tc-ic purple">${ic('zap', 'eg-ic-md')}</div>
             <div class="tc-main">
-              <div class="tc-title">${dueFluency ? '🔁 उजळणी बाकी: ' : '१. फ्लुअन्सी लूप: '}${esc(nextFluency.titleMr)}</div>
+              <div class="tc-title">${dueFluency ? `${ic('repeat', 'eg-ic-xs')} उजळणी बाकी: ` : '१. फ्लुअन्सी लूप: '}${esc(nextFluency.titleMr)}</div>
               <div class="tc-sub">५ पायऱ्या: साचा → शब्द जुळवा → झटपट सराव → व्हॉईस कॉल → मोकळे बोलणे</div>
             </div>
-            <div class="tc-go">▶</div>
+            <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
           </div>
         ` : ''}
 
         <div class="task-card" onclick="EnglishGuruApp.openVocabSession('daily')">
-          <div class="tc-ic amber">🧠</div>
+          <div class="tc-ic amber">${ic('brain', 'eg-ic-md')}</div>
           <div class="tc-main">
             <div class="tc-title">२. आजचे ५ नवीन शब्द (मुख्य अर्थ + वाक्प्रचार वेगळे)</div>
             <div class="tc-sub">${dailyNewCount > 0 ? `${dailyNewCount} नवीन शब्द उच्चार, जोड्या व ट्रिक्ससह तयार आहेत` : 'सगळे ऑफलाईन शब्द शिकून झाले — AI ने नवीन जोडा!'}</div>
           </div>
-          <div class="tc-go">▶</div>
+          <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
         </div>
 
         <div class="task-card" onclick="EnglishGuruApp.openLesson('${nextLesson.id}')">
-          <div class="tc-ic blue">📘</div>
+          <div class="tc-ic blue">${ic('book-open', 'eg-ic-md')}</div>
           <div class="tc-main">
             <div class="tc-title">३. ग्रामर धडा: ${esc(nextLesson.titleMr)}</div>
             <div class="tc-sub">स्तर ${nextLesson.level} • ${esc(nextLesson.subtitle)}</div>
           </div>
-          <div class="tc-go">▶</div>
+          <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
         </div>
 
         <div class="task-card" onclick="EnglishGuruApp.openVocabSession('due')">
-          <div class="tc-ic teal">🔁</div>
+          <div class="tc-ic teal">${ic('repeat', 'eg-ic-md')}</div>
           <div class="tc-main">
             <div class="tc-title">४. शब्द स्मार्ट उजळणी (SRS Revision)</div>
-            <div class="tc-sub">${stats.vocabDueCount > 0 ? `आज ${stats.vocabDueCount} शब्दांची उजळणी बाकी आहे` : 'आजची शब्द उजळणी पूर्ण झाली आहे ✓'}</div>
+            <div class="tc-sub">${stats.vocabDueCount > 0 ? `आज ${stats.vocabDueCount} शब्दांची उजळणी बाकी आहे` : 'आजची शब्द उजळणी पूर्ण झाली आहे'}</div>
           </div>
-          <div class="tc-go">▶</div>
+          <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
         </div>
 
         ${mistakes.length > 0 ? `
           <div class="mistake-banner" onclick="EnglishGuruApp.practiceMistakeWithAI('${mistakes[0].id}')">
-            <div class="mb-kicker">⚠️ तुमच्या स्मृतीतील ताजी चूक (${mistakes.length} सक्रिय)</div>
-            <div class="mb-wrong">✗ ${esc(mistakes[0].userSentence)}</div>
-            <div class="mb-right">✓ ${esc(mistakes[0].correctSentence)}</div>
-            <div class="mb-act">यावर AI शिक्षकाकडून सराव घ्या →</div>
+            <div class="mb-kicker">${ic('alert-triangle', 'eg-ic-xs')} तुमच्या स्मृतीतील ताजी चूक (${mistakes.length} सक्रिय)</div>
+            <div class="mb-wrong">${ic('x', 'eg-ic-xs')} ${esc(mistakes[0].userSentence)}</div>
+            <div class="mb-right">${ic('check', 'eg-ic-xs')} ${esc(mistakes[0].correctSentence)}</div>
+            <div class="mb-act">यावर AI शिक्षकाकडून सराव घ्या ${ic('arrow-right', 'eg-ic-xs')}</div>
           </div>
         ` : ''}
 
         <div class="sec-heading">झटपट सराव</div>
         <div class="quick-grid">
           <button type="button" class="quick-tile" onclick="EnglishGuruApp.goLab('call')">
-            <span class="qt-ic">📞</span>
+            <span class="qt-ic qt-indigo">${ic('phone', 'eg-ic-md')}</span>
             <span class="qt-lbl">व्हॉईस कॉल ट्यूटर</span>
             <span class="qt-sub">इंग्रजी + मराठी मदत</span>
           </button>
           <button type="button" class="quick-tile" onclick="EnglishGuruApp.goLab('voice')">
-            <span class="qt-ic">🎤</span>
+            <span class="qt-ic qt-emerald">${ic('mic', 'eg-ic-md')}</span>
             <span class="qt-lbl">बोलणे व ऐकणे</span>
             <span class="qt-sub">१००% ऑफलाईन</span>
           </button>
           <button type="button" class="quick-tile" onclick="EnglishGuruApp.goLab('writing')">
-            <span class="qt-ic">✍️</span>
+            <span class="qt-ic qt-amber">${ic('pen-line', 'eg-ic-md')}</span>
             <span class="qt-lbl">वाक्य व अनुवाद तपासा</span>
             <span class="qt-sub">मराठी ↔ इंग्रजी</span>
           </button>
           <button type="button" class="quick-tile" onclick="EnglishGuruApp.goLearn('scenarios')">
-            <span class="qt-ic">💬</span>
+            <span class="qt-ic qt-violet">${ic('message-circle', 'eg-ic-md')}</span>
             <span class="qt-lbl">रोजचे प्रसंग संवाद</span>
             <span class="qt-sub">८ प्रॅक्टिकल प्रसंग</span>
           </button>
@@ -347,7 +415,7 @@
       await window.EnglishGuruDB.saveProfile({ level, assessmentDone: true, assessmentScore: pct, weakTopics });
       await window.EnglishGuruDB.logDailyActivity({ exercisesDone: total, xp: 40 });
 
-      this.openModal('तुमचा चाचणी निकाल 🎯', `
+      this.openModal('तुमचा चाचणी निकाल', `
         <div class="result-hero">
           <div class="rh-badge">${level}</div>
           <div class="rh-score">${_assessScore} / ${total} बरोबर (${pct}%)</div>
@@ -377,7 +445,7 @@
         const mods = window.CurriculumData.FLUENCY_MODULES || [];
         const now = Date.now();
         body.innerHTML = `
-          <div class="info-note"><strong>⚡ ५-पायऱ्यांचा फ्लुअन्सी लूप:</strong> नियम न रटता साचा → शब्द जुळवा → झटपट भाषांतर → व्हॉईस कॉल → मोकळे बोलणे! प्रत्येक पूर्ण मॉड्यूलची उजळणी <strong>Day 1, 2, 4, 7, 14, 30</strong> वर आपोआप येते.</div>
+          <div class="info-note"><strong class="eg-inline">${ic('zap', 'eg-ic-xs')} ५-पायऱ्यांचा फ्लुअन्सी लूप:</strong> नियम न रटता साचा → शब्द जुळवा → झटपट भाषांतर → व्हॉईस कॉल → मोकळे बोलणे! प्रत्येक पूर्ण मॉड्यूलची उजळणी <strong>Day 1, 2, 4, 7, 14, 30</strong> वर आपोआप येते.</div>
           <div class="stack-list">
             ${mods.map((m) => {
               const pr = fMap[m.id];
@@ -412,7 +480,7 @@
                 <div class="lesson-card ${done ? 'done' : ''}" onclick="EnglishGuruApp.openLesson('${l.id}')">
                   <div class="lc-top">
                     <span class="lvl-tag lvl-${l.level}">${l.level}</span>
-                    ${done ? `<span class="done-tag">✓ पूर्ण (${pr.bestScore}%)</span>` : (pr ? `<span class="prog-tag">सर्वोत्तम ${pr.bestScore}%</span>` : '<span class="prog-tag">नवीन</span>')}
+                    ${done ? `<span class="done-tag">${ic('check', 'eg-ic-xs')} पूर्ण (${pr.bestScore}%)</span>` : (pr ? `<span class="prog-tag">सर्वोत्तम ${pr.bestScore}%</span>` : '<span class="prog-tag">नवीन</span>')}
                   </div>
                   <div class="lc-title">${esc(l.titleMr)}</div>
                   <div class="lc-sub">${esc(l.subtitle)}</div>
@@ -441,9 +509,9 @@
           <div class="vocab-toolbar">
             <input type="search" class="search-input" value="${esc(_vocabQuery)}" placeholder="इंग्रजी किंवा मराठी शब्द शोधा..." oninput="EnglishGuruApp.onVocabSearch(this.value)" />
             <div class="action-strip">
-              <button type="button" class="btn btn-primary btn-sm" onclick="EnglishGuruApp.openVocabSession('due')">🃏 उजळणी (${dueCount})</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.generateAiVocab()">🤖 AI +५ शब्द</button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.openAddWordModal()">＋ स्वतः जोडा</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="EnglishGuruApp.openVocabSession('due')">${ic('layers', 'eg-ic-xs')} उजळणी (${dueCount})</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.generateAiVocab()">${ic('sparkles', 'eg-ic-xs')} AI +५ शब्द</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.openAddWordModal()">${ic('plus', 'eg-ic-xs')} स्वतः जोडा</button>
             </div>
             <div class="pill-row">
               ${[['all', `सर्व (${all.length})`], ['due', `उजळणी (${dueCount})`], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2']].map(([k, lbl]) => `
@@ -461,17 +529,17 @@
                       <span class="vc-word">${esc(w.word)}</span>
                       <span class="lvl-tag lvl-${w.level || 'A2'}">${esc(w.level || 'A2')}</span>
                       ${w.idiom ? '<span class="idiom-pill">+ वाक्प्रचार</span>' : ''}
-                      ${w.srs && w.srs.mastered ? '<span class="master-dot" title="पक्का झालेला शब्द">★</span>' : ''}
+                      ${w.srs && w.srs.mastered ? '<span class="master-dot" title="पक्का झालेला शब्द">${ic('star', 'eg-ic-xs')}</span>' : ''}
                     </div>
                     <div class="vc-pron">${esc(w.marathiPron || '')} ${w.ipa ? `<span class="ipa">${esc(w.ipa)}</span>` : ''}</div>
                   </div>
                   <div class="vc-acts" onclick="event.stopPropagation()">
-                    <button type="button" class="icon-btn sm" title="सामान्य उच्चार" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'))">🔊</button>
-                    <button type="button" class="icon-btn sm" title="हळू उच्चार" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'), {slow:true})">🐢</button>
+                    <button type="button" class="icon-btn sm" title="सामान्य उच्चार" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'))">${ic('volume-2', 'eg-ic-sm')}</button>
+                    <button type="button" class="icon-btn sm" title="हळू उच्चार" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'), {slow:true})">${ic('gauge', 'eg-ic-sm')}</button>
                   </div>
                 </div>
                 <div class="vc-meaning">${esc(w.meaningMr)}</div>
-                ${w.idiom ? `<div class="vc-idiom-hint">✨ वाक्प्रचार: <strong>${esc(w.idiom.phrase)}</strong> = ${esc(w.idiom.meaningMr)}</div>` : ''}
+                ${w.idiom ? `<div class="vc-idiom-hint">${ic('sparkles', 'eg-ic-xs')} वाक्प्रचार: <strong>${esc(w.idiom.phrase)}</strong> = ${esc(w.idiom.meaningMr)}</div>` : ''}
                 ${w.collocations && w.collocations.length ? `<div class="vc-colloc">जोड्या: ${w.collocations.map((c) => `<span>${esc(c)}</span>`).join('')}</div>` : ''}
               </div>
             `).join('')}
@@ -486,12 +554,12 @@
         <div class="stack-list">
           ${scenarios.map((sc) => `
             <div class="task-card" onclick="EnglishGuruApp.openScenarioModal('${sc.id}')">
-              <div class="tc-ic blue">${sc.icon}</div>
+              <div class="tc-ic blue">${mapScenarioIcon(sc.icon)}</div>
               <div class="tc-main">
                 <div class="tc-title">${esc(sc.titleMr)} <span class="lvl-tag lvl-${sc.level}">${sc.level}</span></div>
                 <div class="tc-sub">${esc(sc.descMr)}</div>
               </div>
-              <div class="tc-go">▶</div>
+              <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
             </div>
           `).join('')}
         </div>
@@ -562,9 +630,9 @@
           </div>
 
           <div class="trap-box">
-            <div class="trap-hdr">🇮🇳 भारतीय इंग्रजीतील सामान्य चूक टाळा!</div>
-            <div class="mb-wrong">✗ ${esc(m.indianTrap.wrongEn)}</div>
-            <div class="mb-right" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(m.indianTrap.rightEn)}'))">✓ 🔊 ${esc(m.indianTrap.rightEn)}</div>
+            <div class="trap-hdr">${ic('alert-triangle', 'eg-ic-xs')} भारतीय इंग्रजीतील सामान्य चूक टाळा!</div>
+            <div class="mb-wrong">${ic('x', 'eg-ic-xs')} ${esc(m.indianTrap.wrongEn)}</div>
+            <div class="mb-right" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(m.indianTrap.rightEn)}'))">${ic('check', 'eg-ic-xs')} ${ic('volume-2', 'eg-ic-xs')} ${esc(m.indianTrap.rightEn)}</div>
             <div class="trap-why">${esc(m.indianTrap.whyMr)}</div>
           </div>
 
@@ -572,13 +640,13 @@
             <div class="l-sec-lbl">ऐका आणि लक्षात ठेवा (टॅप करा)</div>
             ${m.step1Examples.map((ex) => `
               <div class="ex-row" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(ex.en)}'))">
-                <div class="ex-en">🔊 ${esc(ex.en)}</div>
+                <div class="ex-en">${ic('volume-2', 'eg-ic-xs')} ${esc(ex.en)}</div>
                 <div class="ex-mr">${esc(ex.mr)}</div>
               </div>
             `).join('')}
           </div>
 
-          <button type="button" class="btn btn-primary btn-block" onclick="EnglishGuruApp.goFluencyStep(2)">पुढे: शब्द जुळवा (Step 2) ▶</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="EnglishGuruApp.goFluencyStep(2)">पुढे: शब्द जुळवा (Step 2) ${ic('chevron-right', 'eg-ic-xs')}</button>
         `);
         return;
       }
@@ -607,14 +675,14 @@
 
           ${!_fmJumbleFeedback ? `
             <div style="display:flex;gap:8px;margin-top:14px">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.resetJumble()">↺ पुन्हा</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.resetJumble()">${ic('rotate-ccw', 'eg-ic-xs')} पुन्हा</button>
               <button type="button" class="btn btn-primary" style="flex:1" ${_fmJumblePicked.length < j.words.length ? 'disabled' : ''} onclick="EnglishGuruApp.checkJumble()">वाक्य तपासा</button>
             </div>
           ` : `
             <div class="fb-card ${_fmJumbleFeedback.ok ? 'ok' : 'err'}">
-              <div class="fb-title">${_fmJumbleFeedback.ok ? '✓ एकदम बरोबर!' : '✗ क्रम थोडा चुकला'}</div>
-              <div class="fb-ans" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_fmJumbleFeedback.answerEn)}'))">🔊 <strong>${esc(_fmJumbleFeedback.answerEn)}</strong></div>
-              <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" onclick="EnglishGuruApp.nextJumble()">${_fmJumbleIdx + 1 < m.jumbles.length ? 'पुढचे वाक्य ▶' : 'पुढे: झटपट भाषांतर (Step 3) ▶'}</button>
+              <div class="fb-title">${_fmJumbleFeedback.ok ? `${ic('check-circle', 'eg-ic-xs')} एकदम बरोबर!` : `${ic('x-circle', 'eg-ic-xs')} क्रम थोडा चुकला`}</div>
+              <div class="fb-ans" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_fmJumbleFeedback.answerEn)}'))">${ic('volume-2', 'eg-ic-xs')} <strong>${esc(_fmJumbleFeedback.answerEn)}</strong></div>
+              <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" onclick="EnglishGuruApp.nextJumble()">${_fmJumbleIdx + 1 < m.jumbles.length ? 'पुढचे वाक्य' : 'पुढे: झटपट भाषांतर (Step 3)'}</button>
             </div>
           `}
         `);
@@ -638,15 +706,15 @@
 
           ${!_fmRapidFeedback ? `
             <div style="display:flex;gap:8px">
-              <button type="button" class="btn btn-secondary" onclick="EnglishGuruApp.dictateIntoField('fm-rapid-input')">🎤 बोला</button>
-              <button type="button" class="btn btn-primary" style="flex:1" onclick="EnglishGuruApp.checkRapidDrill()">तपासा ▶</button>
+              <button type="button" class="btn btn-secondary" onclick="EnglishGuruApp.dictateIntoField('fm-rapid-input')">${ic('mic', 'eg-ic-xs')} बोला</button>
+              <button type="button" class="btn btn-primary" style="flex:1" onclick="EnglishGuruApp.checkRapidDrill()">तपासा ${ic('chevron-right', 'eg-ic-xs')}</button>
             </div>
           ` : `
             <div class="fb-card ${_fmRapidFeedback.ok ? 'ok' : 'err'}">
-              <div class="fb-title">${_fmRapidFeedback.ok ? '✓ शाब्बास! अचूक वाक्य!' : '✗ अजून थोडी सुधारणा हवी'}</div>
-              <div class="fb-ans" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_fmRapidFeedback.sampleEn)}'))">🔊 योग्य: <strong>${esc(_fmRapidFeedback.sampleEn)}</strong></div>
-              <div class="fb-exp">💡 ${esc(_fmRapidFeedback.tipMr)}</div>
-              <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" onclick="EnglishGuruApp.nextRapidDrill()">${_fmRapidIdx + 1 < m.rapidDrills.length ? 'पुढचे वाक्य ▶' : 'पुढे: व्हॉईस कॉल संवाद (Step 4) ▶'}</button>
+              <div class="fb-title">${_fmRapidFeedback.ok ? `${ic('check-circle', 'eg-ic-xs')} शाब्बास! अचूक वाक्य!` : `${ic('x-circle', 'eg-ic-xs')} अजून थोडी सुधारणा हवी`}</div>
+              <div class="fb-ans" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_fmRapidFeedback.sampleEn)}'))">${ic('volume-2', 'eg-ic-xs')} योग्य: <strong>${esc(_fmRapidFeedback.sampleEn)}</strong></div>
+              <div class="fb-exp">${ic('lightbulb', 'eg-ic-xs')} ${esc(_fmRapidFeedback.tipMr)}</div>
+              <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" onclick="EnglishGuruApp.nextRapidDrill()">${_fmRapidIdx + 1 < m.rapidDrills.length ? 'पुढचे वाक्य' : 'पुढे: व्हॉईस कॉल संवाद (Step 4)'}</button>
             </div>
           `}
         `);
@@ -659,26 +727,26 @@
         const userTurnsCount = _fmCallTurns.filter((t) => t.role === 'user').length;
         const offlineHint = !onlineAI && m.offlineCallTurns[_fmOfflineIdx] ? m.offlineCallTurns[_fmOfflineIdx].hintEn : '';
 
-        this.openModal('पायरी ४: गाईडेड व्हॉईस कॉल 📞', `
+        this.openModal('पायरी ४: गाईडेड व्हॉईस कॉल', `
           ${stepperHtml}
           <div class="call-goal-strip">
-            <div>🎯 <strong>ध्येय:</strong> ${esc(m.voiceCallPrompt.goalMr)}</div>
-            <div class="sub-muted">${onlineAI ? '🤖 ऑनलाईन द्विभाषिक AI कोच सक्रिय' : '📶 ऑफलाईन गाईडेड कॉल मोड सक्रिय'}</div>
+            <div class="eg-inline">${ic('target', 'eg-ic-xs')} <strong>ध्येय:</strong> ${esc(m.voiceCallPrompt.goalMr)}</div>
+            <div class="sub-muted">${onlineAI ? `${ic('bot', 'eg-ic-xs')} ऑनलाईन द्विभाषिक AI कोच सक्रिय` : `${ic('wifi-off', 'eg-ic-xs')} ऑफलाईन गाईडेड कॉल मोड सक्रिय`}</div>
           </div>
 
           <div class="call-feed" id="fm-call-feed">
             ${_fmCallTurns.map((t) => `
               <div class="call-turn ${t.role}">
                 ${t.role === 'ai' ? `
-                  <div class="ct-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(t.en)}'))">🔊 ${esc(t.en)}</div>
+                  <div class="ct-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(t.en)}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(t.en)}</div>
                   ${t.mr ? `<div class="ct-mr">${esc(t.mr)}</div>` : ''}
                   ${t.correctionEn ? `
                     <div class="ct-fix">
-                      <div>🔧 <strong>दुरुस्ती:</strong> ${esc(t.correctionEn)}</div>
-                      ${t.naturalEn && t.naturalEn !== t.correctionEn ? `<div>✨ <strong>नैसर्गिक:</strong> ${esc(t.naturalEn)}</div>` : ''}
+                      <div class="eg-inline">${ic('wrench', 'eg-ic-xs')} <strong>दुरुस्ती:</strong> ${esc(t.correctionEn)}</div>
+                      ${t.naturalEn && t.naturalEn !== t.correctionEn ? `<div class="eg-inline">${ic('sparkles', 'eg-ic-xs')} <strong>नैसर्गिक:</strong> ${esc(t.naturalEn)}</div>` : ''}
                       ${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}
                     </div>
-                  ` : (t.naturalEn ? `<div class="ct-fix"><div>✨ <strong>इंग्रजी पर्याय:</strong> ${esc(t.naturalEn)}</div>${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}</div>` : '')}
+                  ` : (t.naturalEn ? `<div class="ct-fix"><div class="eg-inline">${ic('sparkles', 'eg-ic-xs')} <strong>इंग्रजी पर्याय:</strong> ${esc(t.naturalEn)}</div>${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}</div>` : '')}
                 ` : `
                   <div class="ct-user-txt">${esc(t.text)}</div>
                 `}
@@ -687,18 +755,18 @@
             ${_fmCallBusy ? '<div class="call-turn ai"><div class="ct-mr">कोच उत्तर तयार करत आहे...</div></div>' : ''}
           </div>
 
-          ${offlineHint ? `<div class="wd-hook" style="margin-top:8px">💡 <strong>ऑफलाईन मदतीचे वाक्य:</strong> ${esc(offlineHint)}</div>` : ''}
+          ${offlineHint ? `<div class="wd-hook" style="margin-top:8px">${ic('lightbulb', 'eg-ic-xs')} <strong>ऑफलाईन मदतीचे वाक्य:</strong> ${esc(offlineHint)}</div>` : ''}
 
           <div class="bilingual-mic-row">
-            <button type="button" class="btn btn-primary" style="flex:1.4" ${_fmCallBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakInFluencyCall('en')">🎤 इंग्रजीत बोला</button>
-            <button type="button" class="btn btn-secondary" style="flex:1" ${_fmCallBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakInFluencyCall('mr')">🇮🇳 मराठीत मदत</button>
+            <button type="button" class="btn btn-primary" style="flex:1.4" ${_fmCallBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakInFluencyCall('en')">${ic('mic', 'eg-ic-xs')} इंग्रजीत बोला</button>
+            <button type="button" class="btn btn-secondary" style="flex:1" ${_fmCallBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakInFluencyCall('mr')">${ic('languages', 'eg-ic-xs')} मराठीत मदत</button>
           </div>
           <div style="display:flex;gap:6px;margin-top:8px">
             <input id="fm-call-text" type="text" class="input" placeholder="किंवा इथे टाईप करून पाठवा..." onkeydown="if(event.key==='Enter')EnglishGuruApp.sendFluencyCallText()" />
             <button type="button" class="btn btn-secondary btn-sm" ${_fmCallBusy ? 'disabled' : ''} onclick="EnglishGuruApp.sendFluencyCallText()">पाठवा</button>
           </div>
 
-          <button type="button" class="btn ${userTurnsCount >= 2 ? 'btn-primary' : 'btn-secondary'} btn-block" style="margin-top:12px" onclick="EnglishGuruApp.goFluencyStep(5)">पुढे: मोकळे बोलणे (Step 5) ▶</button>
+          <button type="button" class="btn ${userTurnsCount >= 2 ? 'btn-primary' : 'btn-secondary'} btn-block" style="margin-top:12px" onclick="EnglishGuruApp.goFluencyStep(5)">पुढे: मोकळे बोलणे (Step 5) ${ic('chevron-right', 'eg-ic-xs')}</button>
         `);
         const cf = $('fm-call-feed');
         if (cf) cf.scrollTop = cf.scrollHeight;
@@ -709,7 +777,7 @@
       if (_fmStep === 5) {
         const wordCount = (_fmFreeText.trim().split(/\s+/).filter(Boolean)).length;
         const onlineAI = window.AIEngine.hasApiKey() && navigator.onLine;
-        this.openModal('पायरी ५: मोकळे बोलणे 🎙️', `
+        this.openModal('पायरी ५: मोकळे बोलणे', `
           ${stepperHtml}
           <div class="card-box">
             <div class="wd-lbl">तुमचा विषय:</div>
@@ -719,21 +787,21 @@
 
           <div class="field">
             <label>तुम्ही बोललेले / लिहिलेले वाक्य (${wordCount} शब्द):</label>
-            <textarea id="fm-free-text" class="textarea" rows="4" placeholder="खालील '🎤 बोला' बटण दाबून ३–५ इंग्रजी वाक्ये सलग बोला..." oninput="EnglishGuruApp.onFreeTextChange(this.value)">${esc(_fmFreeText)}</textarea>
+            <textarea id="fm-free-text" class="textarea" rows="4" placeholder="खालील 'माईकने बोला' बटण दाबून ३–५ इंग्रजी वाक्ये सलग बोला..." oninput="EnglishGuruApp.onFreeTextChange(this.value)">${esc(_fmFreeText)}</textarea>
           </div>
 
           <div style="display:flex;gap:8px;margin-bottom:12px">
-            <button type="button" class="btn btn-primary" style="flex:1" onclick="EnglishGuruApp.dictateFreeSpeech()">🎤 माईकने बोला (जोडा)</button>
+            <button type="button" class="btn btn-primary" style="flex:1" onclick="EnglishGuruApp.dictateFreeSpeech()">${ic('mic', 'eg-ic-xs')} माईकने बोला (जोडा)</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.clearFreeSpeech()">साफ</button>
           </div>
 
           <div class="l-box">
             <div class="l-sec-lbl">स्वतः तपासा (Checklist)</div>
-            ${m.freeSpeakTopic.checklistMr.map((c) => `<div class="chk-row">☑ ${esc(c)}</div>`).join('')}
+            ${m.freeSpeakTopic.checklistMr.map((c) => `<div class="chk-row">${ic('check-square', 'eg-ic-xs')} ${esc(c)}</div>`).join('')}
           </div>
 
           ${onlineAI ? `
-            <button type="button" class="btn btn-secondary btn-block" style="margin-bottom:10px" ${_fmFreeBusy ? 'disabled' : ''} onclick="EnglishGuruApp.runFreeSpeechAiReport()">${_fmFreeBusy ? 'AI रिपोर्ट तयार करत आहे...' : '✨ AI कोचिंग रिपोर्ट मिळवा'}</button>
+            <button type="button" class="btn btn-secondary btn-block" style="margin-bottom:10px" ${_fmFreeBusy ? 'disabled' : ''} onclick="EnglishGuruApp.runFreeSpeechAiReport()">${_fmFreeBusy ? 'AI रिपोर्ट तयार करत आहे...' : `${ic('sparkles', 'eg-ic-xs')} AI कोचिंग रिपोर्ट मिळवा`}</button>
           ` : ''}
 
           ${_fmFreeReport ? `
@@ -742,14 +810,14 @@
                 <div class="kpi-card"><div class="kpi-val">${_fmFreeReport.fluencyScore || 0}%</div><div class="kpi-lbl">बोलण्याचा ओघ</div></div>
                 <div class="kpi-card"><div class="kpi-val">${_fmFreeReport.grammarScore || 0}%</div><div class="kpi-lbl">व्याकरण अचूकता</div></div>
               </div>
-              ${_fmFreeReport.praiseMr ? `<div class="wr-mr" style="color:var(--ok)">👏 ${esc(_fmFreeReport.praiseMr)}</div>` : ''}
-              ${_fmFreeReport.naturalVersion ? `<div class="wr-block" style="margin-top:8px"><div class="wd-lbl">✨ नैसर्गिक आवृत्ती (ऐकण्यासाठी टॅप करा)</div><div class="wr-en nat" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_fmFreeReport.naturalVersion)}'))">🔊 ${esc(_fmFreeReport.naturalVersion)}</div></div>` : ''}
+              ${_fmFreeReport.praiseMr ? `<div class="wr-mr" style="color:var(--ok)">${ic('award', 'eg-ic-xs')} ${esc(_fmFreeReport.praiseMr)}</div>` : ''}
+              ${_fmFreeReport.naturalVersion ? `<div class="wr-block" style="margin-top:8px"><div class="wd-lbl">${ic('sparkles', 'eg-ic-xs')} नैसर्गिक आवृत्ती (ऐकण्यासाठी टॅप करा)</div><div class="wr-en nat" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_fmFreeReport.naturalVersion)}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(_fmFreeReport.naturalVersion)}</div></div>` : ''}
               ${Array.isArray(_fmFreeReport.indianEnglishFixesMr) && _fmFreeReport.indianEnglishFixesMr.length ? `<div class="wr-exp"><strong>सुधारणा:</strong><br/>${_fmFreeReport.indianEnglishFixesMr.map((x) => '• ' + esc(x)).join('<br/>')}</div>` : ''}
-              ${_fmFreeReport.nextTipMr ? `<div class="wr-mr">💡 ${esc(_fmFreeReport.nextTipMr)}</div>` : ''}
+              ${_fmFreeReport.nextTipMr ? `<div class="wr-mr">${ic('lightbulb', 'eg-ic-xs')} ${esc(_fmFreeReport.nextTipMr)}</div>` : ''}
             </div>
           ` : ''}
 
-          <button type="button" class="btn btn-primary btn-block" onclick="EnglishGuruApp.completeFluencyModule()">✓ फ्लुअन्सी लूप पूर्ण करा व उजळणी शेड्यूल करा</button>
+          <button type="button" class="btn btn-primary btn-block" onclick="EnglishGuruApp.completeFluencyModule()">${ic('check', 'eg-ic-xs')} फ्लुअन्सी लूप पूर्ण करा व उजळणी शेड्यूल करा</button>
         `);
         return;
       }
@@ -760,7 +828,7 @@
       const schedulePills = window.EnglishGuruDB.FLUENCY_INTERVALS.map((d, idx) =>
         `<span class="srs-day-pill ${idx < stage ? 'done' : (idx === stage ? 'next' : '')}">Day ${d}</span>`
       ).join('');
-      this.openModal('फ्लुअन्सी लूप पूर्ण! 🎉', `
+      this.openModal('फ्लुअन्सी लूप पूर्ण!', `
         <div class="result-hero">
           <div class="rh-badge">+45</div>
           <div class="rh-score">${esc(m.titleMr)}</div>
@@ -841,9 +909,9 @@
 
     speakInFluencyCall(langMode) {
       const lang = langMode === 'mr' ? 'mr-IN' : null;
-      this.toast(langMode === 'mr' ? '🇮🇳 मराठीत प्रश्न विचारा...' : '🎤 इंग्रजीत बोला...', 1800);
+      this.toast(langMode === 'mr' ? 'मराठीत प्रश्न विचारा...' : 'इंग्रजीत बोला...', 1800);
       window.VoiceEngine.startListening(lang, async (res) => {
-        if (!res.ok) return this.toast('⚠️ ' + res.error, 3000);
+        if (!res.ok) return this.toast(res.error, 3000);
         await this.processFluencyCallUserText(res.text);
       });
     },
@@ -891,7 +959,7 @@
         const p = window.EnglishGuruDB.getProfileSync();
         if (p.autoSpeakCall !== false && res.replyEn) window.VoiceEngine.speak(res.replyEn);
       } catch (err) {
-        _fmCallTurns.push({ role: 'ai', en: 'Connection paused. You can continue offline or try again.', mr: '⚠️ ' + err.message });
+        _fmCallTurns.push({ role: 'ai', en: 'Connection paused. You can continue offline or try again.', mr: err.message });
       }
       _fmCallBusy = false;
       this.renderFluencyModal();
@@ -900,9 +968,9 @@
     onFreeTextChange(val) { _fmFreeText = val || ''; },
     clearFreeSpeech() { _fmFreeText = ''; _fmFreeReport = null; this.renderFluencyModal(); },
     dictateFreeSpeech() {
-      this.toast('🎤 मोकळेपणाने इंग्रजीत बोला...', 1800);
+      this.toast('मोकळेपणाने इंग्रजीत बोला...', 1800);
       window.VoiceEngine.startListening(null, (res) => {
-        if (!res.ok) return this.toast('⚠️ ' + res.error, 3000);
+        if (!res.ok) return this.toast(res.error, 3000);
         _fmFreeText = (_fmFreeText ? _fmFreeText.trim() + ' ' : '') + res.text;
         this.renderFluencyModal();
       });
@@ -916,7 +984,7 @@
       try {
         _fmFreeReport = await window.AIEngine.evaluateFreeSpeech(_fm.freeSpeakTopic.promptMr, txt, _fm.voiceCallPrompt.patternFocus);
       } catch (err) {
-        this.toast('⚠️ ' + err.message, 4000);
+        this.toast(err.message, 4000);
       }
       _fmFreeBusy = false;
       this.renderFluencyModal();
@@ -942,8 +1010,8 @@
             <div class="wd-pron">${esc(w.marathiPron || '')} • ${esc(w.ipa || '')} • ${esc(w.pos || '')}</div>
           </div>
           <div style="display:flex;gap:6px">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'))">🔊 ऐका</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'), {slow:true})">🐢 हळू</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'))">${ic('volume-2', 'eg-ic-xs')} ऐका</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'), {slow:true})">${ic('gauge', 'eg-ic-xs')} हळू</button>
           </div>
         </div>
 
@@ -952,7 +1020,7 @@
           <div class="wd-meaning" style="margin:4px 0 8px">${esc(w.meaningMr)}</div>
           ${w.examples && w.examples.length ? w.examples.map((ex) => `
             <div class="ex-row" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(ex.en)}'))">
-              <div class="ex-en">🔊 ${esc(ex.en)}</div>
+              <div class="ex-en">${ic('volume-2', 'eg-ic-xs')} ${esc(ex.en)}</div>
               <div class="ex-mr">${esc(ex.mr)}</div>
             </div>
           `).join('') : ''}
@@ -963,7 +1031,7 @@
             <div class="id-kicker">२. वाक्प्रचार / खास वापर (Idiomatic Meaning)</div>
             <div class="id-phrase">${esc(w.idiom.phrase)} — <span>${esc(w.idiom.meaningMr)}</span></div>
             <div class="ex-row" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.idiom.en)}'))">
-              <div class="ex-en">🔊 ${esc(w.idiom.en)}</div>
+              <div class="ex-en">${ic('volume-2', 'eg-ic-xs')} ${esc(w.idiom.en)}</div>
               <div class="ex-mr">${esc(w.idiom.mr)}</div>
             </div>
           </div>
@@ -972,7 +1040,7 @@
         ${w.collocations && w.collocations.length ? `
           <div class="wd-block">
             <div class="wd-lbl">नैसर्गिक जोड्या (Collocations)</div>
-            <div class="vc-colloc">${w.collocations.map((c) => `<span onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(c)}'))">🔊 ${esc(c)}</span>`).join('')}</div>
+            <div class="vc-colloc">${w.collocations.map((c) => `<span onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(c)}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(c)}</span>`).join('')}</div>
           </div>
         ` : ''}
 
@@ -984,13 +1052,13 @@
         ` : ''}
 
         ${w.memoryHookMr ? `
-          <div class="wd-hook">💡 <strong>लक्षात ठेवण्याची ट्रिक:</strong> ${esc(w.memoryHookMr)}</div>
+          <div class="wd-hook">${ic('lightbulb', 'eg-ic-xs')} <strong>लक्षात ठेवण्याची ट्रिक:</strong> ${esc(w.memoryHookMr)}</div>
         ` : ''}
 
         <div class="wd-srs-row">
           <button type="button" class="btn btn-danger btn-sm" style="flex:1" onclick="EnglishGuruApp.rateWordSingle('${w.id}',1)">कठीण (उद्या पुन्हा)</button>
           <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="EnglishGuruApp.rateWordSingle('${w.id}',3)">समजलं</button>
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="EnglishGuruApp.rateWordSingle('${w.id}',5)">पक्कं झालं ✓</button>
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="EnglishGuruApp.rateWordSingle('${w.id}',5)">पक्कं झालं ${ic('check', 'eg-ic-xs')}</button>
         </div>
       `);
     },
@@ -1020,9 +1088,9 @@
 
     renderSrsModal() {
       if (_srsIdx >= _srsQueue.length) {
-        this.openModal('शब्द सराव पूर्ण! 🎉', `
+        this.openModal('शब्द सराव पूर्ण!', `
           <div class="result-hero">
-            <div class="rh-badge">✓</div>
+            <div class="rh-badge">${ic('award', 'eg-ic-lg')}</div>
             <div class="rh-score">${_srsQueue.length} शब्दांचा सराव पूर्ण</div>
             <div class="rh-sub">तुमच्या उत्तरानुसार पुढची उजळणी (Spaced Repetition) आपोआप ठरवली गेली आहे.</div>
             <button type="button" class="btn btn-primary btn-block" style="margin-top:14px" onclick="EnglishGuruApp.closeModal();EnglishGuruApp.renderCurrentView()">छान! पुढे चला</button>
@@ -1040,20 +1108,20 @@
           <div class="srs-word">${esc(w.word)}</div>
           <div class="srs-pron">${esc(w.marathiPron || '')} ${esc(w.ipa || '')}</div>
           <div style="display:flex;gap:8px;margin-top:12px" onclick="event.stopPropagation()">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'))">🔊 उच्चार</button>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'), {slow:true})">🐢 हळू</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'))">${ic('volume-2', 'eg-ic-xs')} उच्चार</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'), {slow:true})">${ic('gauge', 'eg-ic-xs')} हळू</button>
           </div>
 
           ${_srsFlipped ? `
             <div class="srs-reveal">
               <div class="mp-kicker">मुख्य अर्थ (Primary Meaning)</div>
               <div class="srs-meaning">${esc(w.meaningMr)}</div>
-              ${w.memoryHookMr ? `<div class="srs-hook">💡 ${esc(w.memoryHookMr)}</div>` : ''}
-              ${ex0 ? `<div class="srs-ex" onclick="event.stopPropagation();VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(ex0.en)}'))"><strong>🔊 ${esc(ex0.en)}</strong><div>${esc(ex0.mr)}</div></div>` : ''}
+              ${w.memoryHookMr ? `<div class="srs-hook">${ic('lightbulb', 'eg-ic-xs')} ${esc(w.memoryHookMr)}</div>` : ''}
+              ${ex0 ? `<div class="srs-ex" onclick="event.stopPropagation();VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(ex0.en)}'))"><strong>${ic('volume-2', 'eg-ic-xs')} ${esc(ex0.en)}</strong><div>${esc(ex0.mr)}</div></div>` : ''}
               ${w.idiom ? `
                 <div class="srs-idiom-box" onclick="event.stopPropagation();VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.idiom.en)}'))">
-                  <div class="id-kicker">✨ वाक्प्रचार: ${esc(w.idiom.phrase)} = ${esc(w.idiom.meaningMr)}</div>
-                  <div><strong>🔊 ${esc(w.idiom.en)}</strong></div>
+                  <div class="id-kicker">${ic('sparkles', 'eg-ic-xs')} वाक्प्रचार: ${esc(w.idiom.phrase)} = ${esc(w.idiom.meaningMr)}</div>
+                  <div><strong>${ic('volume-2', 'eg-ic-xs')} ${esc(w.idiom.en)}</strong></div>
                   <div class="sub-muted">${esc(w.idiom.mr)}</div>
                 </div>
               ` : ''}
@@ -1087,14 +1155,14 @@
         const added = await window.AIEngine.generateNewVocabBatch(5);
         hideBusy();
         if (added.length) {
-          this.toast(`✓ ${added.length} नवीन शब्द ऑफलाईन शब्दबँकमध्ये कायमचे सेव्ह झाले!`);
+          this.toast(`${added.length} नवीन शब्द ऑफलाईन शब्दबँकमध्ये कायमचे सेव्ह झाले!`);
           this.renderLearn();
         } else {
           this.toast('नवीन शब्द जोडता आले नाहीत — पुन्हा प्रयत्न करा.');
         }
       } catch (err) {
         hideBusy();
-        this.toast('⚠️ ' + err.message, 4000);
+        this.toast(err.message, 4000);
       }
     },
 
@@ -1119,7 +1187,7 @@
         examples: exEn ? [{ en: exEn, mr: '' }] : []
       });
       this.closeModal();
-      this.toast(`✓ "${word}" शब्दबँकमध्ये सेव्ह झाला!`);
+      this.toast(`"${word}" शब्दबँकमध्ये सेव्ह झाला!`);
       this.renderLearn();
     },
 
@@ -1155,13 +1223,13 @@
             <div class="l-sec-lbl">३. रोजच्या वापरातील उदाहरणे (ऐकण्यासाठी टॅप करा)</div>
             ${l.examples.map((ex) => `
               <div class="ex-row" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(ex.en)}'))">
-                <div class="ex-en">🔊 ${esc(ex.en)}</div>
+                <div class="ex-en">${ic('volume-2', 'eg-ic-xs')} ${esc(ex.en)}</div>
                 <div class="ex-mr">${esc(ex.mr)}</div>
               </div>
             `).join('')}
           </div>
-          <div class="wd-hook">✨ <strong>नैसर्गिक बोलण्याची टीप:</strong> ${esc(l.naturalTipMr)}</div>
-          <button type="button" class="btn btn-primary btn-block" style="margin-top:16px" onclick="EnglishGuruApp.startLessonQuiz()">सराव परीक्षा सुरू करा (${l.exercises.length} प्रश्न) ▶</button>
+          <div class="wd-hook">${ic('sparkles', 'eg-ic-xs')} <strong>नैसर्गिक बोलण्याची टीप:</strong> ${esc(l.naturalTipMr)}</div>
+          <button type="button" class="btn btn-primary btn-block" style="margin-top:16px" onclick="EnglishGuruApp.startLessonQuiz()">सराव परीक्षा सुरू करा (${l.exercises.length} प्रश्न) ${ic('chevron-right', 'eg-ic-xs')}</button>
         `);
         return;
       }
@@ -1182,17 +1250,17 @@
             <div class="field"><textarea id="lq-trans-input" class="textarea" placeholder="इंग्रजी वाक्य इथे लिहा किंवा माईकने बोला..." ${_lessonFeedback ? 'disabled' : ''}>${esc(_lessonFeedback ? _lessonFeedback.userText : '')}</textarea></div>
             ${!_lessonFeedback ? `
               <div style="display:flex;gap:8px">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.dictateIntoField('lq-trans-input')">🎤 बोला</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.dictateIntoField('lq-trans-input')">${ic('mic', 'eg-ic-xs')} बोला</button>
                 <button type="button" class="btn btn-primary" style="flex:1" onclick="EnglishGuruApp.submitLessonTranslate()">उत्तर तपासा</button>
               </div>
             ` : ''}
           `}
           ${_lessonFeedback ? `
             <div class="fb-card ${_lessonFeedback.ok ? 'ok' : 'err'}">
-              <div class="fb-title">${_lessonFeedback.ok ? '✓ बरोबर उत्तर!' : '✗ अजून थोडी सुधारणा हवी'}</div>
+              <div class="fb-title">${_lessonFeedback.ok ? `${ic('check-circle', 'eg-ic-xs')} बरोबर उत्तर!` : `${ic('x-circle', 'eg-ic-xs')} अजून थोडी सुधारणा हवी`}</div>
               ${!_lessonFeedback.ok && _lessonFeedback.correctAns ? `<div class="fb-ans">योग्य वाक्य: <strong>${esc(_lessonFeedback.correctAns)}</strong></div>` : ''}
               <div class="fb-exp">${esc(_lessonFeedback.explainMr)}</div>
-              <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" onclick="EnglishGuruApp.nextLessonQuizStep()">पुढे चला ▶</button>
+              <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" onclick="EnglishGuruApp.nextLessonQuizStep()">पुढे चला ${ic('chevron-right', 'eg-ic-xs')}</button>
             </div>
           ` : ''}
         `);
@@ -1202,7 +1270,7 @@
       const total = l.exercises.length;
       const pct = Math.round((_lessonCorrect / total) * 100);
       const passed = pct >= 67;
-      this.openModal(passed ? 'धडा यशस्वीरीत्या पूर्ण! 🎉' : 'पुन्हा सराव करूया', `
+      this.openModal(passed ? 'धडा यशस्वीरीत्या पूर्ण!' : 'पुन्हा सराव करूया', `
         <div class="result-hero">
           <div class="rh-badge">${pct}%</div>
           <div class="rh-score">${_lessonCorrect} / ${total} उत्तरे बरोबर</div>
@@ -1260,12 +1328,12 @@
           ${sc.lines.map((ln) => `
             <div class="dialog-bubble ${ln.speaker === 'You' ? 'me' : 'other'}" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(ln.en)}'))">
               <div class="db-spk">${esc(ln.speaker === 'You' ? 'तुम्ही (You)' : ln.speaker)}</div>
-              <div class="db-en">🔊 ${esc(ln.en)}</div>
+              <div class="db-en">${ic('volume-2', 'eg-ic-xs')} ${esc(ln.en)}</div>
               <div class="db-mr">${esc(ln.mr)}</div>
             </div>
           `).join('')}
         </div>
-        <button type="button" class="btn btn-primary btn-block" style="margin-top:16px" onclick="EnglishGuruApp.startAiRoleplay('${sc.id}')">🤖 या प्रसंगावर AI Roleplay सुरू करा</button>
+        <button type="button" class="btn btn-primary btn-block" style="margin-top:16px" onclick="EnglishGuruApp.startAiRoleplay('${sc.id}')">${ic('bot', 'eg-ic-xs')} या प्रसंगावर AI Roleplay सुरू करा</button>
       `);
     },
 
@@ -1305,11 +1373,11 @@
           <div class="vc-topbar">
             <div class="pill-row" style="flex:1">
               ${VOICE_CALL_TOPICS.map((t) => `
-                <button type="button" class="filter-pill ${_vcTopicId === t.id ? 'active' : ''}" onclick="EnglishGuruApp.selectVoiceCallTopic('${t.id}')">${t.icon} ${esc(t.title.split(' ')[0])}</button>
+                <button type="button" class="filter-pill ${_vcTopicId === t.id ? 'active' : ''}" onclick="EnglishGuruApp.selectVoiceCallTopic('${t.id}')">${ic(t.icon, 'eg-ic-xs')} ${esc(t.title.split(' ')[0])}</button>
               `).join('')}
             </div>
-            <button type="button" class="icon-btn sm ${autoSpk ? 'active-ic' : ''}" title="ऑटो-बोलणे चालू/बंद" onclick="EnglishGuruApp.toggleAutoSpeakCall()">${autoSpk ? '🔊' : '🔇'}</button>
-            <button type="button" class="icon-btn sm" title="नवीन कॉल" onclick="EnglishGuruApp.resetVoiceCall()">↺</button>
+            <button type="button" class="icon-btn sm ${autoSpk ? 'active-ic' : ''}" title="ऑटो-बोलणे चालू/बंद" onclick="EnglishGuruApp.toggleAutoSpeakCall()">${autoSpk ? ic('volume-2', 'eg-ic-sm') : ic('volume-x', 'eg-ic-sm')}</button>
+            <button type="button" class="icon-btn sm" title="नवीन कॉल" onclick="EnglishGuruApp.resetVoiceCall()">${ic('rotate-ccw', 'eg-ic-sm')}</button>
           </div>
 
           ${!hasKey ? `
@@ -1323,27 +1391,27 @@
             ${_vcTurns.map((t) => `
               <div class="call-turn ${t.role}">
                 ${t.role === 'ai' ? `
-                  <div class="ct-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(t.en)}'))">🔊 ${esc(t.en)}</div>
+                  <div class="ct-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(t.en)}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(t.en)}</div>
                   ${t.mr ? `<div class="ct-mr">${esc(t.mr)}</div>` : ''}
                   ${t.correctionEn ? `
                     <div class="ct-fix">
-                      <div>🔧 <strong>दुरुस्ती:</strong> ${esc(t.correctionEn)}</div>
-                      ${t.naturalEn && t.naturalEn !== t.correctionEn ? `<div>✨ <strong>नैसर्गिक:</strong> ${esc(t.naturalEn)}</div>` : ''}
+                      <div class="eg-inline">${ic('wrench', 'eg-ic-xs')} <strong>दुरुस्ती:</strong> ${esc(t.correctionEn)}</div>
+                      ${t.naturalEn && t.naturalEn !== t.correctionEn ? `<div class="eg-inline">${ic('sparkles', 'eg-ic-xs')} <strong>नैसर्गिक:</strong> ${esc(t.naturalEn)}</div>` : ''}
                       ${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}
                     </div>
-                  ` : (t.naturalEn ? `<div class="ct-fix"><div>✨ <strong>इंग्रजी पर्याय:</strong> ${esc(t.naturalEn)}</div>${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}</div>` : '')}
+                  ` : (t.naturalEn ? `<div class="ct-fix"><div class="eg-inline">${ic('sparkles', 'eg-ic-xs')} <strong>इंग्रजी पर्याय:</strong> ${esc(t.naturalEn)}</div>${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}</div>` : '')}
                 ` : `
                   <div class="ct-user-txt">${esc(t.text)}</div>
                 `}
               </div>
             `).join('')}
-            ${_vcBusy ? '<div class="call-turn ai"><div class="ct-mr">🤖 व्हॉईस कोच ऐकून उत्तर तयार करत आहे...</div></div>' : ''}
+            ${_vcBusy ? '<div class="call-turn ai"><div class="ct-mr eg-inline">${ic('bot', 'eg-ic-xs')} व्हॉईस कोच ऐकून उत्तर तयार करत आहे...</div></div>' : ''}
           </div>
 
           <div class="vc-dock">
             <div class="bilingual-mic-row">
-              <button type="button" class="btn btn-primary call-mic-main" ${_vcBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakVoiceCall('en')">🎤 इंग्रजीत बोला</button>
-              <button type="button" class="btn btn-secondary call-mic-help" ${_vcBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakVoiceCall('mr')">🇮🇳 मराठीत विचारा</button>
+              <button type="button" class="btn btn-primary call-mic-main" ${_vcBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakVoiceCall('en')">${ic('mic', 'eg-ic-xs')} इंग्रजीत बोला</button>
+              <button type="button" class="btn btn-secondary call-mic-help" ${_vcBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakVoiceCall('mr')">${ic('languages', 'eg-ic-xs')} मराठीत विचारा</button>
             </div>
             <div class="vc-type-row">
               <input id="vc-input" type="text" class="chat-input" placeholder="किंवा इथे इंग्रजी/मराठी टाईप करा..." onkeydown="if(event.key==='Enter')EnglishGuruApp.sendVoiceCallInput()" />
@@ -1363,7 +1431,7 @@
         body.innerHTML = `
           ${_activeRoleplay ? `
             <div class="rp-banner">
-              <span>🎭 Roleplay: <strong>${esc(_activeRoleplay.titleMr)}</strong></span>
+              <span class="eg-inline">${ic('drama', 'eg-ic-xs')} Roleplay: <strong>${esc(_activeRoleplay.titleMr)}</strong></span>
               <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.stopRoleplay()">थांबवा</button>
             </div>
           ` : ''}
@@ -1378,7 +1446,7 @@
           <div id="chat-messages" class="chat-scroll">
             ${history.length === 0 ? `
               <div class="chat-welcome">
-                <div class="cw-ic">🤖</div>
+                <div class="cw-ic">${ic('bot', 'eg-ic-xl')}</div>
                 <div class="cw-title">नमस्कार! मी तुमचा वैयक्तिक इंग्रजी गुरु.</div>
                 <div class="cw-sub">मला कोणताही ग्रामर प्रश्न मराठीत विचार, एखादं इंग्रजी वाक्य तपासायला दे, किंवा खालील झटपट बटणांवरून सराव सुरू कर!</div>
                 <div class="prompt-chips">
@@ -1391,8 +1459,8 @@
               <div class="chat-msg ${m.role}">
                 <div class="cm-bubble">
                   <div class="cm-text">${formatChatMarkdown(m.text)}</div>
-                  ${m.meta && m.meta.mistakeSaved ? `<div class="cm-tag">📌 चूक स्मृतीमध्ये नोंदवली</div>` : ''}
-                  ${m.role === 'assistant' ? `<button type="button" class="cm-spk" onclick="EnglishGuruApp.speakEnglishLines(decodeURIComponent('${encodeURIComponent(m.text)}'))">🔊 ऐका</button>` : ''}
+                  ${m.meta && m.meta.mistakeSaved ? `<div class="cm-tag">${ic('bookmark', 'eg-ic-xs')} चूक स्मृतीमध्ये नोंदवली</div>` : ''}
+                  ${m.role === 'assistant' ? `<button type="button" class="cm-spk" onclick="EnglishGuruApp.speakEnglishLines(decodeURIComponent('${encodeURIComponent(m.text)}'))">${ic('volume-2', 'eg-ic-xs')} ऐका</button>` : ''}
                 </div>
               </div>
             `).join('')}
@@ -1400,8 +1468,8 @@
           </div>
 
           <div class="chat-composer">
-            <button type="button" class="icon-btn sm" title="चॅट स्वच्छ करा" onclick="EnglishGuruApp.clearChat()">🗑</button>
-            <button type="button" class="icon-btn sm" title="बोलून लिहा (Mic)" onclick="EnglishGuruApp.dictateIntoField('chat-input')">🎤</button>
+            <button type="button" class="icon-btn sm" title="चॅट स्वच्छ करा" onclick="EnglishGuruApp.clearChat()">${ic('trash-2', 'eg-ic-sm')}</button>
+            <button type="button" class="icon-btn sm" title="बोलून लिहा (Mic)" onclick="EnglishGuruApp.dictateIntoField('chat-input')">${ic('mic', 'eg-ic-sm')}</button>
             <input id="chat-input" type="text" class="chat-input" placeholder="${_activeRoleplay ? 'इंग्रजीत उत्तर द्या...' : 'प्रश्न विचारा किंवा इंग्रजी वाक्य लिहा...'}" onkeydown="if(event.key==='Enter')EnglishGuruApp.sendChat()" />
             <button type="button" class="btn btn-primary btn-sm" ${_chatBusy ? 'disabled' : ''} onclick="EnglishGuruApp.sendChat()">पाठवा</button>
           </div>
@@ -1426,21 +1494,21 @@
                 <textarea id="write-input" class="textarea" rows="4" placeholder="इथे लिहा किंवा माईक दाबून बोला...">${esc(_writeInput)}</textarea>
               </div>
               <div style="display:flex;gap:8px">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.dictateIntoField('write-input')">🎤 माईक</button>
-                <button type="button" class="btn btn-primary" style="flex:1" ${_writeBusy ? 'disabled' : ''} onclick="EnglishGuruApp.runWritingCheck()">${_writeBusy ? 'तपासत आहे...' : '✨ AI ने तपासा / सुधारा'}</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.dictateIntoField('write-input')">${ic('mic', 'eg-ic-xs')} माईक</button>
+                <button type="button" class="btn btn-primary" style="flex:1" ${_writeBusy ? 'disabled' : ''} onclick="EnglishGuruApp.runWritingCheck()">${_writeBusy ? 'तपासत आहे...' : `${ic('sparkles', 'eg-ic-xs')} AI ने तपासा / सुधारा`}</button>
               </div>
             </div>
             ${_writeResult ? `
               <div class="card-box result-card">
                 ${typeof _writeResult.score === 'number' && _writeMode === 'check_en' ? `<div class="wr-score">अचूकता गुण: <strong>${_writeResult.score}/100</strong></div>` : ''}
                 <div class="wr-block">
-                  <div class="wd-lbl">✓ अचूक व्याकरण (Correct English)</div>
-                  <div class="wr-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_writeResult.corrected || '')}'))">🔊 ${esc(_writeResult.corrected || '')}</div>
+                  <div class="wd-lbl">${ic('check-circle', 'eg-ic-xs')} अचूक व्याकरण (Correct English)</div>
+                  <div class="wr-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_writeResult.corrected || '')}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(_writeResult.corrected || '')}</div>
                 </div>
                 ${_writeResult.naturalVersion ? `
                   <div class="wr-block">
-                    <div class="wd-lbl">✨ नैसर्गिक बोलणे (Natural Spoken English)</div>
-                    <div class="wr-en nat" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_writeResult.naturalVersion || '')}'))">🔊 ${esc(_writeResult.naturalVersion)}</div>
+                    <div class="wd-lbl">${ic('sparkles', 'eg-ic-xs')} नैसर्गिक बोलणे (Natural Spoken English)</div>
+                    <div class="wr-en nat" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(_writeResult.naturalVersion || '')}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(_writeResult.naturalVersion)}</div>
                   </div>
                 ` : ''}
                 ${_writeResult.marathiMeaning ? `<div class="wr-mr"><strong>मराठी अर्थ:</strong> ${esc(_writeResult.marathiMeaning)}</div>` : ''}
@@ -1460,30 +1528,30 @@
       body.innerHTML = `
         <div class="page-scroll" style="padding-top:10px">
           <div class="seg-row two" style="margin-bottom:12px">
-            <button type="button" class="seg-btn ${_voiceSubMode === 'speak' ? 'active' : ''}" onclick="EnglishGuruApp.setVoiceSubMode('speak')">🎤 बोलण्याचा सराव</button>
-            <button type="button" class="seg-btn ${_voiceSubMode === 'dictation' ? 'active' : ''}" onclick="EnglishGuruApp.setVoiceSubMode('dictation')">🎧 ऐकून लिहा (Dictation)</button>
+            <button type="button" class="seg-btn ${_voiceSubMode === 'speak' ? 'active' : ''}" onclick="EnglishGuruApp.setVoiceSubMode('speak')">${ic('mic', 'eg-ic-xs')} बोलण्याचा सराव</button>
+            <button type="button" class="seg-btn ${_voiceSubMode === 'dictation' ? 'active' : ''}" onclick="EnglishGuruApp.setVoiceSubMode('dictation')">${ic('headphones', 'eg-ic-xs')} ऐकून लिहा (Dictation)</button>
           </div>
           <div class="card-box">
             <div class="vc-head" style="margin-bottom:10px">
               <span class="lvl-tag lvl-${cur.level}">${cur.level} • वाक्य ${_drillIdx + 1}/${drills.length}</span>
               <div style="display:flex;gap:6px">
-                <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.stepDrill(-1)">◀</button>
-                <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.stepDrill(1)">पुढचे ▶</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.stepDrill(-1)">${ic('chevron-left', 'eg-ic-xs')}</button>
+                <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.stepDrill(1)">पुढचे ${ic('chevron-right', 'eg-ic-xs')}</button>
               </div>
             </div>
             ${_voiceSubMode === 'speak' ? `
               <div class="drill-en">${esc(cur.en)}</div>
               <div class="drill-mr">${esc(cur.mr)}</div>
               <div style="display:flex;gap:8px;margin-top:14px">
-                <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cur.en)}'))">🔊 सामान्य ऐका</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cur.en)}'), {slow:true})">🐢 हळू ऐका</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cur.en)}'))">${ic('volume-2', 'eg-ic-xs')} सामान्य ऐका</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cur.en)}'), {slow:true})">${ic('gauge', 'eg-ic-xs')} हळू ऐका</button>
               </div>
-              <button type="button" class="btn btn-primary btn-block" style="margin-top:10px" onclick="EnglishGuruApp.runSpeakDrill()">🎤 माईक दाबून हे वाक्य बोला</button>
+              <button type="button" class="btn btn-primary btn-block" style="margin-top:10px" onclick="EnglishGuruApp.runSpeakDrill()">${ic('mic', 'eg-ic-xs')} माईक दाबून हे वाक्य बोला</button>
             ` : `
               <div class="set-sub" style="margin-bottom:10px">आधी वाक्य ऐका (मजकूर लपवलेला आहे), मग खाली जसं ऐकू आलं तसं इंग्रजीत लिहा:</div>
               <div style="display:flex;gap:8px;margin-bottom:12px">
-                <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cur.en)}'))">🔊 वाक्य ऐका</button>
-                <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cur.en)}'), {slow:true})">🐢 हळू ऐका</button>
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cur.en)}'))">${ic('volume-2', 'eg-ic-xs')} वाक्य ऐका</button>
+                <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cur.en)}'), {slow:true})">${ic('gauge', 'eg-ic-xs')} हळू ऐका</button>
               </div>
               <div class="field" style="margin-bottom:10px">
                 <input id="dict-input" type="text" class="input" value="${esc(_drillSpoken)}" placeholder="ऐकलेले इंग्रजी वाक्य इथे लिहा..." onkeydown="if(event.key==='Enter')EnglishGuruApp.checkDictation()" />
@@ -1524,14 +1592,14 @@
     async toggleAutoSpeakCall() {
       const cur = window.EnglishGuruDB.getProfileSync().autoSpeakCall !== false;
       await window.EnglishGuruDB.saveProfile({ autoSpeakCall: !cur });
-      this.toast(!cur ? '🔊 ऑटो-बोलणे चालू' : '🔇 ऑटो-बोलणे बंद');
+      this.toast(!cur ? 'ऑटो-बोलणे चालू' : 'ऑटो-बोलणे बंद');
       this.renderLab();
     },
     speakVoiceCall(langMode) {
       const lang = langMode === 'mr' ? 'mr-IN' : null;
-      this.toast(langMode === 'mr' ? '🇮🇳 मराठीत प्रश्न विचारा...' : '🎤 इंग्रजीत बोला...', 1800);
+      this.toast(langMode === 'mr' ? 'मराठीत प्रश्न विचारा...' : 'इंग्रजीत बोला...', 1800);
       window.VoiceEngine.startListening(lang, async (res) => {
-        if (!res.ok) return this.toast('⚠️ ' + res.error, 3000);
+        if (!res.ok) return this.toast(res.error, 3000);
         await this.processStandaloneVoiceCall(res.text);
       });
     },
@@ -1564,7 +1632,7 @@
         const p = window.EnglishGuruDB.getProfileSync();
         if (p.autoSpeakCall !== false && res.replyEn) window.VoiceEngine.speak(res.replyEn);
       } catch (err) {
-        _vcTurns.push({ role: 'ai', en: 'Please add your AI API key in Progress tab to use live AI Voice Call.', mr: '⚠️ ' + err.message });
+        _vcTurns.push({ role: 'ai', en: 'Please add your AI API key in Progress tab to use live AI Voice Call.', mr: err.message });
       }
       _vcBusy = false;
       this.renderLab();
@@ -1593,7 +1661,7 @@
         const res = await window.AIEngine.sendTeacherMessage(text, hist.slice(0, -1), _activeRoleplay);
         await window.EnglishGuruDB.addChatMessage('assistant', res.text, { mistakeSaved: Boolean(res.savedMistake) });
       } catch (err) {
-        await window.EnglishGuruDB.addChatMessage('assistant', '⚠️ ' + err.message);
+        await window.EnglishGuruDB.addChatMessage('assistant', err.message);
       }
       _chatBusy = false; this.renderLab();
     },
@@ -1615,16 +1683,16 @@
       if (!txt) return this.toast('कृपया आधी काहीतरी मजकूर लिहा.');
       _writeInput = txt; _writeBusy = true; this.renderLab();
       try { _writeResult = await window.AIEngine.evaluateWriting(_writeMode, txt); }
-      catch (err) { this.toast('⚠️ ' + err.message, 4000); }
+      catch (err) { this.toast(err.message, 4000); }
       _writeBusy = false; this.renderLab();
     },
     setVoiceSubMode(m) { _voiceSubMode = m; _drillSpoken = ''; _drillEval = null; _dictReveal = false; this.renderLab(); },
     stepDrill(delta) { _drillIdx += delta; _drillSpoken = ''; _drillEval = null; _dictReveal = false; this.renderLab(); },
     runSpeakDrill() {
       const cur = window.CurriculumData.SPEAK_DRILLS[_drillIdx];
-      this.toast('🎤 माईक सुरू — आता वाक्य बोला...', 2000);
+      this.toast('माईक सुरू — आता वाक्य बोला...', 2000);
       window.VoiceEngine.startListening(null, async (res) => {
-        if (!res.ok) return this.toast('⚠️ ' + res.error, 3200);
+        if (!res.ok) return this.toast(res.error, 3200);
         _drillSpoken = res.text;
         _drillEval = window.VoiceEngine.compareSpokenToTarget(res.text, cur.en);
         await window.EnglishGuruDB.logDailyActivity({ speakingDone: 1, xp: _drillEval.scorePct >= 70 ? 15 : 6 });
@@ -1643,9 +1711,9 @@
     },
     revealDictation() { _dictReveal = true; this.renderLab(); },
     dictateIntoField(fieldId) {
-      this.toast('🎤 आता बोला...', 1800);
+      this.toast('आता बोला...', 1800);
       window.VoiceEngine.startListening(null, (res) => {
-        if (!res.ok) return this.toast('⚠️ ' + res.error, 3000);
+        if (!res.ok) return this.toast(res.error, 3000);
         const el = $(fieldId);
         if (el) { el.value = (el.value ? el.value + ' ' : '') + res.text; el.focus(); }
       });
@@ -1672,14 +1740,14 @@
             <div class="sub-muted">तुमची सध्याची CEFR पातळी</div>
             <div class="level-big">${esc(p.level || 'A1')} <span class="sub-muted" style="font-size:13px">${p.assessmentDone ? `(चाचणी: ${p.assessmentScore}%)` : '(अद्याप चाचणी नाही)'}</span></div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.startAssessment()">🎯 चाचणी द्या</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="EnglishGuruApp.startAssessment()">${ic('target', 'eg-ic-xs')} चाचणी द्या</button>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-val">🔥 ${stats.streak}</div><div class="kpi-lbl">सलग दिवस</div></div>
-          <div class="kpi-card"><div class="kpi-val">⚡ ${stats.fluencyCompleted}/${stats.fluencyTotal}</div><div class="kpi-lbl">फ्लुअन्सी लूप</div></div>
-          <div class="kpi-card"><div class="kpi-val">📘 ${stats.completedLessons}/${stats.totalLessons}</div><div class="kpi-lbl">ग्रामर धडे</div></div>
-          <div class="kpi-card"><div class="kpi-val">🧠 ${stats.vocabMastered}/${stats.vocabTotal}</div><div class="kpi-lbl">पक्के शब्द</div></div>
+          <div class="kpi-card"><div class="kpi-ic kpi-amber">${ic('flame', 'eg-ic-md')}</div><div class="kpi-val">${stats.streak}</div><div class="kpi-lbl">सलग दिवस</div></div>
+          <div class="kpi-card"><div class="kpi-ic kpi-indigo">${ic('zap', 'eg-ic-md')}</div><div class="kpi-val">${stats.fluencyCompleted}/${stats.fluencyTotal}</div><div class="kpi-lbl">फ्लुअन्सी लूप</div></div>
+          <div class="kpi-card"><div class="kpi-ic kpi-sky">${ic('book-open', 'eg-ic-md')}</div><div class="kpi-val">${stats.completedLessons}/${stats.totalLessons}</div><div class="kpi-lbl">ग्रामर धडे</div></div>
+          <div class="kpi-card"><div class="kpi-ic kpi-emerald">${ic('brain', 'eg-ic-md')}</div><div class="kpi-val">${stats.vocabMastered}/${stats.vocabTotal}</div><div class="kpi-lbl">पक्के शब्द</div></div>
         </div>
 
         <div class="card-box">
@@ -1703,12 +1771,12 @@
                 <div class="mistake-item">
                   <div class="mi-top">
                     <span class="lvl-tag">${esc(m.topic)} • x${m.count || 1}</span>
-                    <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.markMistakeResolved('${m.id}')">✓ सुधारली</button>
+                    <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.markMistakeResolved('${m.id}')">${ic('check', 'eg-ic-xs')} सुधारली</button>
                   </div>
-                  <div class="mb-wrong">✗ ${esc(m.userSentence)}</div>
-                  <div class="mb-right">✓ ${esc(m.correctSentence)}</div>
+                  <div class="mb-wrong">${ic('x', 'eg-ic-xs')} ${esc(m.userSentence)}</div>
+                  <div class="mb-right">${ic('check', 'eg-ic-xs')} ${esc(m.correctSentence)}</div>
                   ${m.explanationMr ? `<div class="mi-exp">${esc(m.explanationMr)}</div>` : ''}
-                  <button type="button" class="btn btn-primary btn-xs" style="margin-top:8px" onclick="EnglishGuruApp.practiceMistakeWithAI('${m.id}')">🤖 यावर AI सराव घ्या</button>
+                  <button type="button" class="btn btn-primary btn-xs" style="margin-top:8px" onclick="EnglishGuruApp.practiceMistakeWithAI('${m.id}')">${ic('bot', 'eg-ic-xs')} यावर AI सराव घ्या</button>
                 </div>
               `).join('')}
             </div>
@@ -1716,7 +1784,7 @@
         </div>
 
         <div class="card-box">
-          <div class="sec-card-title">🤖 ऑनलाइन AI शिक्षक सेटिंग्ज (ऐच्छिक)</div>
+          <div class="sec-card-title">${ic('bot', 'eg-ic-sm')} ऑनलाइन AI शिक्षक सेटिंग्ज (ऐच्छिक)</div>
           <div class="set-sub" style="margin-bottom:10px">AI शिवायही सर्व फ्लुअन्सी लूप, ग्रामर धडे, शब्दबँक व बोलणे-ऐकणे १००% ऑफलाईन चालते. लाईव्ह AI व्हॉईस कॉल व लेखन तपासणीसाठी की जोडा:</div>
           <div class="field">
             <label>AI प्रदाता (Provider)</label>
@@ -1738,12 +1806,12 @@
           </div>
           <div style="display:flex;gap:8px">
             <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="EnglishGuruApp.saveApiKey()">सेव्ह करा</button>
-            <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="EnglishGuruApp.testApiConn()">🔌 कनेक्शन तपासा</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="EnglishGuruApp.testApiConn()">${ic('plug', 'eg-ic-xs')} कनेक्शन तपासा</button>
           </div>
         </div>
 
         <div class="card-box">
-          <div class="sec-card-title">🔊 आवाज व थीम सेटिंग्ज</div>
+          <div class="sec-card-title">${ic('volume-2', 'eg-ic-sm')} आवाज व थीम सेटिंग्ज</div>
           <div class="field">
             <label>इंग्रजी उच्चार शैली (TTS Accent)</label>
             <select class="select" onchange="EnglishGuruApp.saveProfileField('ttsAccent', this.value)">
@@ -1757,17 +1825,17 @@
             <input type="range" min="0.65" max="1.35" step="0.05" value="${p.ttsRate || 0.95}" oninput="document.getElementById('lbl-tts-spd').textContent=Number(this.value).toFixed(2)+'x';EnglishGuruApp.saveProfileField('ttsRate', Number(this.value), true)" />
           </div>
           <div class="seg-row two">
-            <button type="button" class="seg-btn ${(p.theme || 'dark') === 'dark' ? 'active' : ''}" onclick="EnglishGuruApp.setTheme('dark')">🌙 डार्क थीम</button>
-            <button type="button" class="seg-btn ${p.theme === 'light' ? 'active' : ''}" onclick="EnglishGuruApp.setTheme('light')">☀️ लाईट थीम</button>
+            <button type="button" class="seg-btn ${(p.theme || 'dark') === 'dark' ? 'active' : ''}" onclick="EnglishGuruApp.setTheme('dark')">${ic('moon', 'eg-ic-xs')} डार्क थीम</button>
+            <button type="button" class="seg-btn ${p.theme === 'light' ? 'active' : ''}" onclick="EnglishGuruApp.setTheme('light')">${ic('sun', 'eg-ic-xs')} लाईट थीम</button>
           </div>
         </div>
 
         <div class="card-box">
-          <div class="sec-card-title">💾 डेटा बॅकअप व रिस्टोअर (ऑफलाईन)</div>
+          <div class="sec-card-title">${ic('hard-drive', 'eg-ic-sm')} डेटा बॅकअप व रिस्टोअर (ऑफलाईन)</div>
           <div class="set-sub" style="margin-bottom:10px">तुमची सर्व प्रगती, फ्लुअन्सी उजळणी, शब्दबँक व चुकांची नोंदवही सुरक्षित ठेवा (API Key बॅकअपमध्ये नसते).</div>
           <div style="display:flex;gap:8px">
-            <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="EnglishGuruApp.downloadBackup()">⬇ बॅकअप घ्या</button>
-            <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="document.getElementById('input-import-backup').click()">⬆ रिस्टोअर करा</button>
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="EnglishGuruApp.downloadBackup()">${ic('download', 'eg-ic-xs')} बॅकअप घ्या</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="document.getElementById('input-import-backup').click()">${ic('upload', 'eg-ic-xs')} रिस्टोअर करा</button>
           </div>
         </div>
 
@@ -1793,7 +1861,7 @@
       const prov = $('set-provider')?.value || 'gemini';
       const model = $('set-model')?.value || 'gemini-2.5-flash';
       await window.EnglishGuruDB.saveProfile({ apiKey: key, apiProvider: prov, apiModel: model });
-      this.toast(key ? '✓ AI API Key सुरक्षितरीत्या सेव्ह झाली!' : 'API Key काढली — ऑफलाईन मोड सक्रिय.');
+      this.toast(key ? 'AI API Key सुरक्षितरीत्या सेव्ह झाली!' : 'API Key काढली — ऑफलाईन मोड सक्रिय.');
       this.renderProgress();
     },
     async testApiConn() {
@@ -1801,9 +1869,9 @@
       showBusy('AI कनेक्शन तपासत आहे...');
       try {
         const reply = await window.AIEngine.testConnection();
-        hideBusy(); this.toast('✓ ' + reply, 3800);
+        hideBusy(); this.toast(reply, 3800);
       } catch (err) {
-        hideBusy(); this.toast('❌ ' + err.message, 4500);
+        hideBusy(); this.toast(err.message, 4500);
       }
     },
     async setTheme(t) { await window.EnglishGuruDB.saveProfile({ theme: t }); applyTheme(t); this.renderProgress(); },
@@ -1828,7 +1896,7 @@
       md.innerHTML = `
         <div class="modal-head">
           <div class="modal-title">${esc(title)}</div>
-          <button type="button" class="icon-btn sm" onclick="EnglishGuruApp.closeModal()">✕</button>
+          <button type="button" class="icon-btn sm" onclick="EnglishGuruApp.closeModal()">${ic('x', 'eg-ic-sm')}</button>
         </div>
         <div class="modal-body">${html}</div>
       `;
