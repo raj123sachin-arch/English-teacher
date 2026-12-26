@@ -2133,6 +2133,102 @@ window.CurriculumData = {
   ],
   "SCENARIOS": [
     {
+      "id": "sc_interview",
+      "icon": "briefcase",
+      "accent": "indigo",
+      "meeraRoleMr": "HR मुलाखतकार (HR Interviewer)",
+      "level": "B1",
+      "titleMr": "नोकरीची मुलाखत (Job Interview)",
+      "descMr": "स्वतःची ओळख, अनुभव, ताकद व पगार यावर आत्मविश्वासाने उत्तर देणे",
+      "aiRole": "a warm, professional HR Interviewer conducting a practical job interview",
+      "lines": [
+        {
+          "speaker": "Interviewer",
+          "en": "Welcome! Could you briefly tell me about yourself and your experience?",
+          "mr": "स्वागत आहे! तुम्ही थोडक्यात स्वतःबद्दल आणि तुमच्या अनुभवाबद्दल सांगाल का?"
+        },
+        {
+          "speaker": "You",
+          "en": "Thank you for having me. I have strong experience managing operations and solving customer problems calmly.",
+          "mr": "मला संधी दिल्याबद्दल धन्यवाद. मला कामकाज सांभाळण्याचा आणि ग्राहकांच्या समस्या शांतपणे सोडवण्याचा चांगला अनुभव आहे."
+        },
+        {
+          "speaker": "Interviewer",
+          "en": "That's great. What would you say is your biggest strength at work?",
+          "mr": "छान! कामाच्या ठिकाणी तुमची सर्वात मोठी ताकद कोणती मानता?"
+        },
+        {
+          "speaker": "You",
+          "en": "I stay organized under pressure and always follow through on deadlines.",
+          "mr": "मी दबावाखालीही शिस्तबद्ध राहतो आणि दिलेली वेळमर्यादा नेहमी पाळतो."
+        }
+      ]
+    },
+    {
+      "id": "sc_restaurant",
+      "icon": "utensils",
+      "accent": "amber",
+      "meeraRoleMr": "रेस्टॉरंट सर्व्हर (Server)",
+      "level": "A1",
+      "titleMr": "रेस्टॉरंटमध्ये ऑर्डर (Ordering at a Restaurant)",
+      "descMr": "टेबल मागणे, जेवण ऑर्डर करणे, तिखटपणा सांगणे व बिल मागणे",
+      "aiRole": "a polite, friendly restaurant server taking a dinner order",
+      "lines": [
+        {
+          "speaker": "Server",
+          "en": "Good evening! Welcome to Spice Garden. Would you like to see the menu?",
+          "mr": "शुभ संध्याकाळ! स्पाईस गार्डनमध्ये स्वागत आहे. तुम्हाला मेनू पाहायला आवडेल का?"
+        },
+        {
+          "speaker": "You",
+          "en": "Yes, please. Could you recommend a popular vegetarian starter?",
+          "mr": "हो, नक्कीच. एखादं लोकप्रिय शाकाहारी स्टार्टर सुचवाल का?"
+        },
+        {
+          "speaker": "Server",
+          "en": "Our crispy corn and veg Manchurian are customer favorites. How spicy would you like it?",
+          "mr": "आमचं क्रिस्पी कॉर्न आणि व्हेज मंच्युरियन ग्राहकांना खूप आवडतं. तुम्हाला किती तिखट हवंय?"
+        },
+        {
+          "speaker": "You",
+          "en": "Medium spicy, please. And could we also get two glasses of warm water?",
+          "mr": "मध्यम तिखट चालेल. आणि कृपया दोन ग्लास कोमट पाणी द्याल का?"
+        }
+      ]
+    },
+    {
+      "id": "sc_office",
+      "icon": "users",
+      "accent": "emerald",
+      "meeraRoleMr": "टीम मॅनेजर (Team Manager)",
+      "level": "B1",
+      "titleMr": "ऑफिस मीटिंग (Office Meeting)",
+      "descMr": "कामाचा अपडेट देणे, कल्पना मांडणे व वेळमर्यादेवर बोलणे",
+      "aiRole": "a supportive team manager leading a weekly project status meeting",
+      "lines": [
+        {
+          "speaker": "Manager",
+          "en": "Thanks for joining, everyone. Could you share a quick update on your tasks this week?",
+          "mr": "सगळे सहभागी झाल्याबद्दल धन्यवाद. या आठवड्याच्या कामाचा थोडक्यात अपडेट द्याल का?"
+        },
+        {
+          "speaker": "You",
+          "en": "Sure. I've completed the client report and I'm currently finalizing the presentation slides.",
+          "mr": "नक्कीच. मी क्लायंटचा अहवाल पूर्ण केलाय आणि सध्या प्रेझेंटेशन स्लाईड्स अंतिम करत आहे."
+        },
+        {
+          "speaker": "Manager",
+          "en": "Good progress. Are you facing any blockers or need help with anything?",
+          "mr": "छान प्रगती आहे. काही अडचण येतेय का किंवा कशात मदत हवी आहे का?"
+        },
+        {
+          "speaker": "You",
+          "en": "Everything is on track. I'll share the final draft by 4 PM today.",
+          "mr": "सगळं व्यवस्थित सुरू आहे. मी आज संध्याकाळी ४ वाजेपर्यंत अंतिम मसुदा पाठवेन."
+        }
+      ]
+    },
+    {
       "id": "sc_daily",
       "icon": "☕",
       "level": "A1",

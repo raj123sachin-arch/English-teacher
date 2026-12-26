@@ -66,7 +66,14 @@
     'laptop': '<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>',
     'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
     'drama': '<path d="M10 11h.01"/><path d="M14 6h.01"/><path d="M18 6h.01"/><path d="M6.5 13.1h.01"/><path d="M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3"/><path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/><path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/><path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/>',
-    'check-square': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/>'
+    'check-square': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 12 2 2 4-4"/>',
+    'briefcase': '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+    'utensils': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
+    'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    'phone-off': '<path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="22" x2="2" y1="2" y2="22"/>',
+    'send': '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'
   };
 
   function ic(name, cls = 'eg-ic-sm') {
@@ -79,8 +86,249 @@
       '☕': 'coffee', '🛒': 'shopping-bag', '📞': 'phone', '🏦': 'landmark',
       '🌾': 'store', '🚆': 'train', '🩺': 'stethoscope', '💻': 'laptop', '🎙️': 'mic'
     };
+    if (LUCIDE_PATHS[rawIcon]) return ic(rawIcon, 'eg-ic-md');
     return ic(map[rawIcon] || 'message-circle', 'eg-ic-md');
   }
+
+  function getScenarioAccent(sc) {
+    if (sc && sc.accent) return sc.accent;
+    const map = {
+      sc_interview: 'indigo', sc_restaurant: 'amber', sc_doctor: 'rose', sc_office: 'emerald',
+      sc_daily: 'sky', sc_shop: 'violet', sc_phone: 'indigo', sc_bank: 'sky',
+      sc_trade: 'amber', sc_travel: 'emerald', sc_tech: 'violet'
+    };
+    return map[sc?.id] || 'indigo';
+  }
+
+  function getScenarioMeeraRole(sc) {
+    if (sc && sc.meeraRoleMr) return sc.meeraRoleMr;
+    const map = {
+      sc_daily: 'मैत्रिण / शेजारी (Friendly Neighbor)',
+      sc_shop: 'स्टोअर सहाय्यक (Store Clerk)',
+      sc_phone: 'कस्टमर केअर (Coordinator)',
+      sc_bank: 'बँक अधिकारी (Bank Officer)',
+      sc_trade: 'घाऊक खरेदीदार (Wholesale Buyer)',
+      sc_travel: 'हॉटेल रिसेप्शनिस्ट (Receptionist)',
+      sc_doctor: 'डॉक्टर (General Physician)',
+      sc_tech: 'सॉफ्टवेअर मित्र (Tech Peer)'
+    };
+    return map[sc?.id] || 'AI संभाषण भागीदार';
+  }
+
+  // ===== UPGRADE 1: MEERA (AI COACH) CIRCULAR HUMAN AVATAR & PULSING WAVEFORM =====
+  function meeraAvatarSvg(size = 'md') {
+    const cls = `meera-avatar-svg meera-av-${size}`;
+    return `<svg class="${cls}" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="mBgG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#312E81"/>
+          <stop offset="55%" stop-color="#4F46E5"/>
+          <stop offset="100%" stop-color="#7C3AED"/>
+        </linearGradient>
+        <linearGradient id="mShirtG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6366F1"/>
+          <stop offset="100%" stop-color="#8B5CF6"/>
+        </linearGradient>
+      </defs>
+      <circle cx="40" cy="40" r="40" fill="url(#mBgG)"/>
+      <circle cx="40" cy="30" r="24" fill="#1E1B4B" opacity="0.28"/>
+      <!-- Soft dark hair back -->
+      <path d="M18 42 C18 20, 26 12, 40 12 C54 12, 62 20, 62 42 L62 56 C62 60, 56 64, 52 62 L28 62 C24 64, 18 60, 18 56 Z" fill="#1E1B2E"/>
+      <!-- Shoulders / modern kurti collar -->
+      <path d="M14 80 C16 63, 27 57, 40 57 C53 57, 64 63, 66 80 Z" fill="url(#mShirtG)"/>
+      <path d="M33 57 L40 65 L47 57" fill="#E0E7FF" opacity="0.9"/>
+      <!-- Neck -->
+      <rect x="35" y="48" width="10" height="11" rx="5" fill="#E0A986"/>
+      <!-- Face -->
+      <ellipse cx="40" cy="35" rx="14.5" ry="16.5" fill="#EDBA96"/>
+      <!-- Subtle hair front sweep -->
+      <path d="M25 32 C26 18, 35 15, 42 15 C51 15, 55 21, 55 32 C51 24, 44 21, 36 22 C30 23, 27 27, 25 32 Z" fill="#1E1B2E"/>
+      <!-- Small modern bindi -->
+      <circle cx="40" cy="27.5" r="1.2" fill="#A78BFA"/>
+      <!-- Friendly expressive eyes -->
+      <circle cx="34.5" cy="34.5" r="1.8" fill="#1E1B2E"/>
+      <circle cx="45.5" cy="34.5" r="1.8" fill="#1E1B2E"/>
+      <circle cx="35.1" cy="33.9" r="0.6" fill="#FFFFFF"/>
+      <circle cx="46.1" cy="33.9" r="0.6" fill="#FFFFFF"/>
+      <!-- Soft eyebrows -->
+      <path d="M31.5 30.8 Q34.5 29.5 37.2 30.8" stroke="#1E1B2E" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M42.8 30.8 Q45.5 29.5 48.5 30.8" stroke="#1E1B2E" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <!-- Warm cheek blush -->
+      <circle cx="30.5" cy="39" r="2.6" fill="#F472B6" opacity="0.22"/>
+      <circle cx="49.5" cy="39" r="2.6" fill="#F472B6" opacity="0.22"/>
+      <!-- Warm smile -->
+      <path d="M35 42 Q40 46.5 45 42" stroke="#9A3412" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function renderMeeraWaveform() {
+    return `<span class="meera-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>`;
+  }
+
+  function syncMeeraVoiceStateUI(state) {
+    const isSpk = state === 'speaking';
+    const isLst = state === 'listening';
+    document.querySelectorAll('[data-meera-live="1"]').forEach((el) => {
+      el.classList.toggle('is-speaking', isSpk);
+      el.classList.toggle('is-listening', isLst);
+      const st = el.querySelector('.meera-live-status');
+      if (st) {
+        st.textContent = isLst
+          ? 'तुमचं ऐकत आहे...'
+          : (isSpk ? 'मीरा बोलत आहे...' : (el.dataset.idleLabel || 'सज्ज • बोलण्यासाठी माईक दाबा'));
+      }
+    });
+  }
+
+  // ===== UPGRADE 2: REAL-TIME 'MISTAKE VS. CORRECTION' WORD DIFF CARD =====
+  function _cleanDiffToken(w) {
+    return String(w || '').toLowerCase().replace(/[^a-z0-9']/g, '');
+  }
+
+  function buildWordDiffHtml(userSent, correctSent) {
+    const uToks = String(userSent || '').trim().split(/\s+/).filter(Boolean);
+    const cToks = String(correctSent || '').trim().split(/\s+/).filter(Boolean);
+    const cCounts = {};
+    for (const ct of cToks) {
+      const k = _cleanDiffToken(ct);
+      if (k) cCounts[k] = (cCounts[k] || 0) + 1;
+    }
+    const uCounts = {};
+    for (const ut of uToks) {
+      const k = _cleanDiffToken(ut);
+      if (k) uCounts[k] = (uCounts[k] || 0) + 1;
+    }
+
+    const userHtml = uToks.map((ut) => {
+      const k = _cleanDiffToken(ut);
+      if (k && cCounts[k] > 0) {
+        cCounts[k]--;
+        return esc(ut);
+      }
+      return `<mark class="diff-wrong-word">${esc(ut)}</mark>`;
+    }).join(' ');
+
+    const rightHtml = cToks.map((ct) => {
+      const k = _cleanDiffToken(ct);
+      if (k && uCounts[k] > 0) {
+        uCounts[k]--;
+        return esc(ct);
+      }
+      return `<span class="diff-right-word">${esc(ct)}</span>`;
+    }).join(' ');
+
+    return { userHtml, rightHtml };
+  }
+
+  function analyzeOfflineMistake(userText) {
+    const s = String(userText || '').trim();
+    if (!/[a-zA-Z]{2,}/.test(s)) return null;
+    const rules = [
+      { re: /\bdidn'?t\s+went\b/i, fix: (m) => s.replace(m[0], "didn't go"), nat: "I didn't go there.", note: "'didn't' नंतर नेहमी क्रियापदाचं मूळ रूप (go) येतं, भूतकाळ (went) नाही." },
+      { re: /\bdidn'?t\s+came\b/i, fix: (m) => s.replace(m[0], "didn't come"), nat: "He didn't come today.", note: "'didn't' नंतर 'came' ऐवजी मूळ रूप 'come' वापरा." },
+      { re: /\bdidn'?t\s+ate\b/i, fix: (m) => s.replace(m[0], "didn't eat"), nat: "I haven't eaten yet.", note: "'didn't' सोबत 'ate' नाही तर 'eat' येतं." },
+      { re: /\bdiscuss\s+about\b/i, fix: (m) => s.replace(m[0], 'discuss'), nat: "Let's discuss this plan.", note: "'discuss' मध्ये 'बद्दल' अर्थ आधीच असतो, त्यामुळे 'about' लावायचं नाही." },
+      { re: /\brevert\s+back\b/i, fix: (m) => s.replace(m[0], 'reply'), nat: "I will get back to you soon.", note: "'revert back' ऐवजी 'reply' किंवा 'get back to you' जास्त नैसर्गिक आहे." },
+      { re: /\breturn\s+back\b/i, fix: (m) => s.replace(m[0], 'return'), nat: "I'll come back by evening.", note: "'return' म्हणजेच परत येणे — त्यापुढे 'back' वापरू नका." },
+      { re: /\bi\s+am\s+knowing\b/i, fix: (m) => s.replace(m[0], 'I know'), nat: "I know about this.", note: "'know' ला '-ing' लागत नाही — नेहमी 'I know' म्हणा." },
+      { re: /\bdo\s+a\s+mistake\b/i, fix: (m) => s.replace(m[0], 'make a mistake'), nat: "Everyone makes mistakes while learning.", note: "इंग्रजीत चूक करण्यासाठी 'do' नाही तर 'make a mistake' वापरतात." },
+      { re: /\bmore\s+better\b/i, fix: (m) => s.replace(m[0], 'much better'), nat: "This feels much better now.", note: "'better' आधीच तुलनात्मक आहे — त्याआधी 'more' नाही तर 'much' लावा." },
+      { re: /\bin\s+night\b/i, fix: (m) => s.replace(m[0], 'at night'), nat: "I read a book at night.", note: "रात्रीसाठी इंग्रजीत 'in night' नाही तर नेहमी 'at night' वापरतात." },
+      { re: /\b(he|she|it)\s+don'?t\b/i, fix: (m) => s.replace(m[0], `${m[1]} doesn't`), nat: '', note: "He/She/It सोबत 'don't' नाही तर 'doesn't' वापरतात." },
+      { re: /\b(he|she)\s+have\b/i, fix: (m) => s.replace(m[0], `${m[1]} has`), nat: '', note: "He/She सोबत वर्तमानकाळात 'have' ऐवजी 'has' येतं." }
+    ];
+    for (const r of rules) {
+      const m = s.match(r.re);
+      if (m) {
+        const corrected = r.fix(m);
+        if (corrected.toLowerCase() !== s.toLowerCase()) {
+          return { userSentence: s, correctSentence: corrected, naturalEn: r.nat || corrected, noteMr: r.note, topic: 'indian_trap' };
+        }
+      }
+    }
+    return null;
+  }
+
+  function renderMistakeDiffCard(fb) {
+    if (!fb || !fb.correctSentence) return '';
+    const uSent = String(fb.userSentence || '').trim();
+    const cSent = String(fb.correctSentence || '').trim();
+    if (!cSent) return '';
+    const hasDiff = uSent && uSent.toLowerCase() !== cSent.toLowerCase();
+    const diff = hasDiff ? buildWordDiffHtml(uSent, cSent) : { userHtml: esc(uSent), rightHtml: esc(cSent) };
+    const nat = fb.naturalEn && fb.naturalEn.trim() && fb.naturalEn.trim().toLowerCase() !== cSent.toLowerCase() ? fb.naturalEn.trim() : '';
+
+    return `
+      <div class="diff-fb-card">
+        ${hasDiff ? `
+          <div class="diff-row diff-row-wrong">
+            <div class="diff-lbl"><span class="diff-dot red"></span>तुम्ही म्हणालात</div>
+            <div class="diff-text">${diff.userHtml}</div>
+          </div>
+        ` : ''}
+        <div class="diff-row diff-row-right" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(cSent)}'))">
+          <div class="diff-lbl"><span class="diff-dot green"></span>योग्य वाक्य <span class="diff-tap-spk">${ic('volume-2', 'eg-ic-xs')}</span></div>
+          <div class="diff-text diff-green-txt">${diff.rightHtml}</div>
+        </div>
+        ${(fb.noteMr || nat) ? `
+          <div class="diff-row diff-row-tip">
+            <div class="diff-lbl diff-lbl-tip">${ic('lightbulb', 'eg-ic-xs')} मराठीत टीप व नैसर्गिक पर्याय</div>
+            ${fb.noteMr ? `<div class="diff-note-mr">${esc(fb.noteMr)}</div>` : ''}
+            ${nat ? `
+              <div class="diff-nat-pill" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(nat)}'))">
+                ${ic('sparkles', 'eg-ic-xs')}
+                <span><strong>नैसर्गिक:</strong> ${esc(nat)}</span>
+                ${ic('volume-2', 'eg-ic-xs')}
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  // ===== UPGRADE 3: SMART 'HINT CHIPS' FOR SPEAKING SUPPORT =====
+  function getSmartHintChips(lastAiEn, topicId, activeRoleplay) {
+    const q = String(lastAiEn || '').toLowerCase();
+    if (/interview|yourself|experience|strength|role|company/.test(q) || activeRoleplay?.id === 'sc_interview') {
+      return ["I have experience in...", "My biggest strength is...", "I'm excited about this role because..."];
+    }
+    if (/menu|order|spicy|restaurant|food|drink|table/.test(q) || activeRoleplay?.id === 'sc_restaurant') {
+      return ["Could you recommend a...", "I would like to order...", "Medium spicy, please, and..."];
+    }
+    if (/troubling|doctor|headache|water|sleep|symptom|medicine|pain/.test(q) || activeRoleplay?.id === 'sc_doctor') {
+      return ["I've been feeling...", "It started about two days ago...", "Should I take this medicine..."];
+    }
+    if (/meeting|update|task|blocker|deadline|project|draft/.test(q) || activeRoleplay?.id === 'sc_office') {
+      return ["I've already completed...", "Currently, I'm working on...", "I'll share the final update by..."];
+    }
+    if (/day|going|morning|today|weekend|evening/.test(q)) {
+      return ["My day is going great because...", "I was quite busy with...", "This evening I plan to..."];
+    }
+    if (/habit|routine|better|daily|health|hobby/.test(q) || topicId === 'daily') {
+      return ["One habit that helps me is...", "Every morning I usually...", "It keeps me focused because..."];
+    }
+    if (/market|rate|stock|quality|ton|dispatch|payment/.test(q) || topicId === 'trade') {
+      return ["Today's market rate is...", "The new stock quality is...", "We can dispatch the order by..."];
+    }
+    if (/help|looking for|price|discount|warranty|return|product/.test(q) || topicId === 'shop') {
+      return ["I'm looking for a good...", "Could you tell me the final price...", "Does this come with a warranty?"];
+    }
+    if (/booking|reservation|room|hotel|station|travel/.test(q) || topicId === 'travel') {
+      return ["Yes, I booked a room under...", "Could you check availability for...", "What is the best way to reach..."];
+    }
+    if (/technology|app|ai|feature|useful|phone/.test(q) || topicId === 'tech') {
+      return ["The most useful app for me is...", "I really like it because...", "One feature I'd improve is..."];
+    }
+    if (/why\b/.test(q)) {
+      return ["Mainly because I want to...", "I think the biggest reason is...", "In my experience, it helps when..."];
+    }
+    if (/how\b/.test(q)) {
+      return ["Usually, I handle it by...", "It's going pretty well so far...", "I try to keep it simple by..."];
+    }
+    return ["I think that...", "In my daily life, I usually...", "Could you give me an example of..."];
+  }
+
 
 
   let _curView = 'today';
@@ -126,7 +374,7 @@
 
   // Standalone Voice Call Tutor state
   const VOICE_CALL_TOPICS = [
-    { id: 'free',   icon: 'mic', title: 'मोकळ्या गप्पा (Free Talk)', focus: 'Natural everyday spoken English & Indian-English traps', openerEn: "Hi! I'm your personal English voice coach. Tell me how your day is going — or tap the Marathi mic anytime if you get stuck!", openerMr: "हाय! मी तुझा वैयक्तिक इंग्रजी व्हॉईस कोच. तुझा आजचा दिवस कसा चाललाय ते इंग्रजीत सांग — आणि अडला तर कधीही 'मराठीत विचारा' दाब!" },
+    { id: 'free',   icon: 'mic', title: 'मोकळ्या गप्पा (Free Talk)', focus: 'Natural everyday spoken English & Indian-English traps', openerEn: "Hi! I'm Meera, your AI English coach. Tell me how your day is going — or tap the Marathi mic anytime if you get stuck!", openerMr: "हाय! मी मीरा, तुमची AI इंग्रजी कोच. आजचा दिवस कसा चाललाय ते इंग्रजीत सांगा — आणि अडलात तर कधीही 'मराठीत विचारा' दाबा!" },
     { id: 'daily',  icon: 'coffee', title: 'रोजचे जीवन व सवयी', focus: 'Daily routines, hobbies, family & health', openerEn: "Good to hear from you! What is one habit that makes your day better?", openerMr: "बोलून छान वाटलं! तुझा दिवस चांगला करणारी एक सवय कोणती आहे?" },
     { id: 'trade',  icon: 'store', title: 'व्यापार व व्यवहार', focus: 'Wholesale rates, quality, negotiation & delivery', openerEn: "Hello! I'm calling to inquire about today's market rates and stock quality. How is the market looking this week?", openerMr: "हॅलो! मी आजचे बाजारभाव आणि मालाच्या दर्जाची चौकशी करायला फोन केलाय. या आठवड्यात बाजार कसा आहे?" },
     { id: 'shop',   icon: 'shopping-bag', title: 'दुकान व कस्टमर केअर', focus: 'Polite requests, prices, warranty & returns', openerEn: "Welcome! How can I help you today? Are you looking for anything specific?", openerMr: "स्वागत आहे! आज मी तुम्हाला कशी मदत करू? तुम्हाला काही खास वस्तू हवी आहे का?" },
@@ -136,6 +384,23 @@
   let _vcTopicId = 'free';
   let _vcTurns = [];
   let _vcBusy = false;
+  let _vcRoleplay = null;      // Active scenario when Meera roleplays inside Voice Call
+  let _vcHints = [];           // Dynamic smart hint chips from Meera
+
+  // Guided 'One-Click Daily Class' state (5 Words -> 1 Grammar Rule -> 2-Min Meera Call)
+  let _dcActive = false;
+  let _dcStage = 1;            // 1 = 5 Words, 2 = 1 Grammar Rule, 3 = 2-Min Call, 4 = Done
+  let _dcWords = [];
+  let _dcWordIdx = 0;
+  let _dcWordFlipped = false;
+  let _dcLesson = null;
+  let _dcLessonQuizIdx = -1;   // -1 = reading rule, 0..1 = quick check Qs
+  let _dcLessonFb = null;
+  let _dcCallTurns = [];
+  let _dcCallHints = [];
+  let _dcCallBusy = false;
+  let _dcCallSec = 120;
+  let _dcCallTimer = null;
 
   // Chat, Writing & Offline Voice Drill state
   let _activeRoleplay = null;
@@ -180,8 +445,15 @@
 
   function ensureVoiceCallInit() {
     if (_vcTurns.length > 0) return;
+    if (_vcRoleplay) {
+      const firstLine = (_vcRoleplay.lines && _vcRoleplay.lines[0]) || { en: "Hello! Let's start our roleplay. How can I help you today?", mr: "नमस्कार! चला संभाषण सुरू करूया. आज मी तुम्हाला कशी मदत करू?" };
+      _vcTurns = [{ role: 'ai', en: firstLine.en, mr: firstLine.mr }];
+      _vcHints = getSmartHintChips(firstLine.en, _vcTopicId, _vcRoleplay);
+      return;
+    }
     const t = VOICE_CALL_TOPICS.find((x) => x.id === _vcTopicId) || VOICE_CALL_TOPICS[0];
     _vcTurns = [{ role: 'ai', en: t.openerEn, mr: t.openerMr }];
+    _vcHints = getSmartHintChips(t.openerEn, _vcTopicId, null);
   }
 
   const App = {
@@ -190,6 +462,9 @@
       const p = window.EnglishGuruDB.getProfileSync();
       applyTheme(p.theme || 'dark');
       this.bindBackupInput();
+      if (window.VoiceEngine && typeof window.VoiceEngine.onStateChange === 'function') {
+        window.VoiceEngine.onStateChange(syncMeeraVoiceStateUI);
+      }
       this.showView('today');
 
       if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
@@ -292,7 +567,27 @@
           </div>
         </div>
 
-        <div class="sec-heading">आजचा १५–२० मिनिटांचा स्मार्ट डोस</div>
+        <div class="daily-class-hero">
+          <div class="dch-top">
+            <div class="dch-avatar-wrap">${meeraAvatarSvg('sm')}</div>
+            <div class="dch-copy">
+              <div class="dch-kicker">${ic('sparkles', 'eg-ic-xs')} मीरासोबत गाईडेड सेशन</div>
+              <div class="dch-title">दैनिक स्मार्ट इंग्रजी क्लास</div>
+              <div class="dch-sub">५ नवीन शब्द → १ ग्रामर नियम → २ मिनिटे मीरा कॉल</div>
+            </div>
+          </div>
+          <div class="dch-steps-row">
+            <span class="dch-step-pill ${stats.today.wordsStudied >= 5 ? 'done' : ''}">${stats.today.wordsStudied >= 5 ? ic('check', 'eg-ic-xs') : ic('brain', 'eg-ic-xs')} ५ शब्द</span>
+            <span class="dch-step-pill ${stats.today.exercisesDone >= 1 ? 'done' : ''}">${stats.today.exercisesDone >= 1 ? ic('check', 'eg-ic-xs') : ic('book-open', 'eg-ic-xs')} ग्रामर</span>
+            <span class="dch-step-pill ${(stats.today.speakingDone || 0) >= 1 ? 'done' : ''}">${(stats.today.speakingDone || 0) >= 1 ? ic('check', 'eg-ic-xs') : ic('phone', 'eg-ic-xs')} मीरा कॉल</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-block dch-cta-btn" onclick="EnglishGuruApp.startDailyClass()">
+            ${ic('play', 'eg-ic-sm')}
+            <span>आजचा क्लास सुरू करा (१५ मिनिटे)</span>
+          </button>
+        </div>
+
+        <div class="sec-heading">तुमची आजची प्रगती (पायरीनुसार सराव)</div>
 
         ${nextFluency ? `
           <div class="task-card fluency-highlight" onclick="EnglishGuruApp.openFluencyModule('${nextFluency.id}')">
@@ -305,16 +600,16 @@
           </div>
         ` : ''}
 
-        <div class="task-card" onclick="EnglishGuruApp.openVocabSession('daily')">
+        <div class="task-card ${stats.today.wordsStudied >= 5 ? 'task-done' : ''}" onclick="EnglishGuruApp.openVocabSession('daily')">
           <div class="tc-ic amber">${ic('brain', 'eg-ic-md')}</div>
           <div class="tc-main">
-            <div class="tc-title">२. आजचे ५ नवीन शब्द (मुख्य अर्थ + वाक्प्रचार वेगळे)</div>
+            <div class="tc-title">२. आजचे ५ नवीन शब्द ${stats.today.wordsStudied >= 5 ? `<span class="done-chip-mini">${ic('check', 'eg-ic-xs')} पूर्ण</span>` : ''}</div>
             <div class="tc-sub">${dailyNewCount > 0 ? `${dailyNewCount} नवीन शब्द उच्चार, जोड्या व ट्रिक्ससह तयार आहेत` : 'सगळे ऑफलाईन शब्द शिकून झाले — AI ने नवीन जोडा!'}</div>
           </div>
           <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
         </div>
 
-        <div class="task-card" onclick="EnglishGuruApp.openLesson('${nextLesson.id}')">
+        <div class="task-card ${stats.today.exercisesDone >= 1 ? 'task-done' : ''}" onclick="EnglishGuruApp.openLesson('${nextLesson.id}')">
           <div class="tc-ic blue">${ic('book-open', 'eg-ic-md')}</div>
           <div class="tc-main">
             <div class="tc-title">३. ग्रामर धडा: ${esc(nextLesson.titleMr)}</div>
@@ -323,10 +618,10 @@
           <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
         </div>
 
-        <div class="task-card" onclick="EnglishGuruApp.openVocabSession('due')">
+        <div class="task-card ${stats.vocabDueCount === 0 ? 'task-done' : ''}" onclick="EnglishGuruApp.openVocabSession('due')">
           <div class="tc-ic teal">${ic('repeat', 'eg-ic-md')}</div>
           <div class="tc-main">
-            <div class="tc-title">४. शब्द स्मार्ट उजळणी (SRS Revision)</div>
+            <div class="tc-title">४. शब्द स्मार्ट उजळणी (SRS Revision) ${stats.vocabDueCount === 0 ? `<span class="done-chip-mini">${ic('check', 'eg-ic-xs')} पूर्ण</span>` : ''}</div>
             <div class="tc-sub">${stats.vocabDueCount > 0 ? `आज ${stats.vocabDueCount} शब्दांची उजळणी बाकी आहे` : 'आजची शब्द उजळणी पूर्ण झाली आहे'}</div>
           </div>
           <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
@@ -361,7 +656,7 @@
           <button type="button" class="quick-tile" onclick="EnglishGuruApp.goLearn('scenarios')">
             <span class="qt-ic qt-violet">${ic('message-circle', 'eg-ic-md')}</span>
             <span class="qt-lbl">रोजचे प्रसंग संवाद</span>
-            <span class="qt-sub">८ प्रॅक्टिकल प्रसंग</span>
+            <span class="qt-sub">११ प्रॅक्टिकल प्रसंग</span>
           </button>
         </div>
       `;
@@ -550,18 +845,30 @@
 
       const scenarios = window.CurriculumData.SCENARIOS;
       body.innerHTML = `
-        <div class="info-note">कोणत्याही प्रसंगावर टॅप करून ऑफलाईन संवाद ऐका किंवा त्याच प्रसंगावर AI सोबत थेट इंग्रजीत Roleplay करा.</div>
-        <div class="stack-list">
-          ${scenarios.map((sc) => `
-            <div class="task-card" onclick="EnglishGuruApp.openScenarioModal('${sc.id}')">
-              <div class="tc-ic blue">${mapScenarioIcon(sc.icon)}</div>
-              <div class="tc-main">
-                <div class="tc-title">${esc(sc.titleMr)} <span class="lvl-tag lvl-${sc.level}">${sc.level}</span></div>
-                <div class="tc-sub">${esc(sc.descMr)}</div>
+        <div class="info-note">कोणत्याही प्रसंगात <strong>Meera (AI Coach)</strong> थेट त्या पात्राची भूमिका निभावेल — ऑफलाईन संवाद ऐका किंवा थेट लाईव्ह व्हॉईस कॉल Roleplay सुरू करा.</div>
+        <div class="rp-cards-grid">
+          ${scenarios.map((sc) => {
+            const acc = getScenarioAccent(sc);
+            const roleMr = getScenarioMeeraRole(sc);
+            return `
+              <div class="rp-visual-card rp-acc-${acc}">
+                <div class="rp-vc-head">
+                  <div class="rp-vc-ic rp-ic-${acc}">${mapScenarioIcon(sc.icon)}</div>
+                  <span class="lvl-tag lvl-${sc.level}">${sc.level}</span>
+                </div>
+                <div class="rp-vc-title">${esc(sc.titleMr)}</div>
+                <div class="rp-vc-desc">${esc(sc.descMr)}</div>
+                <div class="rp-vc-role">
+                  ${meeraAvatarSvg('xs')}
+                  <span>मीरा: <strong>${esc(roleMr)}</strong></span>
+                </div>
+                <div class="rp-vc-acts">
+                  <button type="button" class="btn btn-secondary btn-xs" style="flex:1" onclick="EnglishGuruApp.openScenarioModal('${sc.id}')">${ic('volume-2', 'eg-ic-xs')} संवाद ऐका</button>
+                  <button type="button" class="btn btn-primary btn-xs" style="flex:1.25" onclick="EnglishGuruApp.startVoiceRoleplay('${sc.id}')">${ic('phone', 'eg-ic-xs')} मीरा Roleplay</button>
+                </div>
               </div>
-              <div class="tc-go">${ic('chevron-right', 'eg-ic-sm')}</div>
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     },
@@ -1333,8 +1640,34 @@
             </div>
           `).join('')}
         </div>
-        <button type="button" class="btn btn-primary btn-block" style="margin-top:16px" onclick="EnglishGuruApp.startAiRoleplay('${sc.id}')">${ic('bot', 'eg-ic-xs')} या प्रसंगावर AI Roleplay सुरू करा</button>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <button type="button" class="btn btn-primary" style="flex:1.3" onclick="EnglishGuruApp.startVoiceRoleplay('${sc.id}')">${ic('phone', 'eg-ic-xs')} मीरासोबत व्हॉईस कॉल</button>
+          <button type="button" class="btn btn-secondary" style="flex:1" onclick="EnglishGuruApp.startAiRoleplay('${sc.id}')">${ic('message-circle', 'eg-ic-xs')} चॅट Roleplay</button>
+        </div>
       `);
+    },
+
+    startVoiceRoleplay(scId) {
+      const sc = window.CurriculumData.SCENARIOS.find((x) => x.id === scId);
+      if (!sc) return;
+      this.closeModal();
+      _vcRoleplay = sc;
+      _vcTurns = [];
+      _vcHints = [];
+      _labTab = 'call';
+      ensureVoiceCallInit();
+      this.showView('lab');
+      this.toast(`मीरा Roleplay: ${sc.titleMr}`);
+      const p = window.EnglishGuruDB.getProfileSync();
+      if (p.autoSpeakCall !== false && _vcTurns[0]) window.VoiceEngine.speak(_vcTurns[0].en);
+    },
+
+    stopVoiceRoleplay() {
+      _vcRoleplay = null;
+      _vcTurns = [];
+      _vcHints = [];
+      ensureVoiceCallInit();
+      this.renderLab();
     },
 
     async startAiRoleplay(scId) {
@@ -1343,7 +1676,7 @@
       this.closeModal();
       _activeRoleplay = sc; _labTab = 'chat';
       this.showView('lab');
-      this.toast(`Roleplay सुरू: ${sc.titleMr}`);
+      this.toast(`मीरा Roleplay सुरू: ${sc.titleMr}`);
     },
 
     stopRoleplay() { _activeRoleplay = null; this.renderLab(); },
@@ -1362,53 +1695,108 @@
       const body = $('lab-body');
       if (!body) return;
 
-      // ===== 3A. STANDALONE BILINGUAL VOICE CALL TUTOR (SUPERNOVA CALL MODE!) =====
+      // ===== 3A. STANDALONE BILINGUAL VOICE CALL — MEERA (AI COACH) + WAVEFORM + HINT CHIPS + DIFF CARD =====
       if (_labTab === 'call') {
         ensureVoiceCallInit();
         const p = window.EnglishGuruDB.getProfileSync();
         const hasKey = window.AIEngine.hasApiKey();
         const autoSpk = p.autoSpeakCall !== false;
+        const vState = window.VoiceEngine.getState ? window.VoiceEngine.getState() : 'idle';
+        const lastAiTurn = [..._vcTurns].reverse().find((x) => x.role === 'ai');
+        const activeHints = (_vcHints && _vcHints.length)
+          ? _vcHints.slice(0, 3)
+          : getSmartHintChips(lastAiTurn ? lastAiTurn.en : '', _vcTopicId, _vcRoleplay);
+        const meeraRoleSub = _vcRoleplay
+          ? `Roleplay • ${getScenarioMeeraRole(_vcRoleplay)}`
+          : 'Meera (AI Coach) • Live Voice Call';
 
         body.innerHTML = `
-          <div class="vc-topbar">
-            <div class="pill-row" style="flex:1">
-              ${VOICE_CALL_TOPICS.map((t) => `
-                <button type="button" class="filter-pill ${_vcTopicId === t.id ? 'active' : ''}" onclick="EnglishGuruApp.selectVoiceCallTopic('${t.id}')">${ic(t.icon, 'eg-ic-xs')} ${esc(t.title.split(' ')[0])}</button>
-              `).join('')}
+          <div id="meera-call-stage" class="meera-call-stage ${vState === 'speaking' ? 'is-speaking' : (vState === 'listening' ? 'is-listening' : '')}" data-meera-live="1" data-idle-label="${esc(meeraRoleSub)}">
+            <div class="meera-av-ring">
+              <span class="meera-pulse-ring r1"></span>
+              <span class="meera-pulse-ring r2"></span>
+              ${meeraAvatarSvg('md')}
             </div>
-            <button type="button" class="icon-btn sm ${autoSpk ? 'active-ic' : ''}" title="ऑटो-बोलणे चालू/बंद" onclick="EnglishGuruApp.toggleAutoSpeakCall()">${autoSpk ? ic('volume-2', 'eg-ic-sm') : ic('volume-x', 'eg-ic-sm')}</button>
-            <button type="button" class="icon-btn sm" title="नवीन कॉल" onclick="EnglishGuruApp.resetVoiceCall()">${ic('rotate-ccw', 'eg-ic-sm')}</button>
+            <div class="meera-call-info">
+              <div class="meera-name-row">
+                <span class="meera-name">Meera (AI Coach)</span>
+                <span class="meera-live-badge"><span class="meera-live-dot"></span>LIVE</span>
+              </div>
+              <div class="meera-status-row">
+                <span class="meera-live-status">${vState === 'listening' ? 'तुमचं ऐकत आहे...' : (vState === 'speaking' ? 'मीरा बोलत आहे...' : esc(meeraRoleSub))}</span>
+                ${renderMeeraWaveform()}
+              </div>
+            </div>
+            <div class="meera-call-ctrls">
+              <button type="button" class="icon-btn sm ${autoSpk ? 'active-ic' : ''}" title="ऑटो-बोलणे चालू/बंद" onclick="EnglishGuruApp.toggleAutoSpeakCall()">${autoSpk ? ic('volume-2', 'eg-ic-sm') : ic('volume-x', 'eg-ic-sm')}</button>
+              <button type="button" class="icon-btn sm" title="नवीन कॉल" onclick="EnglishGuruApp.resetVoiceCall()">${ic('rotate-ccw', 'eg-ic-sm')}</button>
+            </div>
           </div>
+
+          ${_vcRoleplay ? `
+            <div class="rp-banner">
+              <span class="eg-inline">${mapScenarioIcon(_vcRoleplay.icon)} <span><strong>${esc(_vcRoleplay.titleMr)}</strong></span></span>
+              <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.stopVoiceRoleplay()">थांबवा</button>
+            </div>
+          ` : `
+            <div class="vc-topbar">
+              <div class="pill-row" style="flex:1">
+                ${VOICE_CALL_TOPICS.map((t) => `
+                  <button type="button" class="filter-pill ${_vcTopicId === t.id ? 'active' : ''}" onclick="EnglishGuruApp.selectVoiceCallTopic('${t.id}')">${ic(t.icon, 'eg-ic-xs')} ${esc(t.title.split(' ')[0])}</button>
+                `).join('')}
+              </div>
+            </div>
+          `}
 
           ${!hasKey ? `
             <div class="api-warn-bar">
-              <span>लाईव्ह AI कॉलसाठी API Key जोडा (तोवर ऑफलाईन फ्लुअन्सी लूप वापरता येईल).</span>
+              <span>लाईव्ह AI कॉलसाठी API Key जोडा (तोवर ऑफलाईन चूक तपासणी व फ्लुअन्सी लूप सुरूच आहे).</span>
               <button type="button" class="btn btn-primary btn-xs" onclick="EnglishGuruApp.showView('progress')">की जोडा</button>
             </div>
           ` : ''}
 
           <div id="vc-feed" class="chat-scroll">
-            ${_vcTurns.map((t) => `
-              <div class="call-turn ${t.role}">
-                ${t.role === 'ai' ? `
-                  <div class="ct-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(t.en)}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(t.en)}</div>
-                  ${t.mr ? `<div class="ct-mr">${esc(t.mr)}</div>` : ''}
-                  ${t.correctionEn ? `
-                    <div class="ct-fix">
-                      <div class="eg-inline">${ic('wrench', 'eg-ic-xs')} <strong>दुरुस्ती:</strong> ${esc(t.correctionEn)}</div>
-                      ${t.naturalEn && t.naturalEn !== t.correctionEn ? `<div class="eg-inline">${ic('sparkles', 'eg-ic-xs')} <strong>नैसर्गिक:</strong> ${esc(t.naturalEn)}</div>` : ''}
-                      ${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}
+            ${_vcTurns.map((t) => {
+              if (t.role === 'user') {
+                return `
+                  <div class="call-turn-group user">
+                    <div class="call-turn user">
+                      <div class="ct-user-txt">${esc(t.text)}</div>
                     </div>
-                  ` : (t.naturalEn ? `<div class="ct-fix"><div class="eg-inline">${ic('sparkles', 'eg-ic-xs')} <strong>इंग्रजी पर्याय:</strong> ${esc(t.naturalEn)}</div>${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}</div>` : '')}
-                ` : `
-                  <div class="ct-user-txt">${esc(t.text)}</div>
-                `}
-              </div>
-            `).join('')}
-            ${_vcBusy ? `<div class="call-turn ai"><div class="ct-mr eg-inline">${ic('bot', 'eg-ic-xs')} व्हॉईस कोच ऐकून उत्तर तयार करत आहे...</div></div>` : ''}
+                    ${t.feedbackCard ? renderMistakeDiffCard(t.feedbackCard) : ''}
+                  </div>
+                `;
+              }
+              return `
+                <div class="call-turn-group ai">
+                  <div class="call-turn ai">
+                    <div class="ct-meera-tag">${meeraAvatarSvg('xs')}<span>Meera</span></div>
+                    <div class="ct-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(t.en)}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(t.en)}</div>
+                    ${t.mr ? `<div class="ct-mr">${esc(t.mr)}</div>` : ''}
+                    ${(!t.attachedToUser && t.naturalEn && !t.correctionEn) ? `
+                      <div class="ct-fix">
+                        <div class="eg-inline">${ic('sparkles', 'eg-ic-xs')} <strong>इंग्रजी पर्याय:</strong> ${esc(t.naturalEn)}</div>
+                        ${t.noteMr ? `<div class="ct-note">${esc(t.noteMr)}</div>` : ''}
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            ${_vcBusy ? `<div class="call-turn ai"><div class="ct-mr eg-inline">${meeraAvatarSvg('xs')} मीरा ऐकून उत्तर तयार करत आहे...</div></div>` : ''}
           </div>
 
           <div class="vc-dock">
+            ${activeHints.length ? `
+              <div class="hint-chips-wrap">
+                <div class="hint-chips-lbl">${ic('lightbulb', 'eg-ic-xs')} सुरू करण्यासाठी टॅप करा (Hint Chips)</div>
+                <div class="hint-chips-row">
+                  ${activeHints.map((h) => `
+                    <button type="button" class="hint-chip" onclick="EnglishGuruApp.applyVoiceHint(decodeURIComponent('${encodeURIComponent(h)}'))">${esc(h)}</button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
             <div class="bilingual-mic-row">
               <button type="button" class="btn btn-primary call-mic-main" ${_vcBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakVoiceCall('en')">${ic('mic', 'eg-ic-xs')} इंग्रजीत बोला</button>
               <button type="button" class="btn btn-secondary call-mic-help" ${_vcBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakVoiceCall('mr')">${ic('languages', 'eg-ic-xs')} मराठीत विचारा</button>
@@ -1424,17 +1812,28 @@
         return;
       }
 
-      // ===== 3B. AI TEACHER CHAT =====
+      // ===== 3B. MEERA (AI COACH) CHAT + REAL-TIME DIFF CARD =====
       if (_labTab === 'chat') {
         const history = await window.EnglishGuruDB.getChatHistory(30);
         const hasKey = window.AIEngine.hasApiKey();
+        const vState = window.VoiceEngine.getState ? window.VoiceEngine.getState() : 'idle';
+        const chatRoleSub = _activeRoleplay ? `Roleplay • ${getScenarioMeeraRole(_activeRoleplay)}` : 'तुमची वैयक्तिक इंग्रजी कोच';
+
         body.innerHTML = `
-          ${_activeRoleplay ? `
-            <div class="rp-banner">
-              <span class="eg-inline">${ic('drama', 'eg-ic-xs')} Roleplay: <strong>${esc(_activeRoleplay.titleMr)}</strong></span>
-              <button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.stopRoleplay()">थांबवा</button>
+          <div id="meera-chat-bar" class="meera-mini-bar ${vState === 'speaking' ? 'is-speaking' : (vState === 'listening' ? 'is-listening' : '')}" data-meera-live="1" data-idle-label="${esc(chatRoleSub)}">
+            <div class="meera-av-ring sm">
+              <span class="meera-pulse-ring r1"></span>
+              ${meeraAvatarSvg('sm')}
             </div>
-          ` : ''}
+            <div class="meera-call-info">
+              <div class="meera-name">Meera (AI Coach)</div>
+              <div class="meera-status-row">
+                <span class="meera-live-status">${vState === 'listening' ? 'तुमचं ऐकत आहे...' : (vState === 'speaking' ? 'मीरा बोलत आहे...' : esc(chatRoleSub))}</span>
+                ${renderMeeraWaveform()}
+              </div>
+            </div>
+            ${_activeRoleplay ? `<button type="button" class="btn btn-secondary btn-xs" onclick="EnglishGuruApp.stopRoleplay()">Roleplay थांबवा</button>` : ''}
+          </div>
 
           ${!hasKey ? `
             <div class="api-warn-bar">
@@ -1446,31 +1845,53 @@
           <div id="chat-messages" class="chat-scroll">
             ${history.length === 0 ? `
               <div class="chat-welcome">
-                <div class="cw-ic">${ic('bot', 'eg-ic-xl')}</div>
-                <div class="cw-title">नमस्कार! मी तुमचा वैयक्तिक इंग्रजी गुरु.</div>
-                <div class="cw-sub">मला कोणताही ग्रामर प्रश्न मराठीत विचार, एखादं इंग्रजी वाक्य तपासायला दे, किंवा खालील झटपट बटणांवरून सराव सुरू कर!</div>
+                <div class="cw-meera-wrap">
+                  <div class="meera-av-ring lg">${meeraAvatarSvg('lg')}</div>
+                </div>
+                <div class="cw-title">नमस्कार! मी Meera (AI Coach).</div>
+                <div class="cw-sub">मला कोणताही ग्रामर प्रश्न मराठीत विचार, एखादं इंग्रजी वाक्य तपासायला दे — मी लगेच लाल/हिरव्या रंगात अचूक दुरुस्ती दाखवेन!</div>
                 <div class="prompt-chips">
                   <button type="button" class="pchip" onclick="EnglishGuruApp.sendQuickChat('मला have/has आणि did मधला फरक सोप्या मराठीत समजाव आणि सरावासाठी १ वाक्य दे.')">have/has vs did समजाव</button>
                   <button type="button" class="pchip" onclick="EnglishGuruApp.sendQuickChat('भारतीय इंग्रजीतील ५ सर्वात सामान्य चुका आणि त्यांचे नैसर्गिक पर्याय शिकव.')">भारतीय इंग्रजीतील चुका</button>
                   <button type="button" class="pchip" onclick="EnglishGuruApp.sendQuickChat('माझ्या जुन्या चुकांवर आधारित मला ३ मराठी वाक्ये इंग्रजीत करायला दे.')">जुन्या चुकांवर सराव</button>
                 </div>
               </div>
-            ` : history.map((m) => `
-              <div class="chat-msg ${m.role}">
-                <div class="cm-bubble">
-                  <div class="cm-text">${formatChatMarkdown(m.text)}</div>
-                  ${m.meta && m.meta.mistakeSaved ? `<div class="cm-tag">${ic('bookmark', 'eg-ic-xs')} चूक स्मृतीमध्ये नोंदवली</div>` : ''}
-                  ${m.role === 'assistant' ? `<button type="button" class="cm-spk" onclick="EnglishGuruApp.speakEnglishLines(decodeURIComponent('${encodeURIComponent(m.text)}'))">${ic('volume-2', 'eg-ic-xs')} ऐका</button>` : ''}
+            ` : history.map((m, idx) => {
+              const nextMsg = history[idx + 1];
+              const fbUnderUser = m.role === 'user'
+                ? ((m.meta && m.meta.feedbackCard) || (nextMsg && nextMsg.role === 'assistant' && nextMsg.meta && nextMsg.meta.feedbackCard) || null)
+                : null;
+              if (m.role === 'user') {
+                return `
+                  <div class="chat-msg-wrap user">
+                    <div class="chat-msg user">
+                      <div class="cm-bubble">
+                        <div class="cm-text">${formatChatMarkdown(m.text)}</div>
+                      </div>
+                    </div>
+                    ${fbUnderUser ? renderMistakeDiffCard(fbUnderUser) : ''}
+                  </div>
+                `;
+              }
+              return `
+                <div class="chat-msg assistant">
+                  <div class="cm-meera-av">${meeraAvatarSvg('xs')}</div>
+                  <div class="cm-bubble">
+                    <div class="cm-sender-lbl">Meera (AI Coach)</div>
+                    <div class="cm-text">${formatChatMarkdown(m.text)}</div>
+                    ${m.meta && m.meta.mistakeSaved ? `<div class="cm-tag">${ic('bookmark', 'eg-ic-xs')} चूक स्मृतीमध्ये नोंदवली</div>` : ''}
+                    <button type="button" class="cm-spk" onclick="EnglishGuruApp.speakEnglishLines(decodeURIComponent('${encodeURIComponent(m.text)}'))">${ic('volume-2', 'eg-ic-xs')} ऐका</button>
+                  </div>
                 </div>
-              </div>
-            `).join('')}
-            ${_chatBusy ? '<div class="chat-msg assistant"><div class="cm-bubble typing">इंग्रजी गुरु विचार करत आहे...</div></div>' : ''}
+              `;
+            }).join('')}
+            ${_chatBusy ? `<div class="chat-msg assistant"><div class="cm-meera-av">${meeraAvatarSvg('xs')}</div><div class="cm-bubble typing">मीरा तुमचं वाक्य तपासून उत्तर लिहीत आहे...</div></div>` : ''}
           </div>
 
           <div class="chat-composer">
             <button type="button" class="icon-btn sm" title="चॅट स्वच्छ करा" onclick="EnglishGuruApp.clearChat()">${ic('trash-2', 'eg-ic-sm')}</button>
             <button type="button" class="icon-btn sm" title="बोलून लिहा (Mic)" onclick="EnglishGuruApp.dictateIntoField('chat-input')">${ic('mic', 'eg-ic-sm')}</button>
-            <input id="chat-input" type="text" class="chat-input" placeholder="${_activeRoleplay ? 'इंग्रजीत उत्तर द्या...' : 'प्रश्न विचारा किंवा इंग्रजी वाक्य लिहा...'}" onkeydown="if(event.key==='Enter')EnglishGuruApp.sendChat()" />
+            <input id="chat-input" type="text" class="chat-input" placeholder="${_activeRoleplay ? 'मीराशी इंग्रजीत संवाद साधा...' : 'प्रश्न विचारा किंवा इंग्रजी वाक्य लिहा...'}" onkeydown="if(event.key==='Enter')EnglishGuruApp.sendChat()" />
             <button type="button" class="btn btn-primary btn-sm" ${_chatBusy ? 'disabled' : ''} onclick="EnglishGuruApp.sendChat()">पाठवा</button>
           </div>
         `;
@@ -1562,13 +1983,38 @@
               </div>
               ${_dictReveal ? `<div class="drill-reveal"><strong>${esc(cur.en)}</strong><div>${esc(cur.mr)}</div></div>` : ''}
             `}
-            ${_drillEval ? `
-              <div class="drill-eval-box">
-                <div class="de-score">शब्द जुळणी अचूकता: <strong>${_drillEval.scorePct}%</strong> (${_drillEval.matchedCount}/${_drillEval.totalWords} शब्द)</div>
-                <div class="de-heard">तुम्ही बोललेले/लिहिलेले: “${esc(_drillSpoken)}”</div>
-                <div class="de-chips">${_drillEval.breakdown.map((b) => `<span class="wchip ${b.hit ? 'hit' : 'miss'}">${esc(b.word)}</span>`).join('')}</div>
-              </div>
-            ` : ''}
+            ${_drillEval ? (() => {
+              const scTier = _drillEval.scorePct >= 80 ? 'good' : (_drillEval.scorePct >= 55 ? 'mid' : 'low');
+              const scHint = _drillEval.scorePct >= 85
+                ? 'उत्कृष्ट उच्चार! अगदी स्पष्ट बोललात.'
+                : (_drillEval.scorePct >= 60 ? 'छान प्रयत्न! पिवळे/लाल शब्द हळू ऐकून पुन्हा म्हणा.' : 'काळजी करू नका — "हळू ऐका" दाबून पुन्हा बोला.');
+              return `
+                <div class="drill-eval-box pron-meter-box">
+                  <div class="pron-head">
+                    <div>
+                      <div class="pron-kicker">उच्चार अचूकता (Pronunciation Score)</div>
+                      <div class="pron-sub">${scHint}</div>
+                    </div>
+                    <div class="pron-badge pron-${scTier}">${_drillEval.scorePct}%</div>
+                  </div>
+                  <div class="pron-bar-track">
+                    <div class="pron-bar-fill pron-${scTier}" style="width:${_drillEval.scorePct}%"></div>
+                  </div>
+                  <div class="de-heard">तुम्ही बोललेले/लिहिलेले: “${esc(_drillSpoken)}”</div>
+                  <div class="de-chips">
+                    ${_drillEval.breakdown.map((b) => {
+                      const cls = b.status === 'hit' ? 'hit' : (b.status === 'close' ? 'close' : 'miss');
+                      return `<span class="wchip ${cls}">${esc(b.word)}</span>`;
+                    }).join('')}
+                  </div>
+                  <div class="pron-legend">
+                    <span><i class="leg-dot hit"></i>अचूक (${_drillEval.matchedCount || 0})</span>
+                    <span><i class="leg-dot close"></i>जवळचा उच्चार (${_drillEval.closeCount || 0})</span>
+                    <span><i class="leg-dot miss"></i>सुधारणा हवी (${_drillEval.missCount || 0})</span>
+                  </div>
+                </div>
+              `;
+            })() : ''}
           </div>
         </div>
       `;
@@ -1577,7 +2023,9 @@
     // --- Standalone Voice Call Handlers ---
     selectVoiceCallTopic(tid) {
       _vcTopicId = tid;
+      _vcRoleplay = null;
       _vcTurns = [];
+      _vcHints = [];
       ensureVoiceCallInit();
       this.renderLab();
       const p = window.EnglishGuruDB.getProfileSync();
@@ -1585,6 +2033,7 @@
     },
     resetVoiceCall() {
       _vcTurns = [];
+      _vcHints = [];
       ensureVoiceCallInit();
       this.renderLab();
       this.toast('नवीन व्हॉईस कॉल सुरू झाला!');
@@ -1610,28 +2059,57 @@
       if (inp) inp.value = '';
       await this.processStandaloneVoiceCall(txt);
     },
+    applyVoiceHint(hintText) {
+      const inp = $('vc-input');
+      if (!inp) return;
+      const clean = String(hintText || '').replace(/\.{3}$/, '').trim();
+      inp.value = clean ? clean + ' ' : '';
+      inp.focus();
+      try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
+      this.toast('वाक्य पूर्ण करून पाठवा किंवा माईकने बोला!', 2000);
+    },
     async processStandaloneVoiceCall(userText) {
       ensureVoiceCallInit();
-      _vcTurns.push({ role: 'user', text: userText });
+      const userTurn = { role: 'user', text: userText, feedbackCard: null };
+      _vcTurns.push(userTurn);
       _vcBusy = true;
       this.renderLab();
       const topic = VOICE_CALL_TOPICS.find((x) => x.id === _vcTopicId) || VOICE_CALL_TOPICS[0];
       try {
         const res = await window.AIEngine.sendVoiceCallTurn(userText, _vcTurns.slice(0, -1), {
-          title: topic.title,
-          patternFocus: topic.focus
+          title: _vcRoleplay ? _vcRoleplay.titleMr : topic.title,
+          patternFocus: _vcRoleplay ? _vcRoleplay.descMr : topic.focus,
+          roleplayRole: _vcRoleplay ? _vcRoleplay.aiRole : null
         });
+        if (res.hasMistake && res.correctionEn && userText.trim().toLowerCase() !== String(res.correctionEn).trim().toLowerCase()) {
+          userTurn.feedbackCard = {
+            userSentence: userText.trim(),
+            correctSentence: String(res.correctionEn).trim(),
+            naturalEn: String(res.naturalEn || '').trim(),
+            noteMr: String(res.indianTrapNoteMr || '').trim()
+          };
+        } else {
+          const offFb = analyzeOfflineMistake(userText);
+          if (offFb) userTurn.feedbackCard = offFb;
+        }
+        const replyEn = res.replyEn || "Interesting! Tell me more.";
         _vcTurns.push({
           role: 'ai',
-          en: res.replyEn || "Interesting! Tell me more.",
+          en: replyEn,
           mr: res.replyMr || '',
           correctionEn: res.hasMistake ? res.correctionEn : '',
           naturalEn: res.naturalEn || '',
-          noteMr: res.indianTrapNoteMr || ''
+          noteMr: res.indianTrapNoteMr || '',
+          attachedToUser: Boolean(userTurn.feedbackCard)
         });
+        _vcHints = (Array.isArray(res.hintChips) && res.hintChips.length >= 2)
+          ? res.hintChips.map((x) => String(x || '').trim()).filter(Boolean).slice(0, 3)
+          : getSmartHintChips(replyEn, _vcTopicId, _vcRoleplay);
         const p = window.EnglishGuruDB.getProfileSync();
-        if (p.autoSpeakCall !== false && res.replyEn) window.VoiceEngine.speak(res.replyEn);
+        if (p.autoSpeakCall !== false && replyEn) window.VoiceEngine.speak(replyEn);
       } catch (err) {
+        const offFb = analyzeOfflineMistake(userText);
+        if (offFb) userTurn.feedbackCard = offFb;
         _vcTurns.push({ role: 'ai', en: 'Please add your AI API key in Progress tab to use live AI Voice Call.', mr: err.message });
       }
       _vcBusy = false;
@@ -1654,12 +2132,16 @@
       const text = (inp ? inp.value : '').trim();
       if (!text || _chatBusy) return;
       if (inp) inp.value = '';
-      await window.EnglishGuruDB.addChatMessage('user', text);
+      const offlineFb = analyzeOfflineMistake(text);
+      await window.EnglishGuruDB.addChatMessage('user', text, offlineFb ? { feedbackCard: offlineFb } : null);
       _chatBusy = true; this.renderLab();
       try {
         const hist = await window.EnglishGuruDB.getChatHistory(10);
         const res = await window.AIEngine.sendTeacherMessage(text, hist.slice(0, -1), _activeRoleplay);
-        await window.EnglishGuruDB.addChatMessage('assistant', res.text, { mistakeSaved: Boolean(res.savedMistake) });
+        await window.EnglishGuruDB.addChatMessage('assistant', res.text, {
+          mistakeSaved: Boolean(res.savedMistake),
+          feedbackCard: res.feedbackCard || null
+        });
       } catch (err) {
         await window.EnglishGuruDB.addChatMessage('assistant', err.message);
       }
@@ -1903,7 +2385,411 @@
       bd.classList.remove('hidden');
       md.classList.remove('hidden');
     },
+
+    // =========================================================================
+    // UPGRADE 4: GUIDED 'ONE-CLICK DAILY CLASS' FLOW (5 Words -> 1 Rule -> 2-Min Call)
+    // =========================================================================
+    _stopDailyClassTimer() {
+      if (_dcCallTimer) { clearInterval(_dcCallTimer); _dcCallTimer = null; }
+    },
+
+    async startDailyClass() {
+      const [vocab, lessonMap] = await Promise.all([
+        window.EnglishGuruDB.getAllVocab(),
+        window.EnglishGuruDB.getAllLessonProgress()
+      ]);
+      const now = Date.now();
+      const unstudied = vocab.filter((w) => !w.srs || !w.srs.lastReviewed);
+      const due = vocab.filter((w) => w.srs && w.srs.nextDue > 0 && w.srs.nextDue <= now);
+      let picked = unstudied.slice(0, 5);
+      if (picked.length < 5) {
+        for (const w of due) {
+          if (picked.length >= 5) break;
+          if (!picked.some((x) => x.id === w.id)) picked.push(w);
+        }
+      }
+      if (picked.length < 5) {
+        for (const w of vocab) {
+          if (picked.length >= 5) break;
+          if (!picked.some((x) => x.id === w.id)) picked.push(w);
+        }
+      }
+      const lessons = window.CurriculumData.LESSONS || [];
+      const nextLesson = lessons.find((l) => !lessonMap[l.id]?.completed) || lessons[0];
+
+      this._stopDailyClassTimer();
+      _dcActive = true;
+      _dcStage = 1;
+      _dcWords = picked;
+      _dcWordIdx = 0;
+      _dcWordFlipped = false;
+      _dcLesson = nextLesson;
+      _dcLessonQuizIdx = -1;
+      _dcLessonFb = null;
+      _dcCallTurns = [{
+        role: 'ai',
+        en: "Welcome to your 2-minute speaking round! Tell me one thing you did today or plan to do this evening.",
+        mr: "तुमच्या २ मिनिटांच्या बोलण्याच्या सरावात स्वागत! आज तुम्ही केलेली एक गोष्ट किंवा संध्याकाळचा प्लॅन इंग्रजीत सांगा."
+      }];
+      _dcCallHints = ["Today I spent time...", "This evening I plan to...", "My day has been busy because..."];
+      _dcCallBusy = false;
+      _dcCallSec = 120;
+      this.renderDailyClassModal();
+    },
+
+    _formatSec(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    },
+
+    renderDailyClassModal() {
+      if (!_dcActive) return;
+      let pct = 10;
+      if (_dcStage === 1) pct = Math.round((_dcWordIdx / Math.max(1, _dcWords.length)) * 33);
+      else if (_dcStage === 2) pct = 33 + Math.round(((_dcLessonQuizIdx + 1) / 3) * 33);
+      else if (_dcStage === 3) pct = 66 + Math.round(((120 - _dcCallSec) / 120) * 30);
+      else pct = 100;
+
+      const stepper = `
+        <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, pct)}%"></div></div>
+        <div class="dc-stepper">
+          <div class="dc-st ${_dcStage === 1 ? 'active' : (_dcStage > 1 ? 'done' : '')}">१. ५ शब्द</div>
+          <div class="dc-st ${_dcStage === 2 ? 'active' : (_dcStage > 2 ? 'done' : '')}">२. ग्रामर नियम</div>
+          <div class="dc-st ${_dcStage === 3 ? 'active' : (_dcStage > 3 ? 'done' : '')}">३. २ मि. कॉल</div>
+        </div>
+      `;
+
+      // STAGE 1: 5 NEW WORDS
+      if (_dcStage === 1) {
+        const w = _dcWords[_dcWordIdx];
+        if (!w) { _dcStage = 2; this.renderDailyClassModal(); return; }
+        const ex0 = w.examples && w.examples[0];
+        this.openModal(`दैनिक क्लास • शब्द (${_dcWordIdx + 1}/${_dcWords.length})`, `
+          ${stepper}
+          <div class="srs-card ${_dcWordFlipped ? 'flipped' : ''}" onclick="EnglishGuruApp.flipDailyWord()">
+            <div class="srs-lvl">${esc(w.level || 'A2')} • ${esc(w.pos || '')}</div>
+            <div class="srs-word">${esc(w.word)}</div>
+            <div class="srs-pron">${esc(w.marathiPron || '')} ${esc(w.ipa || '')}</div>
+            <div style="display:flex;gap:8px;margin-top:12px" onclick="event.stopPropagation()">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'))">${ic('volume-2', 'eg-ic-xs')} उच्चार</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(w.word)}'), {slow:true})">${ic('gauge', 'eg-ic-xs')} हळू</button>
+            </div>
+            ${_dcWordFlipped ? `
+              <div class="srs-reveal">
+                <div class="mp-kicker">मुख्य अर्थ (Primary Meaning)</div>
+                <div class="srs-meaning">${esc(w.meaningMr)}</div>
+                ${w.memoryHookMr ? `<div class="srs-hook">${ic('lightbulb', 'eg-ic-xs')} ${esc(w.memoryHookMr)}</div>` : ''}
+                ${ex0 ? `<div class="srs-ex" onclick="event.stopPropagation();VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(ex0.en)}'))"><strong>${ic('volume-2', 'eg-ic-xs')} ${esc(ex0.en)}</strong><div>${esc(ex0.mr)}</div></div>` : ''}
+              </div>
+            ` : '<div class="srs-tap-hint">अर्थ व उदाहरण पाहण्यासाठी कार्डवर टॅप करा</div>'}
+          </div>
+          ${_dcWordFlipped ? `
+            <div class="wd-srs-row" style="margin-top:14px">
+              <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="EnglishGuruApp.nextDailyWord(3)">पुन्हा पाहू</button>
+              <button type="button" class="btn btn-primary btn-sm" style="flex:1.4" onclick="EnglishGuruApp.nextDailyWord(5)">${ic('check', 'eg-ic-xs')} समजलं • पुढे</button>
+            </div>
+          ` : `
+            <button type="button" class="btn btn-primary btn-block" style="margin-top:14px" onclick="EnglishGuruApp.flipDailyWord()">अर्थ पहा</button>
+          `}
+        `);
+        return;
+      }
+
+      // STAGE 2: 1 QUICK GRAMMAR RULE + 2 QUICK CHECK QUESTIONS
+      if (_dcStage === 2) {
+        const l = _dcLesson;
+        if (!l) { this.startDailyCallStage(); return; }
+        const quickQs = (l.exercises || []).filter((x) => x.type === 'mcq').slice(0, 2);
+
+        if (_dcLessonQuizIdx < 0) {
+          this.openModal(`दैनिक क्लास • ग्रामर नियम`, `
+            ${stepper}
+            <div class="lesson-badge-row"><span class="lvl-tag lvl-${l.level}">${l.level}</span><strong>${esc(l.titleMr)}</strong></div>
+            <div class="formula-box">
+              <div class="l-sec-lbl">वाक्यरचना सूत्र (Formula)</div>
+              <pre class="formula-pre">${esc(l.formula)}</pre>
+            </div>
+            <div class="l-box">
+              <div class="l-text">${esc(l.explanationMr)}</div>
+            </div>
+            <div class="l-box">
+              <div class="l-sec-lbl">उदाहरणे (ऐकण्यासाठी टॅप करा)</div>
+              ${(l.examples || []).slice(0, 3).map((ex) => `
+                <div class="ex-row" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(ex.en)}'))">
+                  <div class="ex-en">${ic('volume-2', 'eg-ic-xs')} ${esc(ex.en)}</div>
+                  <div class="ex-mr">${esc(ex.mr)}</div>
+                </div>
+              `).join('')}
+            </div>
+            <button type="button" class="btn btn-primary btn-block" onclick="EnglishGuruApp.startDailyGrammarCheck()">
+              ${quickQs.length ? `झटपट सराव (${quickQs.length} प्रश्न)` : 'पुढे: मीरासोबत २ मिनिटे कॉल'} ${ic('chevron-right', 'eg-ic-xs')}
+            </button>
+          `);
+          return;
+        }
+
+        const q = quickQs[_dcLessonQuizIdx];
+        if (!q) { this.startDailyCallStage(); return; }
+        this.openModal(`ग्रामर सराव (${_dcLessonQuizIdx + 1}/${quickQs.length})`, `
+          ${stepper}
+          <div class="quiz-prompt">${esc(q.promptMr)}</div>
+          <div class="quiz-opts">
+            ${q.options.map((opt, idx) => `
+              <button type="button" class="quiz-opt-btn ${_dcLessonFb ? (idx === q.answer ? 'correct' : (idx === _dcLessonFb.chosen ? 'wrong' : '')) : ''}" ${_dcLessonFb ? 'disabled' : ''} onclick="EnglishGuruApp.answerDailyGrammar(${idx})">${esc(opt)}</button>
+            `).join('')}
+          </div>
+          ${_dcLessonFb ? `
+            <div class="fb-card ${_dcLessonFb.ok ? 'ok' : 'err'}">
+              <div class="fb-title">${_dcLessonFb.ok ? `${ic('check-circle', 'eg-ic-xs')} एकदम बरोबर!` : `${ic('x-circle', 'eg-ic-xs')} योग्य उत्तर पहा`}</div>
+              <div class="fb-exp">${esc(_dcLessonFb.explainMr)}</div>
+              <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" onclick="EnglishGuruApp.nextDailyGrammarStep()">
+                ${_dcLessonQuizIdx + 1 < quickQs.length ? 'पुढचा प्रश्न' : 'पुढे: मीरासोबत २ मिनिटे कॉल'} ${ic('chevron-right', 'eg-ic-xs')}
+              </button>
+            </div>
+          ` : ''}
+        `);
+        return;
+      }
+
+      // STAGE 3: 2-MINUTE AI VOICE CALL WITH MEERA
+      if (_dcStage === 3) {
+        const vState = window.VoiceEngine.getState ? window.VoiceEngine.getState() : 'idle';
+        const userTurns = _dcCallTurns.filter((t) => t.role === 'user').length;
+        this.openModal(`दैनिक क्लास • मीरासोबत कॉल`, `
+          ${stepper}
+          <div id="meera-dc-stage" class="meera-call-stage compact ${vState === 'speaking' ? 'is-speaking' : (vState === 'listening' ? 'is-listening' : '')}" data-meera-live="1" data-idle-label="Meera (AI Coach) • बोलण्यासाठी माईक दाबा">
+            <div class="meera-av-ring sm">
+              <span class="meera-pulse-ring r1"></span>
+              ${meeraAvatarSvg('sm')}
+            </div>
+            <div class="meera-call-info">
+              <div class="meera-name-row">
+                <span class="meera-name">Meera (AI Coach)</span>
+                <span id="dc-timer-pill" class="dc-timer-pill">${ic('clock', 'eg-ic-xs')} <span>${this._formatSec(_dcCallSec)}</span></span>
+              </div>
+              <div class="meera-status-row">
+                <span class="meera-live-status">${vState === 'listening' ? 'तुमचं ऐकत आहे...' : (vState === 'speaking' ? 'मीरा बोलत आहे...' : 'बोलण्यासाठी माईक दाबा')}</span>
+                ${renderMeeraWaveform()}
+              </div>
+            </div>
+          </div>
+
+          <div class="call-feed" id="dc-call-feed">
+            ${_dcCallTurns.map((t) => {
+              if (t.role === 'user') {
+                return `
+                  <div class="call-turn-group user">
+                    <div class="call-turn user"><div class="ct-user-txt">${esc(t.text)}</div></div>
+                    ${t.feedbackCard ? renderMistakeDiffCard(t.feedbackCard) : ''}
+                  </div>
+                `;
+              }
+              return `
+                <div class="call-turn-group ai">
+                  <div class="call-turn ai">
+                    <div class="ct-en" onclick="VoiceEngine.speak(decodeURIComponent('${encodeURIComponent(t.en)}'))">${ic('volume-2', 'eg-ic-xs')} ${esc(t.en)}</div>
+                    ${t.mr ? `<div class="ct-mr">${esc(t.mr)}</div>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+            ${_dcCallBusy ? `<div class="call-turn ai"><div class="ct-mr eg-inline">${meeraAvatarSvg('xs')} मीरा उत्तर तयार करत आहे...</div></div>` : ''}
+          </div>
+
+          ${_dcCallHints.length ? `
+            <div class="hint-chips-wrap" style="margin-top:8px">
+              <div class="hint-chips-row">
+                ${_dcCallHints.slice(0, 3).map((h) => `
+                  <button type="button" class="hint-chip" onclick="EnglishGuruApp.applyDailyCallHint(decodeURIComponent('${encodeURIComponent(h)}'))">${esc(h)}</button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="bilingual-mic-row">
+            <button type="button" class="btn btn-primary" style="flex:1.4" ${_dcCallBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakInDailyClass('en')">${ic('mic', 'eg-ic-xs')} इंग्रजीत बोला</button>
+            <button type="button" class="btn btn-secondary" style="flex:1" ${_dcCallBusy ? 'disabled' : ''} onclick="EnglishGuruApp.speakInDailyClass('mr')">${ic('languages', 'eg-ic-xs')} मराठीत मदत</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px">
+            <input id="dc-call-input" type="text" class="input" placeholder="किंवा इथे टाईप करून पाठवा..." onkeydown="if(event.key==='Enter')EnglishGuruApp.sendDailyCallText()" />
+            <button type="button" class="btn btn-secondary btn-sm" ${_dcCallBusy ? 'disabled' : ''} onclick="EnglishGuruApp.sendDailyCallText()">पाठवा</button>
+          </div>
+          <button type="button" class="btn ${userTurns >= 2 || _dcCallSec === 0 ? 'btn-primary' : 'btn-secondary'} btn-block" style="margin-top:12px" onclick="EnglishGuruApp.finishDailyClass()">
+            ${ic('check', 'eg-ic-xs')} आजचा क्लास पूर्ण करा (+60 XP)
+          </button>
+        `);
+        const df = $('dc-call-feed');
+        if (df) df.scrollTop = df.scrollHeight;
+        return;
+      }
+
+      // STAGE 4: DAILY CLASS COMPLETE
+      this.openModal('आजचा क्लास पूर्ण!', `
+        ${stepper}
+        <div class="result-hero">
+          <div class="rh-badge">+60</div>
+          <div class="rh-score">शाब्बास! आजचा १५ मिनिटांचा क्लास पूर्ण!</div>
+          <div class="rh-sub">तुम्ही ५ नवीन शब्द, १ ग्रामर नियम आणि मीरासोबत बोलण्याचा सराव यशस्वीरीत्या पूर्ण केला आहे. उद्या पुन्हा भेटूया!</div>
+          <button type="button" class="btn btn-primary btn-block" style="margin-top:18px" onclick="EnglishGuruApp.closeModal();EnglishGuruApp.renderToday()">छान! होमवर परत चला</button>
+        </div>
+      `);
+    },
+
+    flipDailyWord() { _dcWordFlipped = true; this.renderDailyClassModal(); },
+    async nextDailyWord(q) {
+      const w = _dcWords[_dcWordIdx];
+      if (w) await window.EnglishGuruDB.reviewVocabWord(w.id, q);
+      _dcWordIdx++;
+      _dcWordFlipped = false;
+      if (_dcWordIdx >= _dcWords.length) {
+        _dcStage = 2;
+      }
+      this.renderDailyClassModal();
+    },
+
+    startDailyGrammarCheck() {
+      const quickQs = (_dcLesson?.exercises || []).filter((x) => x.type === 'mcq').slice(0, 2);
+      if (!quickQs.length) { this.startDailyCallStage(); return; }
+      _dcLessonQuizIdx = 0;
+      _dcLessonFb = null;
+      this.renderDailyClassModal();
+    },
+
+    async answerDailyGrammar(chosenIdx) {
+      const quickQs = (_dcLesson?.exercises || []).filter((x) => x.type === 'mcq').slice(0, 2);
+      const q = quickQs[_dcLessonQuizIdx];
+      if (!q) return;
+      const ok = chosenIdx === q.answer;
+      if (!ok) {
+        await window.EnglishGuruDB.recordMistake({ topic: _dcLesson.topicTag || 'grammar', userSentence: q.options[chosenIdx], correctSentence: q.options[q.answer], explanationMr: q.explainMr });
+      }
+      await window.EnglishGuruDB.logDailyActivity({ exercisesDone: 1, xp: ok ? 10 : 4 });
+      _dcLessonFb = { ok, chosen: chosenIdx, explainMr: q.explainMr };
+      this.renderDailyClassModal();
+    },
+
+    nextDailyGrammarStep() {
+      const quickQs = (_dcLesson?.exercises || []).filter((x) => x.type === 'mcq').slice(0, 2);
+      _dcLessonFb = null;
+      _dcLessonQuizIdx++;
+      if (_dcLessonQuizIdx >= quickQs.length) {
+        this.startDailyCallStage();
+      } else {
+        this.renderDailyClassModal();
+      }
+    },
+
+    startDailyCallStage() {
+      _dcStage = 3;
+      this._stopDailyClassTimer();
+      _dcCallSec = 120;
+      _dcCallTimer = setInterval(() => {
+        if (!_dcActive || _dcStage !== 3) { this._stopDailyClassTimer(); return; }
+        if (_dcCallSec > 0) {
+          _dcCallSec--;
+          const pillSpan = document.querySelector('#dc-timer-pill span');
+          if (pillSpan) pillSpan.textContent = this._formatSec(_dcCallSec);
+        } else {
+          this._stopDailyClassTimer();
+        }
+      }, 1000);
+      this.renderDailyClassModal();
+      const p = window.EnglishGuruDB.getProfileSync();
+      if (p.autoSpeakCall !== false && _dcCallTurns[0]) window.VoiceEngine.speak(_dcCallTurns[0].en);
+    },
+
+    applyDailyCallHint(hintText) {
+      const inp = $('dc-call-input');
+      if (!inp) return;
+      const clean = String(hintText || '').replace(/\.{3}$/, '').trim();
+      inp.value = clean ? clean + ' ' : '';
+      inp.focus();
+    },
+
+    speakInDailyClass(langMode) {
+      const lang = langMode === 'mr' ? 'mr-IN' : null;
+      this.toast(langMode === 'mr' ? 'मराठीत प्रश्न विचारा...' : 'इंग्रजीत बोला...', 1800);
+      window.VoiceEngine.startListening(lang, async (res) => {
+        if (!res.ok) return this.toast(res.error, 3000);
+        await this.processDailyCallTurn(res.text);
+      });
+    },
+
+    async sendDailyCallText() {
+      const inp = $('dc-call-input');
+      const txt = (inp?.value || '').trim();
+      if (!txt || _dcCallBusy) return;
+      if (inp) inp.value = '';
+      await this.processDailyCallTurn(txt);
+    },
+
+    async processDailyCallTurn(userText) {
+      const userTurn = { role: 'user', text: userText, feedbackCard: null };
+      _dcCallTurns.push(userTurn);
+      _dcCallBusy = true;
+      this.renderDailyClassModal();
+
+      const onlineAI = window.AIEngine.hasApiKey() && navigator.onLine;
+      if (onlineAI) {
+        try {
+          const res = await window.AIEngine.sendVoiceCallTurn(userText, _dcCallTurns.slice(0, -1), {
+            title: '2-Minute Daily Class Call',
+            patternFocus: _dcLesson ? _dcLesson.titleMr : 'Natural daily spoken English'
+          });
+          if (res.hasMistake && res.correctionEn && userText.trim().toLowerCase() !== String(res.correctionEn).trim().toLowerCase()) {
+            userTurn.feedbackCard = {
+              userSentence: userText.trim(),
+              correctSentence: String(res.correctionEn).trim(),
+              naturalEn: String(res.naturalEn || '').trim(),
+              noteMr: String(res.indianTrapNoteMr || '').trim()
+            };
+          } else {
+            const offFb = analyzeOfflineMistake(userText);
+            if (offFb) userTurn.feedbackCard = offFb;
+          }
+          const replyEn = res.replyEn || "That sounds great! What else happened today?";
+          _dcCallTurns.push({ role: 'ai', en: replyEn, mr: res.replyMr || '' });
+          _dcCallHints = (Array.isArray(res.hintChips) && res.hintChips.length >= 2)
+            ? res.hintChips.slice(0, 3)
+            : getSmartHintChips(replyEn, 'daily', null);
+          window.VoiceEngine.speak(replyEn);
+        } catch (err) {
+          const offFb = analyzeOfflineMistake(userText);
+          if (offFb) userTurn.feedbackCard = offFb;
+          _dcCallTurns.push({ role: 'ai', en: "Good try! Tell me one more thing about your plan for tomorrow.", mr: "छान प्रयत्न! उद्याच्या नियोजनाबद्दल आणखी एक वाक्य इंग्रजीत सांगा." });
+          _dcCallHints = ["Tomorrow I want to...", "First, I will...", "I'm looking forward to..."];
+        }
+      } else {
+        const offFb = analyzeOfflineMistake(userText);
+        if (offFb) userTurn.feedbackCard = offFb;
+        const offlineFollowups = [
+          { en: "Nice! Why do you enjoy doing that?", mr: "छान! तुम्हाला ते करायला का आवडतं?", hints: ["I enjoy it because...", "It helps me relax when...", "I've been doing it for..."] },
+          { en: "That's interesting! What is one goal you want to achieve this week?", mr: "छान वाटलं! या आठवड्यात तुम्हाला कोणतं एक ध्येय पूर्ण करायचं आहे?", hints: ["This week I want to...", "My main goal is to...", "I plan to finish..."] },
+          { en: "Awesome job speaking today! Ready to complete your daily class?", mr: "आज खूप छान बोललात! आजचा क्लास पूर्ण करायला तयार आहात का?", hints: ["Yes, I feel more confident now!", "Today's practice was helpful!"] }
+        ];
+        const idx = Math.min(_dcCallTurns.filter((t) => t.role === 'user').length - 1, offlineFollowups.length - 1);
+        const nxt = offlineFollowups[Math.max(0, idx)];
+        _dcCallTurns.push({ role: 'ai', en: nxt.en, mr: nxt.mr });
+        _dcCallHints = nxt.hints;
+        window.VoiceEngine.speak(nxt.en);
+      }
+
+      _dcCallBusy = false;
+      this.renderDailyClassModal();
+    },
+
+    async finishDailyClass() {
+      this._stopDailyClassTimer();
+      await window.EnglishGuruDB.logDailyActivity({ speakingDone: 1, exercisesDone: 1, xp: 60 });
+      _dcStage = 4;
+      this.renderDailyClassModal();
+    },
+
     closeModal() {
+      this._stopDailyClassTimer();
+      _dcActive = false;
       $('modal-backdrop')?.classList.add('hidden');
       $('app-modal')?.classList.add('hidden');
       window.VoiceEngine.stopSpeaking();

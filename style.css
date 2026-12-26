@@ -1573,3 +1573,529 @@ button { background: none; border: none; padding: 0; cursor: pointer; }
 }
 .srs-day-pill.done { background: var(--ok-soft); color: var(--ok); }
 .srs-day-pill.next { background: var(--gold-soft); color: var(--gold); }
+
+/* ============================================================================
+   v1.4 SUPERNOVA-STYLE CONVERSATIONAL UPGRADE (style.css)
+   1. Meera (AI Coach) Avatar + Animated Pulsing Rings & Audio Waveform
+   2. Real-Time 'Mistake vs. Correction' 3-Part Diff Card
+   3. Smart Clickable 'Hint Chips'
+   4. Guided 'One-Click Daily Class' Hero & 3-Step Flow
+   5. Pronunciation Accuracy Meter (Green/Yellow/Red) & Visual Roleplay Cards
+   ============================================================================ */
+
+/* --- 1. Meera (AI Coach) Live Call Stage & Pulsing Audio Waveform --- */
+.meera-call-stage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 20px 10px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 12% 50%, rgba(99, 102, 241, 0.24), transparent 58%),
+    var(--bg-card);
+  box-shadow: var(--shadow-card), var(--surface-sheen);
+  flex-shrink: 0;
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+.meera-call-stage.compact {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+}
+.meera-call-stage.is-speaking,
+.meera-mini-bar.is-speaking {
+  box-shadow: 0 0 0 1.5px rgba(129, 140, 248, 0.55), 0 10px 28px rgba(99, 102, 241, 0.28);
+}
+.meera-call-stage.is-listening,
+.meera-mini-bar.is-listening {
+  box-shadow: 0 0 0 1.5px rgba(52, 211, 153, 0.55), 0 10px 28px rgba(52, 211, 153, 0.24);
+}
+.meera-mini-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 20px 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card), var(--surface-sheen);
+  flex-shrink: 0;
+  transition: box-shadow 0.25s ease;
+}
+
+.meera-av-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.meera-av-ring.sm { width: 42px; height: 42px; }
+.meera-av-ring.lg { width: 78px; height: 78px; }
+.meera-avatar-svg {
+  position: relative;
+  z-index: 2;
+  border-radius: 50%;
+  display: block;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.meera-av-xs { width: 22px; height: 22px; }
+.meera-av-sm { width: 42px; height: 42px; }
+.meera-av-md { width: 54px; height: 54px; }
+.meera-av-lg { width: 76px; height: 76px; }
+
+.meera-pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(129, 140, 248, 0.72);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.meera-pulse-ring.r2 { inset: -9px; }
+.is-speaking .meera-pulse-ring.r1 {
+  border-color: rgba(129, 140, 248, 0.85);
+  animation: meeraPulse 1.5s ease-out infinite;
+}
+.is-speaking .meera-pulse-ring.r2 {
+  border-color: rgba(168, 85, 247, 0.55);
+  animation: meeraPulse 1.5s ease-out 0.45s infinite;
+}
+.is-listening .meera-pulse-ring.r1 {
+  border-color: rgba(52, 211, 153, 0.9);
+  animation: meeraPulse 1.3s ease-out infinite;
+}
+.is-listening .meera-pulse-ring.r2 {
+  border-color: rgba(16, 185, 129, 0.55);
+  animation: meeraPulse 1.3s ease-out 0.4s infinite;
+}
+@keyframes meeraPulse {
+  0%   { transform: scale(0.92); opacity: 0.85; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+
+.meera-call-info { flex: 1; min-width: 0; }
+.meera-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.meera-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.meera-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.meera-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  animation: meeraDotBlink 1.8s ease-in-out infinite;
+}
+@keyframes meeraDotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.meera-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+}
+.meera-live-status {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meera-call-ctrls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* Animated 5-Bar Audio Waveform (Activates when speaking or listening!) */
+.meera-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 16px;
+  opacity: 0.28;
+  transition: opacity 0.2s ease;
+  flex-shrink: 0;
+}
+.meera-wave i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.is-speaking .meera-wave,
+.is-listening .meera-wave { opacity: 1; }
+.is-listening .meera-wave i { background: var(--ok); }
+.is-speaking .meera-wave i:nth-child(1), .is-listening .meera-wave i:nth-child(1) { animation: meeraBar 0.72s ease-in-out infinite; }
+.is-speaking .meera-wave i:nth-child(2), .is-listening .meera-wave i:nth-child(2) { animation: meeraBar 0.62s ease-in-out 0.12s infinite; }
+.is-speaking .meera-wave i:nth-child(3), .is-listening .meera-wave i:nth-child(3) { animation: meeraBar 0.56s ease-in-out 0.22s infinite; }
+.is-speaking .meera-wave i:nth-child(4), .is-listening .meera-wave i:nth-child(4) { animation: meeraBar 0.68s ease-in-out 0.08s infinite; }
+.is-speaking .meera-wave i:nth-child(5), .is-listening .meera-wave i:nth-child(5) { animation: meeraBar 0.75s ease-in-out 0.18s infinite; }
+@keyframes meeraBar {
+  0%, 100% { height: 4px; }
+  50%      { height: 15px; }
+}
+
+.ct-meera-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.cw-meera-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+.cm-meera-av { margin-right: 8px; align-self: flex-end; flex-shrink: 0; }
+.cm-sender-lbl { font-size: 11.5px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+
+/* --- 2. Real-Time 'Mistake vs. Correction' 3-Part Diff Card --- */
+.call-turn-group,
+.chat-msg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.call-turn-group.user,
+.chat-msg-wrap.user { align-items: flex-end; }
+.call-turn-group.ai { align-items: flex-start; }
+
+.diff-fb-card {
+  width: 94%;
+  max-width: 480px;
+  border-radius: 18px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card), inset 3px 0 0 var(--accent-solid), var(--surface-sheen);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: egRevealUp 0.24s var(--ease-spring);
+}
+.diff-row { display: flex; flex-direction: column; gap: 3px; }
+.diff-row-right { cursor: pointer; }
+.diff-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  letter-spacing: 0.02em;
+}
+.diff-lbl-tip { color: var(--gold); }
+.diff-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.diff-dot.red   { background: var(--err); box-shadow: 0 0 8px rgba(251, 113, 133, 0.65); }
+.diff-dot.green { background: var(--ok);  box-shadow: 0 0 8px rgba(52, 211, 153, 0.65); }
+.diff-tap-spk { color: var(--ok); margin-left: 2px; display: inline-flex; }
+.diff-text { font-size: 14px; line-height: 1.5; color: var(--text); }
+.diff-green-txt { color: var(--ok); font-weight: 600; }
+.diff-wrong-word {
+  background: rgba(251, 113, 133, 0.24);
+  color: #FDA4AF;
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: underline wavy rgba(251, 113, 133, 0.75);
+}
+:root[data-theme="light"] .diff-wrong-word { color: #BE123C; background: rgba(225, 29, 72, 0.14); }
+.diff-right-word {
+  background: rgba(52, 211, 153, 0.2);
+  color: var(--ok);
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.diff-row-tip {
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+:root[data-theme="light"] .diff-row-tip { border-top-color: rgba(15, 23, 42, 0.08); }
+.diff-note-mr { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
+.diff-nat-pill {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.diff-nat-pill strong { color: var(--accent); }
+
+/* --- 3. Smart 'Hint Chips' Strip Above Mic --- */
+.hint-chips-wrap { margin-bottom: 10px; }
+.hint-chips-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+  margin-bottom: 6px;
+}
+.hint-chips-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.hint-chips-row::-webkit-scrollbar { display: none; }
+.hint-chip {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.14);
+  color: #C7D2FE;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.28);
+  transition: transform 0.14s var(--ease-spring), background 0.16s ease;
+}
+:root[data-theme="light"] .hint-chip {
+  background: rgba(79, 70, 229, 0.1);
+  color: #4338CA;
+}
+.hint-chip:active {
+  transform: scale(0.95);
+  background: var(--accent-grad);
+  color: #FFFFFF;
+}
+
+/* --- 4. Guided 'One-Click Daily Class' Hero & 3-Step Flow --- */
+.daily-class-hero {
+  padding: 20px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(139, 92, 246, 0.3), transparent 55%),
+    linear-gradient(145deg, rgba(99, 102, 241, 0.22) 0%, var(--bg-card) 72%);
+  box-shadow: var(--shadow-card), var(--surface-sheen);
+  margin-bottom: 18px;
+}
+.dch-top { display: flex; align-items: center; gap: 14px; }
+.dch-avatar-wrap { flex-shrink: 0; }
+.dch-copy { flex: 1; min-width: 0; }
+.dch-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.dch-title { font-size: 18px; font-weight: 700; margin-top: 2px; line-height: 1.28; }
+.dch-sub { font-size: 12.5px; color: var(--text-sub); margin-top: 3px; }
+.dch-steps-row {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.dch-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-sub);
+}
+:root[data-theme="light"] .dch-step-pill { background: rgba(15, 23, 42, 0.06); }
+.dch-step-pill.done { background: var(--ok-soft); color: var(--ok); }
+.dch-cta-btn { padding: 14px 20px; font-size: 15.5px; }
+.done-chip-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--ok-soft);
+  color: var(--ok);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.task-card.task-done {
+  box-shadow: var(--shadow-card), inset 3px 0 0 var(--ok), var(--surface-sheen);
+}
+
+.dc-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.dc-st {
+  padding: 8px 6px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-card);
+  color: var(--text-sub);
+}
+.dc-st.active { background: var(--accent-grad); color: #FFFFFF; box-shadow: var(--shadow-accent); }
+.dc-st.done   { background: var(--ok-soft); color: var(--ok); }
+.dc-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+/* --- 5A. Pronunciation Accuracy Meter (Green / Yellow / Red) --- */
+.pron-meter-box {
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--bg-elev);
+  box-shadow: var(--surface-sheen);
+}
+.pron-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.pron-kicker { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.pron-sub { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+.pron-badge {
+  min-width: 64px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.pron-badge.pron-good { background: var(--ok-soft);   color: var(--ok); }
+.pron-badge.pron-mid  { background: var(--gold-soft); color: var(--gold); }
+.pron-badge.pron-low  { background: var(--err-soft);  color: var(--err); }
+
+.pron-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.pron-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s var(--ease-spring);
+}
+.pron-bar-fill.pron-good { background: linear-gradient(90deg, #10B981, #34D399); }
+.pron-bar-fill.pron-mid  { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+.pron-bar-fill.pron-low  { background: linear-gradient(90deg, #E11D48, #FB7185); }
+
+.wchip.close {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.pron-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--text-sub);
+}
+.pron-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.leg-dot.hit   { background: var(--ok); }
+.leg-dot.close { background: var(--gold); }
+.leg-dot.miss  { background: var(--err); }
+
+/* --- 5B. Visual Roleplay Scenario Cards --- */
+.rp-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 560px) {
+  .rp-cards-grid { grid-template-columns: 1fr 1fr; }
+}
+.rp-visual-card {
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card), var(--surface-sheen);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  overflow: hidden;
+}
+.rp-acc-indigo  { background: radial-gradient(circle at 95% 5%, rgba(99, 102, 241, 0.22), transparent 55%), var(--bg-card); }
+.rp-acc-amber   { background: radial-gradient(circle at 95% 5%, rgba(251, 191, 36, 0.18), transparent 55%), var(--bg-card); }
+.rp-acc-emerald { background: radial-gradient(circle at 95% 5%, rgba(52, 211, 153, 0.18), transparent 55%), var(--bg-card); }
+.rp-acc-rose    { background: radial-gradient(circle at 95% 5%, rgba(251, 113, 133, 0.18), transparent 55%), var(--bg-card); }
+.rp-acc-sky     { background: radial-gradient(circle at 95% 5%, rgba(56, 189, 248, 0.18), transparent 55%), var(--bg-card); }
+.rp-acc-violet  { background: radial-gradient(circle at 95% 5%, rgba(192, 132, 252, 0.2), transparent 55%), var(--bg-card); }
+
+.rp-vc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rp-vc-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.rp-ic-indigo  { background: var(--accent-soft); color: var(--accent); }
+.rp-ic-amber   { background: var(--gold-soft);   color: var(--gold); }
+.rp-ic-emerald { background: var(--ok-soft);     color: var(--ok); }
+.rp-ic-rose    { background: var(--err-soft);    color: var(--err); }
+.rp-ic-sky     { background: var(--sky-soft);    color: var(--sky); }
+.rp-ic-violet  { background: var(--violet-soft); color: var(--violet); }
+
+.rp-vc-title { font-size: 16px; font-weight: 700; line-height: 1.32; letter-spacing: -0.01em; }
+.rp-vc-desc { font-size: 13px; color: var(--text-sub); line-height: 1.48; flex: 1; }
+.rp-vc-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  color: var(--text-sub);
+}
+:root[data-theme="light"] .rp-vc-role { background: rgba(15, 23, 42, 0.05); }
+.rp-vc-role strong { color: var(--text); }
+.rp-vc-acts { display: flex; gap: 8px; margin-top: 4px; }
